@@ -28,6 +28,7 @@
     --hxh-safe-zone: 12px; /* breathing room: gap under and beside the message box (chat + threads), dock lift, DM list side gutters */
     --hxh-bar-glass: .78; /* top server bar tint, 0-1: high = the same frosted strip over the channel list and the chat; low = more see-through (shows the seam) */
     --hxh-profile-tint: on; /* profile popouts of people with profile colours: on = a faint wash of their two colours at the top of the glass, off = plain glass for everyone */
+    --hxh-dock-stack: joined; /* bottom-left stack in a call (activity card, voice panel, Spotify player): joined = corners tighten where they meet, one island; separate = each its own rounded card */
     --hxh-window-radius: 10px; /* rounded window corners (needs Vencord Settings > Enable window transparency); 0px = square */
 
     /*Server List*/
@@ -2774,6 +2775,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    still scrolls clear of the dock */
 :is([class^="sidebar_"], [class*=" sidebar_"]) { --hxh-dock-room: 76px; }
 :is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O > .activityPanel_pog62O) { --hxh-dock-room: 136px; }
+/* shortcut: player + activity card together isn't measured, add a combined value if that case shows up */
+:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O > #vc-spotify-player) { --hxh-dock-room: 232px; }
 [class*="sidebarList_"] [class*="scrollerBase_"] {
     margin-bottom: 0 !important;
     padding-bottom: var(--hxh-dock-room) !important;
@@ -4471,15 +4474,96 @@ section[class*="panels_"] > [class*="activityPanel_"] [class*="panelButtonContai
     section[class*="panels_"] > [class*="activityPanel_"], section[class*="panels_"] > [class*="activityPanel_"]::after, section[class*="panels_"] > [class*="activityPanel_"] [class*="clickableGameIcon_"] { animation: none !important; transition: none !important; }
 }
 
+/* ==== dock Spotify player (Vencord SpotifyControls, spotify.json) ====
+   the plugin draws it bare and 344px wide, so the list showed through; here it is the activity card at island width,
+   tucked onto the dock pill. No lift on hover: it holds a slider, and a moving card under a drag feels loose */
+section[class*="panels_"] > #vc-spotify-player {
+    width: var(--hxh-island);
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    margin: 0 auto 2px;
+    padding: 12px 12px 8px;
+    background: var(--hxh-topglass-bg) !important;
+    backdrop-filter: var(--hxh-topglass-filter);
+    border: 1px solid var(--hxh-glass-border);
+    border-radius: 22px 22px 14px 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: hxh-activity-in .3s cubic-bezier(.2, .8, .3, 1);
+    transition: border-color .25s ease;
+}
+section[class*="panels_"] > #vc-spotify-player:hover { border-color: rgba(255, 255, 255, 0.14); }
+/* album art: soft corners and the Active Now tile shadow, so it sits in the glass instead of on it */
+#vc-spotify-player #vc-spotify-album-image {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* text: the plugin paints title, artist and album the same white, with padding that overflowed the 48px row. Now three
+   steps of one hierarchy (title > artist > album), centred on the art, links keep their row's colour until pointed */
+#vc-spotify-player #vc-spotify-info-wrapper { align-items: center; gap: 10px; }
+#vc-spotify-player #vc-spotify-titles { padding: 0 !important; gap: 1px; justify-content: center; }
+#vc-spotify-player #vc-spotify-song-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 18px;
+    color: var(--header-primary) !important;
+}
+#vc-spotify-player .vc-spotify-secondary-song-info {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 15px;
+    color: var(--header-secondary) !important;
+}
+#vc-spotify-player .vc-spotify-secondary-song-info + .vc-spotify-secondary-song-info { font-weight: 400 !important; color: var(--text-muted) !important; }
+#vc-spotify-player :is(.vc-spotify-artist, .vc-spotify-album) { color: inherit !important; }
+#vc-spotify-player :is(#vc-spotify-song-title, .vc-spotify-artist, .vc-spotify-album):hover { color: var(--header-primary) !important; text-decoration: underline; text-underline-offset: 2px; }
+/* progress: thin hairline track, accent fill; the knob only shows while pointing at or focusing the bar */
+#vc-spotify-player [class*="bar_"]:not([class*="barFill_"]) { background: rgba(255, 255, 255, 0.12) !important; }
+#vc-spotify-player [class*="barFill_"] { background: var(--hxh-accent) !important; border: 0 !important; }
+#vc-spotify-player [class*="grabber_"] {
+    background: var(--hxh-accent) !important;
+    border: 0 !important;
+    opacity: 0;
+    transition: opacity .14s ease;
+}
+#vc-spotify-progress-bar:hover [class*="grabber_"],
+#vc-spotify-progress-bar :focus-visible [class*="grabber_"],
+#vc-spotify-progress-bar [role="slider"]:focus-visible [class*="grabber_"] { opacity: 1; transition-duration: .09s; }
+/* times: the plugin uses a code font; Discord's own face with even-width digits reads calmer and still doesn't jitter */
+#vc-spotify-player .vc-spotify-progress-time {
+    font-family: var(--font-primary) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em;
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums;
+}
+/* controls: round like the dock buttons, muted until pointed, shuffle/repeat on = accent with a faint well */
+#vc-spotify-player .vc-spotify-button-row { justify-content: space-between; }
+#vc-spotify-player .vc-spotify-button {
+    border-radius: 50% !important;
+    color: var(--interactive-normal) !important;
+    background: transparent !important;
+    transition: background-color .15s ease, color .15s ease;
+}
+#vc-spotify-player .vc-spotify-button:hover { background: rgba(255, 255, 255, 0.09) !important; color: var(--interactive-hover) !important; }
+#vc-spotify-player .vc-spotify-button:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
+#vc-spotify-player .vc-spotify-shuffle:not(.vc-spotify-shuffle-off):is(button),
+#vc-spotify-player .vc-spotify-repeat:not(.vc-spotify-repeat-off):is(button) {
+    color: var(--hxh-accent) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    section[class*="panels_"] > #vc-spotify-player, #vc-spotify-player * { animation: none !important; transition: none !important; }
+}
+
 
 /* ==== in a call: activity card, voice panel and dock as one stack (from the in-call activity.json) ====
    card + voice panel share one width and glass, corners tighten where they meet; the voice panel shows status +
    hang up and, on hover, morphs the status into its camera/screen/activities/soundboard buttons, like an island */
 :root { --hxh-island: 272px; --hxh-sb-w: 380px; }
-section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] {
-    width: var(--hxh-island);
-    border-radius: 22px 22px 8px 8px !important;
-}
+section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] { width: var(--hxh-island); }
 /* the game card's own stream button repeats the voice panel's screen share (which also offers the game) */
 section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] [class*="actions_"] { display: none !important; }
 section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] [class*="gameWrapper_"] { flex: 1; min-width: 0; }
@@ -4497,7 +4581,15 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     transition: border-color .25s ease, box-shadow .25s ease;
 }
-section[class*="panels_"]:has(> .activityPanel_pog62O) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 8px 8px 18px 18px !important; }
+/* --hxh-dock-stack: joined = activity card, voice panel and Spotify player tighten their corners where they meet, one island;
+   separate = each keeps its full rounded corners, three cards */
+@container style(--hxh-dock-stack: joined) {
+    section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] { border-radius: 22px 22px 8px 8px !important; }
+    section[class*="panels_"]:has(> .activityPanel_pog62O) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 8px 8px 18px 18px !important; }
+    section[class*="panels_"]:has(> #vc-spotify-player) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 22px 22px 8px 8px !important; }
+    section[class*="panels_"]:has(> .activityPanel_pog62O):has(> #vc-spotify-player) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 8px !important; }
+    section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > #vc-spotify-player { border-radius: 8px 8px 14px 14px; }
+}
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:hover { border-color: rgba(255, 255, 255, 0.12) !important; }
 
 /* camera / screen / activities / soundboard: on hover they morph in where the status text was, in the same row, so the
