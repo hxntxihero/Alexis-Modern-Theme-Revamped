@@ -1668,27 +1668,80 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     opacity: 1;
 }
 
-/* ==== embeds: clean card, keeps Discord's per-embed accent colour on the left ==== */
+/* ==== chat part 3 (chat.json + chat2.json): embeds, inline code, code blocks, quotes, spoilers.
+   The list is measured: colour, radius, shadow and opacity only; every border keeps Discord's width ==== */
+/* embeds: the Active Now card (tinted surface, one hairline, soft shadow); Discord's per-embed colour stays on the left edge */
 :is([class^="embedFull_"], [class*=" embedFull_"]) {
-    background: rgba(255, 255, 255, 0.035) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    border-top: 1px solid var(--hxh-glass-border) !important;
+    border-right: 1px solid var(--hxh-glass-border) !important;
+    border-bottom: 1px solid var(--hxh-glass-border) !important;
     border-left-width: 3px !important;   /* colour comes from Discord's inline style */
     border-left-style: solid !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 14px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
-
 :is([class^="embedFull_"], [class*=" embedFull_"])::before,
 :is([class^="embedFull_"], [class*=" embedFull_"])::after {
     content: none !important;
     display: none !important;
 }
+/* embed media: rounded tiles with the Active Now tile shadow */
+li[id^="chat-messages-"] :is([class*="embedFull_"], [class*="inlineMediaEmbed_"]) :is([class*="embedThumbnail_"], [class*="embedImage_"], [class*="embedVideo_"], [class*="embedVideoImageComponent_"]),
+li[id^="chat-messages-"] :is([class*="embedFull_"], [class*="inlineMediaEmbed_"]) :is([class*="embedThumbnail_"], [class*="embedImage_"], [class*="embedVideo_"]) img,
+li[id^="chat-messages-"] [class*="embedVideoImageComponentInner_"] {
+    border-radius: 10px !important;
+}
+li[id^="chat-messages-"] [class*="inlineMediaEmbed_"] [class*="embedVideo_"] { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+li[id^="chat-messages-"] [class*="embedFieldName_"] { font-weight: 600; letter-spacing: -0.005em; }
 
-:is([class^="embedFull_"], [class*=" embedFull_"]) :is([class^="embedThumbnail_"], [class*=" embedThumbnail_"]) img,
-:is([class^="embedFull_"], [class*=" embedFull_"]) :is([class^="embedImage_"], [class*=" embedImage_"]) img {
-    border-radius: 8px !important;
+/* `inline code`: an edgeless light pill (small radius: it can wrap over two lines) */
+li[id^="chat-messages-"] code.inline {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: transparent !important;
+    border-radius: 6px !important;
+    color: rgba(255, 255, 255, 0.92);
+}
+/* code blocks: an edgeless lighter well with one hairline */
+li[id^="chat-messages-"] pre { border-radius: 10px !important; }
+li[id^="chat-messages-"] pre > code.hljs,
+li[id^="chat-messages-"] [class*="codeContainer_"] > code {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border-color: var(--hxh-glass-border) !important;
+    border-radius: 10px !important;
+}
+/* copy button: Discord shows it on hover (display flips), so it fades in from @starting-style; round glass */
+li[id^="chat-messages-"] [class*="codeActions_"] { transition: opacity .12s ease; }
+@starting-style { li[id^="chat-messages-"] [class*="codeActions_"] { opacity: 0; } }
+li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]) {
+    background: rgba(24, 24, 24, 0.6) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    transition: background-color .15s ease;
+}
+li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]):hover { background: rgba(60, 60, 64, 0.8) !important; }
+li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]):focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* quotes: the bar is the accent mark, softened */
+li[id^="chat-messages-"] [class*="blockquoteDivider_"] {
+    background: color-mix(in srgb, var(--hxh-accent) 55%, transparent) !important;
+    border-radius: 999px !important;
+}
+li[id^="chat-messages-"] blockquote { color: rgba(255, 255, 255, 0.78); }
+
+/* ||spoilers||: a light glass pill while hidden (brighter on hover), a faint well once revealed */
+li[id^="chat-messages-"] [class*="spoilerContent_"] {
+    border-radius: 6px !important;
+    transition: background-color .15s ease !important;
+}
+li[id^="chat-messages-"] [class*="spoilerContent_"][class*="hidden_"] { background-color: rgba(255, 255, 255, 0.14) !important; }
+li[id^="chat-messages-"] [class*="spoilerContent_"][class*="hidden_"]:hover { background-color: rgba(255, 255, 255, 0.2) !important; }
+li[id^="chat-messages-"] [class*="spoilerContent_"]:not([class*="hidden_"]) { background-color: rgba(255, 255, 255, 0.06) !important; }
+li[id^="chat-messages-"] [class*="spoilerContent_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+    li[id^="chat-messages-"] :is([class*="codeActions_"], [class*="spoilerContent_"]),
+    li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]) { transition: none !important; }
 }
 
 /* ==== fix pass 2 ==== */
@@ -1726,27 +1779,60 @@ li[id^="chat-messages-"] > [role="article"] {
     background: transparent !important;
 }
 
-/* rounded hover card instead of a full-width stripe */
+/* hover: the DM list recipe. Glass on ::before, only its opacity animates; appears instantly, fades out on leave */
 li[id^="chat-messages-"] > [role="article"]::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 8px;
-    background-color: transparent;
-    transition: background-color .15s ease;
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 0;
+    transition: opacity .12s ease;
     pointer-events: none;
     z-index: -1;
 }
-li[id^="chat-messages-"] > [role="article"]:hover::before { background-color: rgba(255, 255, 255, 0.03); }
-li[id^="chat-messages-"] > [role="article"]:active::before,
-li[id^="chat-messages-"] > [role="article"]:is([class*="selected_"])::before { background-color: rgba(255, 255, 255, 0.045); }
+li[id^="chat-messages-"] > [role="article"]:is(:hover, :focus-visible)::before { opacity: 1; transition-duration: 0s; }
+/* selected = its toolbar menu or emoji picker is open: the open-row fill */
+li[id^="chat-messages-"] > [role="article"]:is([class*="selected_"])::before { opacity: 1; background: rgba(255, 255, 255, 0.07); }
 
-/* mentions: soft card with a left accent */
-li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"])::before {
-    background-color: rgba(250, 166, 26, 0.06);
-    box-shadow: inset 3px 0 0 #faa61a;
+/* ==== chat part 2 (chat.json + chat2.json): mentions, mention chips, reply line, reactions. Colour/opacity only ==== */
+/* mention of me: the open-row fill stays on, plus the accent mark on the left edge (no amber wash).
+   Discord's own mentioned ::before is a 2px warning bar, so width is reset */
+li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"])::before { width: auto; opacity: 1; background: rgba(255, 255, 255, 0.045); }
+li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"]):hover::before { background: rgba(255, 255, 255, 0.07); }
+li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"])::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--hxh-accent);
+    pointer-events: none;
 }
-li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"]):hover::before { background-color: rgba(250, 166, 26, 0.09); }
+/* @mention / #channel chips: edgeless accent pills (radius and colour only: they are inline text) */
+li[id^="chat-messages-"] :is(.mention, .channelMention).interactive {
+    border-radius: 999px !important;
+    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 16%, transparent);
+    background: var(--hxh-chip) !important;
+    /* breathing room drawn with shadows, not padding: inline padding would re-wrap the measured text */
+    box-shadow: 0 0 0 2px var(--hxh-chip);
+    color: color-mix(in srgb, var(--hxh-accent) 70%, white) !important;
+    transition: background-color .12s ease, box-shadow .12s ease !important;
+}
+li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:is(:hover, [aria-expanded="true"]) {
+    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 28%, transparent);
+    text-decoration: none !important;
+}
+li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
+/* reply curve: a quiet hairline that turns accent when you point at the reply */
+li[id^="chat-messages-"] [class*="repliedMessageClickableSpine_"],
+li[id^="chat-messages-"] [class*="messageSpine_"]::before { border-color: rgba(255, 255, 255, 0.16) !important; transition: border-color .15s ease; }
+li[id^="chat-messages-"] [class*="repliedMessageClickableSpine_"]:hover,
+li[id^="chat-messages-"] [class*="repliedMessage_"]:has(> .repliedTextPreview_2i8Bfm:hover) [class*="repliedMessageClickableSpine_"] { border-color: var(--hxh-accent) !important; }
+li[id^="chat-messages-"] [class*="repliedTextPreview_"] { opacity: .75; transition: opacity .15s ease; }
+li[id^="chat-messages-"] [class*="repliedTextPreview_"]:hover { opacity: 1; }
 
 /* names in the display font, timestamps only on hover */
 li[id^="chat-messages-"] [class*="username_"] {
@@ -1764,19 +1850,146 @@ li[id^="chat-messages-"]:hover [class*="timestamp_"] { opacity: 1; }
     margin-right: var(--chat-side-margin) !important;
 }
 
-/* message action bar: glass */
+/* message toolbar (chat.json): ONE glass pill. The outer buttons_ strip is Discord's invisible hover bridge
+   (32px left padding), so it stays bare; the glass goes on the inner buttonsInner_ pill, which also loses Discord's solid fill.
+   No ancestor fades (buttons_ flips opacity instantly), so the blur shows at once */
 li[id^="chat-messages-"] [class*="buttonContainer_"] [role="group"] {
-    background: rgba(24, 24, 24, 0.6) !important;
-    backdrop-filter: blur(16px) saturate(1.4);
-    border: 1px solid var(--hxh-glass-border) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
+    /* the menus' glass: denser tint so the pill reads as a surface even over empty chat, where blur has nothing to show */
+    background: rgba(16, 16, 18, 0.66) !important;
+    backdrop-filter: blur(24px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: opacity .12s ease, translate .16s cubic-bezier(.2, .8, .3, 1);
+}
+/* entrance: fade + 4px rise in 140ms, leaves in 80ms. Driven by the message's hover state as well as @starting-style,
+   because Discord can keep the toolbar mounted and only flip its opacity */
+@starting-style {
+    li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] { opacity: 0; translate: 0 round(4px, var(--hxh-dpx)); }
+}
+li[id^="chat-messages-"] > [role="article"]:not(:hover, :focus-within, [class*="selected_"]) [class*="buttonContainer_"] [class*="buttonsInner_"] {
+    opacity: 0;
+    translate: 0 round(4px, var(--hxh-dpx));
+    transition-duration: .08s;
+}
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] { transition-duration: .14s; }
+/* buttons: the Friends/profile round glass */
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] {
+    border-radius: 50% !important;
+    transition: background-color .15s ease;
+}
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:hover:not([aria-disabled="true"]) { background: rgba(255, 255, 255, 0.11) !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:active:not([aria-disabled="true"]),
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-expanded="true"] { background: rgba(255, 255, 255, 0.15) !important; }
+/* the hovered message sits above its neighbours, so the red NEW divider (and its pill) can't paint over the toolbar */
+li[id^="chat-messages-"]:is(:hover, :focus-within) { z-index: 2; }
+
+/* toolbar icons (toolbar.json): the menus' thin outline set, drawn on ::after; Discord's/Vencord's own icon is hidden.
+   Matched by the button's built-in label (English client); an unmatched button keeps its own icon */
+:root { --hxh-mi-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Ccircle cx='5' cy='12' r='1.6'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='19' cy='12' r='1.6'/%3E%3C/svg%3E"); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Message ID"] { --hxh-mi: var(--hxh-mi-hash); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Link"] { --hxh-mi: var(--hxh-mi-link); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Mark Unread"] { --hxh-mi: var(--hxh-mi-mail); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Bookmark Message"] { --hxh-mi: var(--hxh-mi-bookmark); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Pin Message"] { --hxh-mi: var(--hxh-mi-pin); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Unpin Message"] { --hxh-mi: var(--hxh-mi-pin); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Add Reaction"] { --hxh-mi: var(--hxh-mi-smilePlus); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Reply"] { --hxh-mi: var(--hxh-mi-reply); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Forward"] { --hxh-mi: var(--hxh-mi-forward); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Edit"] { --hxh-mi: var(--hxh-mi-pencil); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Delete"] { --hxh-mi: var(--hxh-mi-trash); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Create Thread"] { --hxh-mi: var(--hxh-mi-thread); }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="More"] { --hxh-mi: var(--hxh-mi-dots); }
+:is(li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Message ID"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Link"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Mark Unread"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Bookmark Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Pin Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Unpin Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Add Reaction"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Reply"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Forward"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Edit"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Delete"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Create Thread"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="More"]) > * { opacity: 0 !important; }
+:is(li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Message ID"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Copy Link"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Mark Unread"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Bookmark Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Pin Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Unpin Message"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Add Reaction"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Reply"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Forward"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Edit"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Delete"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Create Thread"],
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="More"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;   /* the menus' size: lighter strokes and more air between buttons than 18px */
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--hxh-mi) center / 16px no-repeat;
+    mask: var(--hxh-mi) center / 16px no-repeat;
+    pointer-events: none;
+    transition: scale .12s ease;
+}
+/* press: the icon dips a little (transform on the pseudo, no text involved) */
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:active::after { scale: .88; }
+/* the arrows' drawing sits low in its box (y 7-18 of 24): lift them one screen pixel so they look centred */
+:is(li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Reply"], li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Forward"])::after { translate: 0 calc(-1 * var(--hxh-dpx)); }
+/* a hairline splits the tools (ID, link, unread, bookmark, pin) from the actions (react, reply, forward, more) */
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Add Reaction"]::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 7px;
+    bottom: 7px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]::after { transition: none; } }
+/* icons: no 1.1x bounce (Discord's .4s overshoot); quiet at rest, full white only on the pointed button */
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] [class*="icon_"] { transform: none !important; transition: none !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] { color: rgba(255, 255, 255, 0.6) !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:is(:hover, :focus-visible, [aria-expanded="true"]) { color: #fff !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--hxh-accent); }
+@media (prefers-reduced-motion: reduce) {
+    li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] { transition: none !important; translate: none !important; }
+    li[id^="chat-messages-"] > [role="article"]::before { transition: none; }
 }
 
-/* reactions you added */
-li[id^="chat-messages-"] [class*="reaction_"]:is([class*="reactionMe_"]) {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
+/* reactions: edgeless light pills (Discord keeps its 1px transparent border, so nothing moves); yours get an accent hairline */
+li[id^="chat-messages-"] :is([class*="reaction_"], [class*="reactionBtn_"]) {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: transparent !important;
+    border-radius: 999px !important;
+    transition: background-color .12s ease, box-shadow .12s ease !important;
+}
+li[id^="chat-messages-"] :is([class*="reaction_"], [class*="reactionBtn_"]):hover { background-color: rgba(255, 255, 255, 0.1) !important; }
+li[id^="chat-messages-"] :is([class*="reaction_"], [class*="reactionBtn_"]):active { background-color: rgba(255, 255, 255, 0.14) !important; }
+li[id^="chat-messages-"] [class*="reaction_"]:is([class*="reactionMe_"], :has(> [aria-pressed="true"]), [aria-pressed="true"]) {
+    background-color: color-mix(in srgb, var(--hxh-accent) 14%, transparent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hxh-accent) 45%, transparent);
+}
+li[id^="chat-messages-"] [class*="reaction_"]:is([class*="reactionMe_"], :has(> [aria-pressed="true"]), [aria-pressed="true"]) [class*="reactionCount_"] { color: color-mix(in srgb, var(--hxh-accent) 70%, white) !important; }
+li[id^="chat-messages-"] :is([class*="reaction_"], [class*="reactionBtn_"]):focus-visible,
+li[id^="chat-messages-"] [class*="reactionInner_"]:focus-visible { outline: 2px solid var(--hxh-accent) !important; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+    li[id^="chat-messages-"] :is([class*="reaction_"], [class*="reactionBtn_"]),
+    li[id^="chat-messages-"] [class*="repliedMessageClickableSpine_"],
+    li[id^="chat-messages-"] [class*="repliedTextPreview_"] { transition: none !important; }
 }
 
 /* chat input: rounded pill, quiet buttons until hover */
@@ -1796,6 +2009,137 @@ li[id^="chat-messages-"] [class*="reaction_"]:is([class*="reactionMe_"]) {
 :is([class^="channelTextArea_"], [class*=" channelTextArea_"]):focus-within :is([class^="buttons_"], [class*=" buttons_"]) {
     opacity: 1;
 }
+
+/* ==== chat part 4 (chat.json + chat2.json): message box buttons + the reply bar. Colour, radius, opacity only ==== */
+/* Discord's outer frame (8px, faint border) drew a box around the pill: gone, the pill carries the edge */
+[class*="channelTextArea_"] { border-color: transparent !important; box-shadow: none !important; }
+/* buttons (+, gift, GIF, sticker, emoji, apps): the round glass of the toolbar and profile buttons */
+[class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]),
+[class*="channelTextArea_"] [class*="buttons_"] [class*="container_"]::before {
+    border-radius: 50% !important;
+}
+[class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]) { transition: background-color .15s ease, color .15s ease !important; }
+[class*="channelTextArea_"] [class*="attachButtonInner_"] { background: none !important; border-radius: 50% !important; }
+[class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]):hover { background-color: rgba(255, 255, 255, 0.09) !important; }
+[class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]):is(:active, [aria-expanded="true"]) { background-color: rgba(255, 255, 255, 0.13) !important; color: #fff !important; }
+[class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]):focus-visible { outline: none !important; box-shadow: inset 0 0 0 2px var(--hxh-accent) !important; }
+
+/* reply bar: a glass strip that joins the pill (same tint, one hairline, rounded top) instead of a grey slab */
+[class*="channelTextArea_"] [class*="stackedBars_"] {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--hxh-glass-border);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0 !important;
+    animation: hxh-fade .14s ease-out;
+}
+[class*="channelTextArea_"] [class*="replyBar_"] { border-radius: 18px 18px 0 0 !important; background: none !important; }
+[class*="channelTextArea_"] > [class*="hasStackedBar_"] { border-radius: 0 0 22px 22px !important; }
+/* "@ ON" switch: accent when on; close ×: round glass */
+[class*="channelTextArea_"] [class*="replyBar_"] [role="switch"][aria-checked="true"] [class*="mentionButton_"] { color: var(--hxh-accent) !important; }
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="separator_"] { background: var(--hxh-glass-border) !important; }
+/* close ×: the button box is 40x32, so the glass is a 26px circle drawn on ::before around the icon, not a stretched pill */
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="closeButton_"] { position: relative; background: none !important; transition: color .15s ease; }
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="closeButton_"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    opacity: 0;
+    transition: opacity .12s ease;
+    pointer-events: none;
+}
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="closeButton_"]:hover { color: #fff; }
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="closeButton_"]:is(:hover, :focus-visible)::before { opacity: 1; }
+[class*="channelTextArea_"] [class*="replyBar_"] [class*="closeButton_"]:active::before { background: rgba(255, 255, 255, 0.14); }
+/* "Replying to": the label recedes, the name keeps its colour */
+[class*="channelTextArea_"] [class*="replyLabel_"] { color: var(--text-muted) !important; }
+/* Discord removes the bar instantly (no exit to animate), so the pill's top corners ease back round instead of snapping */
+[class*="channelTextArea_"] > [class*="scrollableContainer_"] { transition: border-radius .18s cubic-bezier(.2, .8, .3, 1); }
+/* inline edit: "escape to cancel • enter to save" links in the accent */
+li[id^="chat-messages-"] [class*="operations_"] a { color: var(--hxh-accent) !important; }
+[class*="channelTextArea_"] [class*="replyBar_"] :is([class*="closeButton_"], [role="switch"]):focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: -2px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+    [class*="channelTextArea_"] [class*="stackedBars_"] { animation: none; }
+    [class*="channelTextArea_"] :is([class*="attachButton_"], [class*="buttons_"] [role="button"]) { transition: none !important; }
+}
+
+/* ==== chat part 5 (chat3.json): the @ / : / # / slash suggestion popups, voice messages, files, images ==== */
+/* popups: the menus' glass, 16px corners, pops up from the message box. No ancestor fades, so the blur is live at once */
+[class*="channelTextArea_"] [class*="autocomplete_"] {
+    background: rgba(16, 16, 18, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(1.5);
+    border-radius: 16px !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+    overflow: hidden;
+    transition: opacity .12s ease-out, translate .16s cubic-bezier(.2, .8, .3, 1);
+}
+@starting-style { [class*="channelTextArea_"] [class*="autocomplete_"] { opacity: 0; translate: 0 round(6px, var(--hxh-dpx)); } }
+/* section titles: sentence case, semibold, muted (like the Active Now header) */
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="contentTitle_"] { text-transform: none !important; font-weight: 600 !important; color: var(--text-muted) !important; letter-spacing: 0; }
+/* rows: the DM list recipe. The keyboard/hover row gets the soft fill + accent mark; no transition, so arrowing never lags */
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="autocompleteRow_"] > [class*="base_"] { position: relative; border-radius: 10px !important; background: transparent !important; }
+/* pointer: the row under the mouse gets the hover glass (Discord's own :hover fill was overridden above) */
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="autocompleteRow_"]:hover [class*="base_"] { background: rgba(255, 255, 255, 0.045) !important; }
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="autocompleteRow_"]:is([aria-selected="true"], [class*="selected_"]) [class*="base_"],
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="base_"][class*="selected"] { background: rgba(255, 255, 255, 0.07) !important; }
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="autocompleteRow_"]:is([aria-selected="true"], [class*="selected_"]) [class*="base_"]:first-child::before,
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="base_"][class*="selected"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% - 8px);
+    width: 3px;
+    height: 16px;
+    border-radius: 0 3px 3px 0;
+    background: var(--hxh-accent);
+    pointer-events: none;
+}
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="divider_"]::after { background-color: var(--hxh-glass-border) !important; }
+/* slash commands: the app rail and sticky category headers lose their solid slabs */
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="rail_"] { background: rgba(255, 255, 255, 0.025) !important; box-shadow: inset -1px 0 0 var(--hxh-glass-border); }
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"] { background: rgba(20, 20, 22, 0.82) !important; backdrop-filter: blur(12px); }
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="rail_"] [class*="selectable_"] { border-radius: 10px !important; }
+@media (prefers-reduced-motion: reduce) { [class*="channelTextArea_"] [class*="autocomplete_"] { transition: none; } }
+
+/* voice message: an edgeless light pill; the play button is the accent */
+li[id^="chat-messages-"] [class*="container_seLrDE"],
+li[id^="chat-messages-"] [role="region"][class*="container_"]:has(> .playButtonContainer_seLrDE) {
+    background: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+}
+li[id^="chat-messages-"] [class*="playButtonContainer_"] { background: var(--hxh-accent) !important; color: var(--hxh-accent-ink) !important; transition: filter .15s ease; }
+li[id^="chat-messages-"] [class*="playButtonContainer_"]:hover { filter: brightness(1.12); }
+li[id^="chat-messages-"] [class*="playButtonContainer_"] svg { color: var(--hxh-accent-ink) !important; }
+li[id^="chat-messages-"] [class*="playButtonContainer_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* file: the Active Now card (tinted surface, one hairline, soft shadow), same border width as Discord's */
+li[id^="chat-messages-"] [class*="file_-9z-XO"],
+li[id^="chat-messages-"] [class*="fileWrapper_"] > [class*="file_"] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    border-color: var(--hxh-glass-border) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+/* images / videos: rounded tiles with the Active Now tile shadow */
+li[id^="chat-messages-"] [class*="mosaicItemMediaMosaic_"][class*="hideOverflow_"],
+li[id^="chat-messages-"] [class*="mosaicItemMediaMosaic_"] [class*="imageWrapper_"] { border-radius: 12px !important; }
+li[id^="chat-messages-"] [class*="mosaicItemMediaMosaic_"][class*="hideOverflow_"] { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+/* hover buttons on media/files (download, ...): one glass pill of round buttons, like the toolbar */
+li[id^="chat-messages-"] [class*="hoverButtonGroup_"] {
+    background: rgba(16, 16, 18, 0.66) !important;
+    backdrop-filter: blur(24px) saturate(1.5);
+    border-radius: 999px !important;
+    outline: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+li[id^="chat-messages-"] [class*="hoverButton_"] { border-radius: 50%; transition: background-color .15s ease, color .15s ease; }
+li[id^="chat-messages-"] [class*="hoverButton_"]:hover { background: rgba(255, 255, 255, 0.11); color: #fff; }
+li[id^="chat-messages-"] [class*="hoverButton_"]:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--hxh-accent); }
 
 /* keep the hover card (z-index:-1) inside the message instead of behind the chat background */
 li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
@@ -3213,15 +3557,16 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background-color: rgba(255, 255, 255, 0.07) !important;
 }
 /* quick-react row at the top of the message menu */
+/* no resting tiles (they read as grey boxes): bare emoji, a round glass well only under the pointer / keyboard focus */
 [class*="menu_"][role="menu"] [class*="customItem_"] [class*="button_"] {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border-radius: 10px !important;
+    background-color: transparent !important;
+    border-radius: 999px !important;
     transition: background-color .1s ease, transform .1s ease;
 }
 [class*="menu_"][role="menu"] [class*="customItem_"][class*="focused_"] [class*="button_"],
 [class*="menu_"][role="menu"] [class*="customItem_"] [class*="button_"]:hover {
-    background-color: rgba(255, 255, 255, 0.14) !important;
-    transform: scale(1.06);
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
 }
 
 /* ---- tooltips: small glass chip, no pointer ---- */
@@ -3232,6 +3577,12 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35) !important;
 }
 [class*="tooltip_"][role="tooltip"] > [class*="caret_"] { display: none !important; }
+/* quick, quiet entrance: fade + 3px rise on the chip itself (not Discord's keyframes; server tooltips keep their own translate) */
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { transition: opacity .12s ease-out, translate .14s cubic-bezier(.2, .8, .3, 1); }
+@starting-style {
+    [class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { opacity: 0; translate: 0 round(3px, var(--hxh-dpx)); }
+}
+@media (prefers-reduced-motion: reduce) { [class*="tooltip_"][role="tooltip"] { transition: none !important; } }
 
 /* ---- profile popout while it loads + account popout: same glass, pop in ---- */
 [class*="profilePopout_"] {
