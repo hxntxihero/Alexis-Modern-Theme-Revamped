@@ -3892,8 +3892,16 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="drawerSizingWrapper_"] [class*="wrapper_"][class*="hasLeading_"] {
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 12px !important;
+    border-radius: 999px !important; /* a pill, like the other search bars */
+    transition: border-color .15s ease;
 }
+/* focused: a brighter hairline instead of Discord's blurple ring (same as the soundboard and settings searches) */
+[class*="drawerSizingWrapper_"] [class*="wrapper_"][class*="hasLeading_"]:focus-within {
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+[class*="drawerSizingWrapper_"] [class*="wrapper_"][class*="hasLeading_"] input:focus { box-shadow: none !important; outline: none !important; }
 /* GIF category tiles: rounder; the blurple "Favorites" wash becomes the same dark wash as the others */
 [class*="drawerSizingWrapper_"] [class*="result_"][role="button"],
 [class*="drawerSizingWrapper_"] [class*="result_"] :is(img, video, [class*="categoryFade"]) {
