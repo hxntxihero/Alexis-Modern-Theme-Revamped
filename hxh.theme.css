@@ -24,6 +24,9 @@
     --hxh-typing-dots: discord; /* typing indicator dots: discord = stock bounce, alexis = the original theme's small white dots that breathe together */
     --hxh-accent: #ececf1; /* settings controls (switches, radios, tabs) when on/selected; white by default to match the theme marks, e.g. #5865f2 for Discord blurple */
     --hxh-accent-ink: #141416; /* colour drawn on top of the accent (switch knob, radio dot) */
+    --hxh-safe-zone: 12px; /* breathing room: gap under and beside the message box (chat + threads), dock lift, DM list side gutters */
+    --hxh-bar-glass: .78; /* top server bar tint, 0-1: high = the same frosted strip over the channel list and the chat; low = more see-through (shows the seam) */
+    --hxh-window-radius: 10px; /* rounded window corners (needs Vencord Settings > Enable window transparency); 0px = square */
 
     /*Server List*/
     --server-icon-size: 40px;  /* Size of the server icons: must match Discord's real icon size (40px), the bar and header positions are computed from it */
@@ -502,9 +505,6 @@
 }
 
 :is([class^="tree_"],[class*=" tree_"]) {
-    --mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0, rgb(0, 0, 0) 50px);
-    -webkit-mask-image: var(--mask-image);
-    mask-image: var(--mask-image);
     overflow: hidden
 }
 
@@ -718,24 +718,6 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     -webkit-app-region: no-drag
 }
 
-#app-mount :is([class^="guilds_"],[class*=" guilds_"]):after {
-    content: "";
-    width: calc(100% - 1px);
-    background-color: var(--background-tertiary);
-    backdrop-filter: var(--blur-header);
-    border-left: 1px var(--background-modifier-accent) solid;
-    height: 100vw;
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: -1;
-    transition: var(--app-focused-transition)
-}
-
-.app-focused #app-mount :is([class^="guilds_"],[class*=" guilds_"]):after {
-    background-color: var(--background-transparent-header)
-}
-
 :root {
     --text-area-bottom-margin: 24px
 }
@@ -946,7 +928,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* discover > student hubs */
 
-:is([class^="linkBottom_"],[class*=" linkBottom_"]):has(:is([class^="statusDiv_"],[class*=" statusDiv_"])) {
+:is([class^="linkBottom_"],[class*=" linkBottom_"]):has(.statusDiv_UqhBJC) {
     padding: 0 0 6px 6px;
     margin-top: -4px;
 }
@@ -1310,39 +1292,38 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     display: none !important;
 }
 
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"])::before {
+/* one 32px pill above the icon, sized by scaleX only (GPU, no layout): unread 8px, hover 20px, current 32px.
+   It grows with a small spring and shrinks a bit faster. No glow, so it stays sharp inside the rotated list */
+[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq)::before {
     content: "";
     position: absolute;
     top: -8px;
-    left: 50%;
-    width: 0;
+    left: 0;
+    right: 0;
+    width: 32px;
     height: 4px;
+    margin: 0 auto;
     border-radius: 0 0 4px 4px;
     background: #fff;
-    transform: translateX(-50%);
+    transform: scaleX(0);
     opacity: 0;
-    transition: width .2s ease, opacity .2s ease;
+    transition: transform .2s cubic-bezier(.4, 0, .2, 1), opacity .16s ease;
     pointer-events: none;
     z-index: 2;
 }
-
-/* unread */
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="visible_"])::before {
-    width: 8px;
+[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq > .visible__o8_Xq)::before {
+    transform: scaleX(.25);
     opacity: 1;
+    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease;
 }
-
-/* hover */
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"]):hover::before {
-    width: 16px;
-    opacity: .85;
-}
-
-/* current server */
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="selected_"])::before {
-    width: 28px;
+[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq):hover::before {
+    transform: scaleX(.625);
     opacity: 1;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease;
+}
+[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq > .selected__o8_Xq)::before {
+    transform: none;
+    opacity: 1;
 }
 
 /* ==== embeds: clean card, keeps Discord's per-embed accent colour on the left ==== */
@@ -1386,24 +1367,6 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     background: rgba(17, 17, 17, 0.4) !important;
     backdrop-filter: blur(24px) saturate(1.6) !important;
     border-bottom: 1px solid var(--hxh-glass-border);
-}
-
-/* server mark: thicker, wider, brighter */
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"])::before {
-    top: -9px;
-    height: 5px;
-    border-radius: 0 0 5px 5px;
-}
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="visible_"])::before {
-    width: 10px;
-}
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"]):hover::before {
-    width: 22px;
-    opacity: 1;
-}
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="selected_"])::before {
-    width: 36px;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 2px #fff;
 }
 
 /* room before the Direct Messages icon (list runs left-to-right after the rotation) */
@@ -1662,10 +1625,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ==== server name tooltip below the icon instead of beside it (from tip.json) ====
    Discord puts it 32px right of the icon's centre, vertically centred on the icon, but pushed down to 8px from the top
    when it's taller than ~52px (every server tooltip is). We shift the inner box so it sits 8px under the icon (y=62), centred */
-[class*="tooltip_"][data-position="right"]:has([class*="rowGuildName_"]) { translate: calc(-50% - 32px) 54px; translate: round(calc(-50% - 32px), var(--hxh-dpx)) round(54px, var(--hxh-dpx)); }
+[class*="tooltip_"][data-position="right"]:has(.rowGuildName__-eZlF) { translate: calc(-50% - 32px) 54px; translate: round(calc(-50% - 32px), var(--hxh-dpx)) round(54px, var(--hxh-dpx)); }
 /* short tooltips (Direct Messages, Add a Server...) aren't pushed down; left-aligned to the icon so the leftmost one stays on screen */
-[class*="tooltip_"][data-position="right"]:has([class*="guildTooltipWrapper_"]):not(:has([class*="rowGuildName_"])) { translate: -56px calc(50% + 28px); translate: round(-56px, var(--hxh-dpx)) round(calc(50% + 28px), var(--hxh-dpx)); }
-[class*="tooltip_"][data-position="right"]:has([class*="guildTooltipWrapper_"]) > [class*="caret_"] { display: none !important; }
+[class*="tooltip_"][data-position="right"]:has(.guildTooltipWrapper__-eZlF):not(:has(.rowGuildName__-eZlF)) { translate: -56px calc(50% + 28px); translate: round(-56px, var(--hxh-dpx)) round(calc(50% + 28px), var(--hxh-dpx)); }
+[class*="tooltip_"][data-position="right"]:has(.guildTooltipWrapper__-eZlF) > [class*="caret_"] { display: none !important; }
 
 /* ==== fix pass 5 ==== */
 /* page column must never scroll itself (it opened a gap when the chat overhangs); inner panes scroll on their own */
@@ -1738,9 +1701,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [data-list-id="guildsnav"] > :is([class^="stack_"], [class*=" stack_"]) {
     scrollbar-width: none !important;
     scrollbar-gutter: auto !important;
-    /* the list is rotated, so "to bottom" runs left-to-right on screen */
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+    /* edge fades live with the pinned DM button below (one mask for the whole strip) */
 }
 [data-list-id="guildsnav"] > :is([class^="stack_"], [class*=" stack_"])::-webkit-scrollbar {
     display: none !important;
@@ -1813,24 +1774,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     box-sizing: border-box;
 }
 
-/* server mark: centred without transform and no glow, so it stays pixel-sharp inside the rotated list */
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"])::before {
-    left: 0 !important;
-    right: 0;
-    margin: 0 auto;
-    transform: none !important;
-    height: 4px !important;
-    top: -8px !important;
-    border-radius: 0 0 4px 4px !important;
-    box-shadow: none !important;
-    will-change: auto;
-}
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="visible_"])::before { width: 8px; }
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"]):hover::before { width: 20px; }
-[data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> [class*="overlay_"] > [class*="selected_"])::before {
-    width: 32px;
-    box-shadow: none !important;
-}
 
 /* ==== new messages bar, ported from the original theme's design ====
    full-width strip that fades out of the header glass, with two left-aligned glass chips */
@@ -1977,14 +1920,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     pointer-events: auto !important;
 }
 
-/* ==== fix pass 10 ==== */
-/* old theme drew its own glass panel behind the rotated server strip: 68px tall (8px past the 60px bar) with its
-   border-left landing as a horizontal line over the header. The bar already provides the glass, so drop it */
-#app-mount :is([class^="guilds_"], [class*=" guilds_"])::after {
-    content: none !important;
-    display: none !important;
-}
-
 /* ==== fix pass 11: no line between bar and header ==== */
 /* the bar's bottom border was the visible line */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
@@ -2004,6 +1939,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    so both blur the same real pixels at the edge instead of smearing their own border. */
 :root {
     --hxh-topglass-bg: rgba(18, 18, 18, 0.35);
+    --hxh-barglass-bg: rgba(18, 18, 18, var(--hxh-bar-glass));
     --hxh-topglass-filter: blur(30px) saturate(1.7);
 }
 
@@ -2080,7 +2016,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
     top: calc(-1 * var(--hxh-header-top));
     height: calc(100% + var(--hxh-header-top));
-    background: var(--hxh-topglass-bg);
+    background: linear-gradient(to bottom, var(--hxh-barglass-bg) calc(var(--hxh-header-top) - 14px), var(--hxh-topglass-bg) calc(var(--hxh-header-top) + 10px));
     -webkit-mask: none !important;
     mask: none !important;
 }
@@ -2094,7 +2030,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     left: 0;
     right: 0;
     height: var(--hxh-bar-height);
-    background: var(--hxh-topglass-bg);
+    background: var(--hxh-barglass-bg);
     backdrop-filter: var(--hxh-topglass-filter);
     pointer-events: none;
 }
@@ -2207,7 +2143,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    left a flat slab behind the dock. The list now runs to the bottom behind the glass, with room inside so the last channel
    still scrolls clear of the dock */
 :is([class^="sidebar_"], [class*=" sidebar_"]) { --hxh-dock-room: 76px; }
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section[class*="panels_"] > [class*="activityPanel_"]) { --hxh-dock-room: 136px; }
+:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O > .activityPanel_pog62O) { --hxh-dock-room: 136px; }
 [class*="sidebarList_"] [class*="scrollerBase_"] {
     margin-bottom: 0 !important;
     padding-bottom: var(--hxh-dock-room) !important;
@@ -2226,14 +2162,14 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     pointer-events: none;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) > :is([class^="container_"], [class*=" container_"]):has(> [class*="buttons_"]) {
+:is([class^="panels_"], [class*=" panels_"]) > :is([class^="container_"], [class*=" container_"]):has(> .buttons_g6VwXp) {
     background: transparent !important;
     justify-content: center !important;
     padding: 6px 0 8px !important;
 }
 
 /* the dock */
-:is([class^="panels_"], [class*=" panels_"]) [class*="buttons_"]:has(> [class*="audioButtonParent_"]) {
+:is([class^="panels_"], [class*=" panels_"]) [class*="buttons_"]:has(> .audioButtonParent_gKpIZP) {
     display: flex !important;
     align-items: center;
     gap: 4px;
@@ -2293,7 +2229,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* ==== in a voice call: connection card above the dock (same glass) ==== */
-:is([class^="panels_"], [class*=" panels_"]) > [class*="wrapper_"] > [class*="container_"]:has(> [class*="connection_"]) {
+:is([class^="panels_"], [class*=" panels_"]) > [class*="wrapper_"] > [class*="container_"]:has(> .connection_9U6LUN) {
     margin: 0 8px 4px !important;
     padding: 8px 10px !important;
     border-radius: 16px !important;
@@ -2557,7 +2493,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* category labels: --hxh-category-align: left | center */
 @container style(--hxh-category-align: center) {
-    :is([class^="containerDefault_"], [class*=" containerDefault_"]) [class*="mainContent_"]:has(> h3[class*="name_"]) {
+    :is([class^="containerDefault_"], [class*=" containerDefault_"]) [class*="mainContent_"]:has(> h3.name_yOdhm_) {
         justify-content: center !important;
     }
     :is([class^="containerDefault_"], [class*=" containerDefault_"]) [class*="mainContent_"] > h3[class*="name_"] {
@@ -2567,7 +2503,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ==== settings screen ====
    perf: one blur layer (the window), no :has() on body, animations on transform/opacity only */
-[class*="container_"][class*="modal_"]:has(> [class*="modalContent_"] nav[class*="nav_"]) {
+[class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) {
     background: rgba(14, 14, 16, 0.6) !important;
     backdrop-filter: blur(24px) saturate(1.5) !important;
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -2579,7 +2515,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: transparent !important;
 }
 /* lighter dimmer so the window blurs the real app; scoped to its own layer container, not the whole page */
-[class*="layerContainer_"]:has(> * [class*="modalContent_"] nav[class*="nav_"]) > [class*="scrim_"] {
+[class*="layerContainer_"]:has(> * * nav.nav_cR4ic2) > [class*="scrim_"] {
     background: rgba(0, 0, 0, 0.3) !important;
 }
 
@@ -2653,7 +2589,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* ---- content side: clear glass ---- */
-[class*="modal_"] [class*="content_"]:has(> [class*="contentHeader_"]),
+[class*="modal_"] [class*="content_"]:has(> :is(.contentHeader_3Rvb29, .contentHeader_GfO64Z)),
 [class*="modal_"] [class*="contentHeader_"] {
     background: transparent !important;
 }
@@ -2875,11 +2811,11 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 /* off: Discord parks the knob at 1px, on at 24px; 0 makes both gaps 4px */
 [class*="container_"] > [class*="switchIndicator_"] > svg[class*="thumb_"][style*="left: 1px"] { left: 0 !important; }
-[class*="container_"]:has(> [class*="hiddenVisually_"] > input:checked) > [class*="switchIndicator_"] {
+[class*="container_"]:has(> * > input:checked) > [class*="switchIndicator_"] {
     background-color: var(--hxh-accent) !important;
     box-shadow: none;
 }
-[class*="container_"]:has(> [class*="hiddenVisually_"] > input:checked) > [class*="switchIndicator_"] rect { fill: var(--hxh-accent-ink) !important; }
+[class*="container_"]:has(> * > input:checked) > [class*="switchIndicator_"] rect { fill: var(--hxh-accent-ink) !important; }
 
 /* sliders: glass bar, accent fill, knob = dark centre + accent ring (like the radios) */
 [class*="slider_"][role="group"] > [class*="bar_"] { background-color: rgba(255, 255, 255, 0.12) !important; }
@@ -3315,8 +3251,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ==== search, Quick Switcher, threads list (from search.json) ==== */
 /* ---- Quick Switcher (Ctrl+K): glass window over a lighter dimmer ---- */
-[class*="container_"][class*="modal_"]:has(> [class*="quickswitcher_"]),
-[class*="container_"]:has(> [class*="quickswitcher_"]) {
+[class*="container_"][class*="modal_"]:has(> .quickswitcher_a1DYes),
+[class*="container_"]:has(> .quickswitcher_a1DYes) {
     background: rgba(16, 16, 18, 0.62) !important;
     backdrop-filter: blur(28px) saturate(1.6) !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
@@ -3324,7 +3260,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     animation: hxh-pop .18s cubic-bezier(.2, .9, .3, 1);
 }
-[class*="layerContainer_"]:has(> * [class*="quickswitcher_"]) > [class*="scrim_"] {
+[class*="layerContainer_"]:has(> * .quickswitcher_a1DYes) > [class*="scrim_"] {
     background: rgba(0, 0, 0, 0.35) !important;
 }
 [class*="quickswitcher_"] > input[role="combobox"] {
@@ -3371,7 +3307,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* ---- search filter dropdown ---- */
-[class*="layer_"] [class*="container_"][role="listbox"]:has([class*="groupHeader_"]) {
+[class*="layer_"] [class*="container_"][role="listbox"]:has(.groupHeader_lm2_KW) {
     background: rgba(16, 16, 18, 0.7) !important;
     backdrop-filter: blur(24px) saturate(1.5) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -3431,17 +3367,15 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [class*="container_"]:has(> [class*="quickswitcher_"]),
+    [class*="container_"]:has(> .quickswitcher_a1DYes),
     [class*="layer_"] [role="listbox"],
     [class*="browser_"][class*="container_"] { animation: none !important; }
 }
 
 /* ==== scrollbars: glass thumb that brightens while you're over the list (colours only, no width change) ==== */
-[class*="scrollerBase_"]:hover {
-    --scrollbar-thin-thumb: rgba(255, 255, 255, 0.26);
-    --scrollbar-auto-thumb: rgba(255, 255, 255, 0.26);
-    --scrollbar-auto-scrollbar-color-thumb: rgba(255, 255, 255, 0.26);
-}
+/* only the thumb pseudo changes on hover: setting the --scrollbar-* custom properties here (inherited) made every
+   hover in/out of a scroller restyle its whole content, ~150 ms per flip, and that was the server-drag lag */
+[class*="scrollerBase_"]:hover::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.26); }
 [class*="scrollerBase_"]::-webkit-scrollbar-thumb { border-radius: 8px; }
 
 /* ==== server folders (from folders.json) ====
@@ -3496,10 +3430,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* closing: Discord deletes the tray at once and drops isExpanded, then shrinks the list for ~150ms before deleting it,
    so while that list is still there we draw a stand-in tray on the group and fade everything out */
-[data-list-id="guildsnav"] [class*="folderGroup_"]:not([class*="isExpanded_"]):has(> [class*="folderGuildsList_"])::before {
+[data-list-id="guildsnav"] [class*="folderGroup_"]:not([class*="isExpanded_"]):has(> .folderGuildsList_RTMSuZ)::before {
     content: "";
     position: absolute;
-    top: 0; bottom: 0; left: 12px; width: 48px;
+    top: 0; bottom: 0; left: 10px; width: 48px;
     box-sizing: border-box;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -3521,27 +3455,70 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     [data-list-id="guildsnav"] [class*="folderButton_"] > [class*="wrapper_"] { transition: none !important; }
 }
 
-/* ==== pinned Direct Messages button ====
-   the home button stays put while servers scroll under it. The list is rotated, so "top"/"bottom" here are left/right on screen */
-[data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"]) {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    isolation: isolate;
+/* ==== server bar: pinned Direct Messages button + dock divider (from serverbar.json) ====
+   The list is rotated: inside the scroller "top/bottom" = screen left/right, and the bar's height runs along x.
+   Home sits at 12-52px, a hairline divider at 60px, the next icon starts at 68px.
+   No backing behind Home (a solid block never matched the glass); the track is clipped instead (below). */
+/* the track scrolls, Home does not: the scroller starts at 68px (after the divider) and its own edge clips the icons,
+   so nothing can slide behind Home. Home + divider sit in the non-scrolling parent (tree_, position: relative):
+   with the scroller static, Home's containing block is tree_, so the scroller neither moves nor clips it. */
+[data-list-id="guildsnav"] {
+    -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); /* soft right end (rotated: bottom = screen right) */
 }
-/* always-on fade in the bar's own colour: solid under and before the button (so nothing peeks out on its left),
-   then a short steep feather that stays inside the gap before the first server, so at rest it hides nothing */
-[data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"])::before {
+[data-list-id="guildsnav"] > [class*="scroller_"] {
+    position: static !important;
+    margin-top: 68px !important;
+    padding-top: 0 !important;
+}
+[data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"]) {
+    position: absolute !important;
+    top: 12px;
+    left: 0;
+    z-index: 2;
+}
+/* macOS-dock style separator, fixed with Home at 60px, in the gap before the track */
+[data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"])::after {
     content: "";
     position: absolute;
-    inset: -60px -4px -12px -4px;
-    z-index: -1;
+    top: calc(100% + 8px);
+    left: 22px;
+    width: 24px;
+    height: var(--hxh-dpx);
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.2);
     pointer-events: none;
-    background: rgb(30, 30, 33);
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), rgba(0, 0, 0, .6) calc(100% - 5px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), rgba(0, 0, 0, .6) calc(100% - 5px), transparent);
 }
 
+/* hover: icons lift 3 screen px on a small spring and settle back faster; press dips. Transform only */
+[data-list-id="guildsnav"] [class*="listItem_"] > span {
+    transition: transform .2s cubic-bezier(.4, 0, .2, 1);
+}
+[data-list-id="guildsnav"] [class*="listItem_"]:hover > span {
+    transform: translateY(round(-2.4px, var(--hxh-dpx)));
+    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1);
+}
+[data-list-id="guildsnav"] [class*="listItem_"]:active > span {
+    transform: scale(.94);
+    transition-duration: .08s;
+}
+
+/* the bar's shared glass gets a faint top sheen (one layer for the whole bar; icons sit above it) */
+:is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.035), transparent 70%);
+    pointer-events: none;
+}
+
+/* open folder tray: centred on the icons (Discord's 12px put it 2px above their centre line) */
+[data-list-id="guildsnav"] [class*="folderGroupBackground_"] { left: 10px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-list-id="guildsnav"] [class*="listItem_"] > span,
+    [data-list-id="guildsnav"] [class*="listItem_"]::before { transition: none !important; }
+}
 
 /* ==== typing indicator dots (from the original theme, behind --hxh-typing-dots) ====
    small white dots that slowly grow and brighten, then dim, instead of Discord's bounce. Discord adds .stop-animation when
@@ -3641,16 +3618,16 @@ section[class*="panels_"] > [class*="activityPanel_"] [class*="panelButtonContai
    card + voice panel share one width and glass, corners tighten where they meet; the voice panel shows status +
    hang up and, on hover, morphs the status into its camera/screen/activities/soundboard buttons, like an island */
 :root { --hxh-island: 272px; --hxh-sb-w: 380px; }
-section[class*="panels_"]:has([class*="rtcConnectionStatus_"]) > [class*="activityPanel_"] {
+section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] {
     width: var(--hxh-island);
     border-radius: 22px 22px 8px 8px !important;
 }
 /* the game card's own stream button repeats the voice panel's screen share (which also offers the game) */
-section[class*="panels_"]:has([class*="rtcConnectionStatus_"]) > [class*="activityPanel_"] [class*="actions_"] { display: none !important; }
-section[class*="panels_"]:has([class*="rtcConnectionStatus_"]) > [class*="activityPanel_"] [class*="gameWrapper_"] { flex: 1; min-width: 0; }
+section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] [class*="actions_"] { display: none !important; }
+section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="activityPanel_"] [class*="gameWrapper_"] { flex: 1; min-width: 0; }
 
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) { display: flex; justify-content: center; padding: 4px 0 0 !important; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] {
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) { display: flex; justify-content: center; padding: 4px 0 0 !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] {
     width: var(--hxh-island) !important;
     max-width: calc(100% - 16px);
     box-sizing: border-box;
@@ -3662,14 +3639,14 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     transition: border-color .25s ease, box-shadow .25s ease;
 }
-section[class*="panels_"]:has(> [class*="activityPanel_"]) > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] { border-radius: 8px 8px 18px 18px !important; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"]:hover { border-color: rgba(255, 255, 255, 0.12) !important; }
+section[class*="panels_"]:has(> .activityPanel_pog62O) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 8px 8px 18px 18px !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:hover { border-color: rgba(255, 255, 255, 0.12) !important; }
 
 /* camera / screen / activities / soundboard: on hover they morph in where the status text was, in the same row, so the
    stack never changes height (animating height re-laid-out and re-blurred all three glass pieces every frame) */
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] { position: relative; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="connection_"] [class*="inner_"] { transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1); }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="actionButtons_"] {
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { position: relative; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="connection_"] [class*="inner_"] { transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1); }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] {
     position: absolute !important;
     left: 10px;
     right: 86px;
@@ -3685,10 +3662,10 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     pointer-events: none;
     transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1);
 }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"]:is(:hover, :focus-within) [class*="connection_"] [class*="inner_"] { opacity: 0; transform: translateX(8px); }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"]:is(:hover, :focus-within) [class*="actionButtons_"] { opacity: 1; transform: none; pointer-events: auto; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="actionButtons_"] > div { flex: none !important; width: auto !important; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="actionButtons_"] button {
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:is(:hover, :focus-within) [class*="connection_"] [class*="inner_"] { opacity: 0; transform: translateX(8px); }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:is(:hover, :focus-within) [class*="actionButtons_"] { opacity: 1; transform: none; pointer-events: auto; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] > div { flex: none !important; width: auto !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button {
     flex: none !important;
     width: 34px !important;
     min-width: 34px !important;
@@ -3699,25 +3676,25 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     background: rgba(255, 255, 255, 0.05) !important;
     transition: background-color .15s ease, transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="actionButtons_"] button:hover { background: rgba(255, 255, 255, 0.12) !important; transform: scale(1.06); }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover { background: rgba(255, 255, 255, 0.12) !important; transform: scale(1.06); }
 
 /* hang up: soft red, fills red on hover */
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child { background: rgba(242, 63, 67, 0.14) !important; transition: background-color .15s ease, color .15s ease; }
-section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child:hover { background: #f23f43 !important; color: #fff !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child { background: rgba(242, 63, 67, 0.14) !important; transition: background-color .15s ease, color .15s ease; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child:hover { background: #f23f43 !important; color: #fff !important; }
 
 /* room at the bottom of the channel list for the taller stack */
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section[class*="panels_"] [class*="rtcConnectionStatus_"]) { --hxh-dock-room: 148px; }
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section[class*="panels_"] [class*="rtcConnectionStatus_"]):has(> section[class*="panels_"] > [class*="activityPanel_"]) { --hxh-dock-room: 206px; }
+:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O .rtcConnectionStatus_4LJE6I) { --hxh-dock-room: 148px; }
+:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O .rtcConnectionStatus_4LJE6I):has(> section.panels_pog62O > .activityPanel_pog62O) { --hxh-dock-room: 206px; }
 
 @media (prefers-reduced-motion: reduce) {
-    section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"], section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] *, section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus_"]) > [class*="container_"] [class*="actionButtons_"] { transition: none !important; }
+    section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"], section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] *, section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] { transition: none !important; }
 }
 
 /* ==== soundboard (from sound.json) ====
    the See All picker becomes a glass panel; sound tiles (shared with the small Suggested Sounds popout) become glass chips */
 /* Discord fades the layer around the picker; a see-through ancestor holds the blur back, so the picker animates itself */
-[class*="animatorRight_"]:has(> div > [class*="picker_"][role="dialog"]) { animation: none !important; opacity: 1 !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) {
+[class*="animatorRight_"]:has(> div > [role="dialog"] > .gridNoticeWrapper_6EKaag) { animation: none !important; opacity: 1 !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) {
     background: rgba(16, 16, 18, 0.82) !important;
     backdrop-filter: blur(14px);
     border: 1px solid var(--hxh-glass-border);
@@ -3728,19 +3705,19 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     animation: hxh-sb-in .22s cubic-bezier(.2, .8, .3, 1);
 }
 @keyframes hxh-sb-in { from { opacity: 0; } }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="header_"] { box-shadow: none !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] { box-shadow: none !important; }
 /* search */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="header_"] [class*="hasLeading_"] {
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"] {
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 12px !important;
 }
 /* category column */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="categoryList_"] { background: rgba(0, 0, 0, 0.18) !important; border-radius: 0 0 0 18px !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) [class*="categoryIcon_"] { border-radius: 10px !important; transition: background-color .15s ease; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) [class*="categoryIcon_"][class*="selected_"] { background: rgba(255, 255, 255, 0.1) !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="categoryList_"] { background: rgba(0, 0, 0, 0.18) !important; border-radius: 0 0 0 18px !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="categoryIcon_"] { border-radius: 10px !important; transition: background-color .15s ease; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="categoryIcon_"][class*="selected_"] { background: rgba(255, 255, 255, 0.1) !important; }
 /* sticky section headers: near-solid (a blur nested inside the panel's blur cost a repaint on every scroll step) */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) [class*="sectionContainer_"] {
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="sectionContainer_"] {
     background: rgba(22, 22, 25, 0.94) !important;
 }
 
@@ -3762,7 +3739,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
 [class*="soundButton_"] [class*="buttonOverlayBackground_"] { background: rgba(28, 28, 32, 0.88) !important; border-radius: 11px; }
 
 @media (prefers-reduced-motion: reduce) {
-    [class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]), [class*="soundButton_"][class*="soundButtonInteractive_"] { animation: none !important; transition: none !important; }
+    [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag), [class*="soundButton_"][class*="soundButtonInteractive_"] { animation: none !important; transition: none !important; }
 }
 
 /* ==== soundboard popouts docked to the dock stack (from the auto-captured sound.json) ====
@@ -3770,10 +3747,10 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
    stack growing upward. CSS anchor positioning: the dock is the anchor, the popout layer is pinned to its top edge */
 @supports (anchor-name: --a) {
     section[class*="panels_"] { anchor-name: --hxh-stack; }
-    [class*="layer_"]:has(> [class*="animatorRight_"] > div > [role="dialog"] > [class*="container_"] > [class*="soundList_"]) { --hxh-pop-w: var(--hxh-island); }
-    [class*="layer_"]:has(> [class*="animatorRight_"] > div > [class*="picker_"] > [class*="gridNoticeWrapper_"]) { --hxh-pop-w: var(--hxh-sb-w); }
-    [class*="layer_"]:has(> [class*="animatorRight_"] > div > [role="dialog"] > [class*="container_"] > [class*="soundList_"]),
-    [class*="layer_"]:has(> [class*="animatorRight_"] > div > [class*="picker_"] > [class*="gridNoticeWrapper_"]) {
+    [class*="layer_"]:has(> .animatorRight_98D4cN > div > [role="dialog"] > * > .soundList_KljP7l) { --hxh-pop-w: var(--hxh-island); }
+    [class*="layer_"]:has(> .animatorRight_98D4cN > div > * > .gridNoticeWrapper_6EKaag) { --hxh-pop-w: var(--hxh-sb-w); }
+    [class*="layer_"]:has(> .animatorRight_98D4cN > div > [role="dialog"] > * > .soundList_KljP7l),
+    [class*="layer_"]:has(> .animatorRight_98D4cN > div > * > .gridNoticeWrapper_6EKaag) {
         position: fixed !important;
         top: auto !important;
         right: auto !important;
@@ -3782,9 +3759,9 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     }
 }
 /* Discord fades the wrapper; a see-through ancestor holds the blur back, so the popout animates itself */
-[class*="animatorRight_"]:has(> div > [role="dialog"] > [class*="container_"] > [class*="soundList_"]) { animation: none !important; opacity: 1 !important; }
+[class*="animatorRight_"]:has(> div > [role="dialog"] > * > .soundList_KljP7l) { animation: none !important; opacity: 1 !important; }
 /* Suggested Sounds: same glass as the stack, lower corners tucked toward it */
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) {
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) {
     background: var(--hxh-topglass-bg) !important;
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
@@ -3793,40 +3770,40 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
     transform-origin: left bottom;
     animation: hxh-sb-in .22s cubic-bezier(.2, .8, .3, 1);
 }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="headerText_"] { color: var(--text-muted); opacity: .85; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="headerText_"] { color: var(--text-muted); opacity: .85; }
 /* "See All" in the theme accent instead of blurple */
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="textButton_"] { color: var(--hxh-accent) !important; }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="textButton_"]:hover { text-decoration: underline; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"] { color: var(--hxh-accent) !important; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"]:hover { text-decoration: underline; }
 /* the big picker matches: tucked lower corners */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) { border-radius: 22px 22px 12px 12px !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="categoryList_"] { border-radius: 0 0 0 12px !important; }
-@media (prefers-reduced-motion: reduce) { [role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) { animation: none !important; } }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) { border-radius: 22px 22px 12px 12px !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="categoryList_"] { border-radius: 0 0 0 12px !important; }
+@media (prefers-reduced-motion: reduce) { [role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) { animation: none !important; } }
 
 
 /* ==== soundboard, minimal pass: narrow enough to sit centred on the stack ==== */
 /* Suggested Sounds: exactly the stack's width, two columns, light glass (the stack's heavy blur is costly on a popout) */
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) {
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) {
     width: var(--hxh-island) !important;
     box-sizing: border-box;
     padding: 12px !important;
     border-radius: 22px 22px 10px 10px !important;
 }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) > [class*="headerContainer_"] { width: auto !important; margin-bottom: 8px; }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="headerText_"] { font-size: 12px; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) > [class*="headerContainer_"] { width: auto !important; margin-bottom: 8px; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="headerText_"] { font-size: 12px; }
 [role="dialog"] > [class*="container_"] > [class*="soundList_"] {
     width: auto !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px !important;
 }
 /* See All picker: the narrowest width where Discord still lays out two tiles per row, like Suggested Sounds */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) { width: var(--hxh-sb-w) !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="header_"] [class*="wrapper_"] { width: auto !important; flex: 1; min-width: 0; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="listWrapper_"],
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="gridNoticeWrapper_"] { width: calc(100% - 48px) !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) { width: var(--hxh-sb-w) !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="wrapper_"] { width: auto !important; flex: 1; min-width: 0; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="listWrapper_"],
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="gridNoticeWrapper_"] { width: calc(100% - 48px) !important; }
 /* quiet section headers, plain category column, no Nitro upsell bar */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) [class*="sectionTitle_"] { font-size: 11px !important; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted) !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="categoryList_"] { background: transparent !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) [class*="upsellContainer_"] { display: none !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="sectionTitle_"] { font-size: 11px !important; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted) !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="categoryList_"] { background: transparent !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="upsellContainer_"] { display: none !important; }
 /* tiles everywhere: borderless, names never spill */
 [class*="soundButtonWrapper_"] { width: auto !important; min-width: 0; }
 [class*="soundButton_"][class*="soundButtonInteractive_"] { width: 100% !important; box-sizing: border-box; border-color: transparent !important; background: rgba(255, 255, 255, 0.045) !important; }
@@ -3840,16 +3817,157 @@ section[class*="panels_"] > [class*="wrapper_"]:has([class*="rtcConnectionStatus
 [class*="soundButtonWrapper_"], [class*="soundButton_"][class*="soundButtonInteractive_"] { border-radius: 999px !important; }
 [class*="soundButton_"] [class*="buttonOverlayBackground_"] { border-radius: 999px !important; }
 /* Suggested Sounds header: quiet label + a small pill See All */
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) > [class*="headerContainer_"] { align-items: center; padding: 0 2px; }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="textButton_"] {
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) > [class*="headerContainer_"] { align-items: center; padding: 0 2px; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"] {
     padding: 3px 10px !important;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     font-size: 12px;
     transition: background-color .15s ease;
 }
-[role="dialog"] > [class*="container_"]:has(> [class*="soundList_"]) [class*="textButton_"]:hover { background: rgba(255, 255, 255, 0.14); text-decoration: none; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"]:hover { background: rgba(255, 255, 255, 0.14); text-decoration: none; }
 /* See All picker: pill search with a quiet white focus ring instead of the blurple one */
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) { border-radius: 22px 22px 10px 10px !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="header_"] [class*="hasLeading_"] { border-radius: 999px !important; }
-[class*="picker_"][role="dialog"]:has(> [class*="gridNoticeWrapper_"]) > [class*="header_"] [class*="hasLeading_"]:focus-within { border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: none !important; outline: none !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) { border-radius: 22px 22px 10px 10px !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"] { border-radius: 999px !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"]:focus-within { border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: none !important; outline: none !important; }
+
+/* ==== thread side panel (from thread probe) ====
+   The panel spans the full window height under the server bar. Its header becomes the same glass strip as the main
+   channel header: just under the bar, with the glass reaching up over the bar, so messages scroll under both.
+   The message list already gets the main chat's top padding (bar + header), so nothing else moves. */
+[class*="chatLayerWrapper_"] > [class^="container_"] {
+    border-radius: 0 !important;
+    border-top: 0 !important;
+    border-left: var(--hxh-dpx) solid var(--hxh-glass-border) !important;
+    transition: border-color .15s ease;
+    animation: hxh-thread-in .15s ease-out;
+}
+/* the resize grip: the divider line brightens while you can drag */
+[class*="chatLayerWrapper_"] > [class*="resizeHandle_"]:hover + [class^="container_"] {
+    border-left-color: rgba(255, 255, 255, 0.2) !important;
+}
+@keyframes hxh-thread-in { from { opacity: 0; } }
+
+/* both views: header is a transparent strip, glass reaching up over the bar */
+[class*="chatLayerWrapper_"] > [class^="container_"] > section[class*="themed_"],
+[class*="chatLayerWrapper_"] > [class^="container_"] > section > section[class*="themed_"] {
+    height: var(--app-info-bar-height) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    justify-content: center !important;
+    box-sizing: border-box;
+    background: transparent !important;
+    border-bottom: 0 !important;
+}
+[class*="chatLayerWrapper_"] > [class^="container_"] > section[class*="themed_"]::before,
+[class*="chatLayerWrapper_"] > [class^="container_"] > section > section[class*="themed_"]::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--hxh-header-top));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--hxh-barglass-bg) calc(var(--hxh-header-top) - 14px), var(--hxh-topglass-bg) calc(var(--hxh-header-top) + 10px));
+    backdrop-filter: var(--hxh-topglass-filter);
+}
+/* open thread: the header floats so messages scroll under it (the list already has bar + header padding) */
+[class*="chatLayerWrapper_"] > [class^="container_"] > section[class*="themed_"] {
+    position: absolute !important;
+    top: var(--hxh-header-top);
+    left: 0;
+    right: 0;
+    z-index: 6;
+}
+/* New Thread form: nothing scrolls, so the form just starts below the bar and the header stays in the flow */
+[class*="chatLayerWrapper_"] > [class^="container_"] > section:has(> section.themed_ybUK7Z) {
+    padding-top: var(--hxh-header-top) !important;
+    box-sizing: border-box;
+}
+
+/* ==== safe zone (--hxh-safe-zone in the settings block) ==== */
+/* message box: same gap below it as beside it, in main chat, open threads and the New Thread form */
+form[class*="form_"]:has(> div > .channelBottomBarArea_z_gUBg) {
+    padding-left: var(--hxh-safe-zone) !important;
+    padding-right: var(--hxh-safe-zone) !important;
+}
+[class*="channelBottomBarArea_"] > [class*="channelTextArea_"] { margin-bottom: var(--hxh-safe-zone) !important; }
+[class*="submitContainer_"] > [class*="channelTextArea_"] { margin: 0 var(--hxh-safe-zone) var(--hxh-safe-zone) !important; }
+/* the dock lifts by the same amount so it stays level with the message box */
+:is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="panels_"], [class*=" panels_"]) { bottom: var(--hxh-safe-zone) !important; }
+
+/* message avatars sit in the same column as the message box's + button (main chat and threads):
+   + centre = safe zone + 29px (box border, inner padding, button), avatar centre = side margin + 16px inset + 20px half-width */
+:root:root { --chat-side-margin: calc(var(--hxh-safe-zone) - 7px) !important; }
+/* thread intro (icon, title, "Started by") lines up with the avatars */
+[class*="chatLayerWrapper_"] [data-list-id="chat-messages"] > [class^="container_"] { margin-left: calc(var(--chat-side-margin) + 16px) !important; margin-right: calc(var(--chat-side-margin) + 16px) !important; }
+[class*="chatLayerWrapper_"] [data-list-id="chat-messages"] [role="separator"] { margin-left: 24px !important; margin-right: 24px !important; }
+
+/* DM column: rows and the Find button sit --hxh-safe-zone from both edges (rows already have 8px, the scrollbar gutter 8px) */
+nav[class*="privateChannels_"] > [class*="searchBar_"] {
+    padding-left: var(--hxh-safe-zone) !important;
+    padding-right: var(--hxh-safe-zone) !important;
+}
+nav[class*="privateChannels_"] > [class*="scrollerBase_"] {
+    padding-left: calc(var(--hxh-safe-zone) - 8px) !important;
+    padding-right: calc(var(--hxh-safe-zone) - 8px) !important;
+}
+/* the last row scrolls fully clear of the lifted dock, with a little air (channel list too) */
+[class*="sidebarList_"] [class*="scrollerBase_"] {
+    padding-bottom: calc(var(--hxh-dock-room) + var(--hxh-safe-zone)) !important;
+    scroll-padding-bottom: calc(var(--hxh-dock-room) + var(--hxh-safe-zone));
+}
+
+/* ==== search bars: one pill style (from dm probe) ==== */
+/* chat header search: pill, like the message box and the soundboard search */
+[class*="search_"] > [class*="searchBar_"] { border-radius: 999px !important; }
+[class*="search_"] > [class*="searchBar_"] [class*="editor_"] { padding-left: 10px !important; }
+/* DM "Find or start a conversation": same glass pill, text left, magnifier on the right like the header search */
+nav[class*="privateChannels_"] > [class*="searchBar_"] > button {
+    position: relative;
+    height: 32px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 999px !important;
+    color: var(--text-muted) !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+nav[class*="privateChannels_"] > [class*="searchBar_"] > button:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+nav[class*="privateChannels_"] > [class*="searchBar_"] > button > [class*="buttonChildrenWrapper_"] {
+    justify-content: flex-start !important;
+    padding: 0 36px 0 15px !important;
+}
+nav[class*="privateChannels_"] > [class*="searchBar_"] > button::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* ==== rounded window corners (--hxh-window-radius; needs Vencord window transparency, which is on) ==== */
+/* shortcut: CSS can't tell when the window is maximized, so corners stay rounded then too; set 0px to turn off */
+html, body { background: transparent !important; }
+#app-mount {
+    border-radius: var(--hxh-window-radius);
+    overflow: hidden;
+}
+/* hairline edge like macOS, drawn above everything and click-through */
+#app-mount::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border-radius: var(--hxh-window-radius);
+    box-shadow: inset 0 0 0 var(--hxh-dpx) rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 2147483647;
+}
