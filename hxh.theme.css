@@ -2,7 +2,7 @@
  * @name hxh
  * @author hxntxihero
  * @version 2026.12.05
- * @description Glass, minimal Discord theme for Vencord and the Desktop Visual Refresh: horizontal server bar, one-piece glass top bar, grouped member list, glass dock.
+ * @description Glass, minimal Discord theme for Vencord and the Desktop Visual Refresh: horizontal server bar, one-piece glass top bar, clean member list, glass dock.
  *   Built on Alexis Modern by AlexisJonsson (original), forked by OlavWolfiken, with fixes by OnkoFonko.
 **/
 
@@ -20,12 +20,14 @@
     --hxh-banner-fade: 48px; /* native style: how tall the fade at the bottom of the banner is */
     --hxh-voice-hover: both; /* hovering a voice channel: icon = speaker turns into a green join icon, mark = thin green bar on the left, both = icon + mark, stock = nothing extra */
     --hxh-category-align: left; /* channel list category labels: left or center */
+    --hxh-menu-icons: on; /* right-click menus: on = an outline icon beside each item, off = Discord's labels only */
     --hxh-menu: essentials; /* right-click menus: full = Discord stock, essentials = rarely used items hidden, minimal = only the everyday handful */
     --hxh-typing-dots: discord; /* typing indicator dots: discord = stock bounce, alexis = the original theme's small white dots that breathe together */
     --hxh-accent: #ececf1; /* settings controls (switches, radios, tabs) when on/selected; white by default to match the theme marks, e.g. #5865f2 for Discord blurple */
     --hxh-accent-ink: #141416; /* colour drawn on top of the accent (switch knob, radio dot) */
     --hxh-safe-zone: 12px; /* breathing room: gap under and beside the message box (chat + threads), dock lift, DM list side gutters */
     --hxh-bar-glass: .78; /* top server bar tint, 0-1: high = the same frosted strip over the channel list and the chat; low = more see-through (shows the seam) */
+    --hxh-profile-tint: on; /* profile popouts of people with profile colours: on = a faint wash of their two colours at the top of the glass, off = plain glass for everyone */
     --hxh-window-radius: 10px; /* rounded window corners (needs Vencord Settings > Enable window transparency); 0px = square */
 
     /*Server List*/
@@ -664,42 +666,36 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     animation: var(--dialog-fade-in-from-top)
 } */
 
+/* role pills (profile popout, full profile): edgeless light wells like the game tags, real padding so long names
+   don't run into the round end, a small colour dot instead of the old 24px ring */
 :is([class^="role_"],[class*=" role_"]) {
-    background-color: rgba(196, 196, 196, .1);
-    transition: filter .15s ease
-}
-
-:is([class^="role_"],[class*=" role_"]) {
+    box-sizing: border-box;
+    height: 24px;
+    margin: 0 4px 4px 0;
+    padding: 0 10px 0 7px !important;
+    gap: 6px;
     font-size: 12px;
     font-weight: 500;
-    border: 0 solid;
-    border-radius: 4px;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-    height: 22px;
-    min-width: 22px;
-    margin: 0 4px 4px 0;
-    padding: 2px;
-    filter: brightness(.8)
+    background-color: rgba(255, 255, 255, .06) !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    filter: none !important;
+    transition: background-color .15s ease;
 }
-
-:is([class^="role_"],[class*=" role_"]):hover {
-    background-color: rgba(255, 255, 255, .1);
-    filter: brightness(1)
-}
-
-:is([class^="roleCircle_"],[class*=" roleCircle_"]) {
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
+:is([class^="role_"],[class*=" role_"]):hover { background-color: rgba(255, 255, 255, .1) !important; }
+[class*="roleTag_"] { border-radius: 999px !important; }
+[class*="roleTag_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
+:is([class^="role_"],[class*=" role_"]) > [class*="roleCircle_"] {
+    flex: 0 0 auto;
+    width: 10px !important;
+    height: 10px !important;
+    margin: 0 !important;
     padding: 0;
-    margin-right: -2px;
-    margin-left: -2px;
-    border: 7px solid transparent;
-    background-clip: padding-box;
-    box-sizing: border-box;
-    cursor: pointer
+    border: 0 !important;
+    border-radius: 50%;
+    cursor: pointer;
 }
+:is([class^="role_"],[class*=" role_"]) > [class*="roleIcon_"] { margin-left: 0 !important; }
 
 :is([class^="addButtonIcon_"],[class*=" addButtonIcon_"]) {
     width: 16px;
@@ -1236,8 +1232,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* banner keeps its colour but fades into the glass instead of a hard edge */
 .user-profile-popout :is([class^="banner_"], [class*=" banner_"]):is([class*="fill_"]) {
     border-radius: 16px 16px 0 0 !important;
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0.35));
-    mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0.35));
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent);
 }
 
 /* cards: Game Collection, menus (Edit Profile / Online / Badges / Orbs / Switch Accounts / Copy ID) */
@@ -1254,6 +1250,352 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 .user-profile-popout :is([class^="menuItemInner_"], [class*=" menuItemInner_"]):hover {
     background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ---- profile popout parts (profile.json): glass instead of solid blocks ---- */
+/* 1. message box at the bottom: the same pill as the chat composer, lighter so it reads on the glass */
+.user-profile-popout [class*="footer_"] [class*="channelTextArea_"] { border-color: transparent !important; }
+.user-profile-popout [class*="footer_"] [class*="scrollableContainer_"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.user-profile-popout [class*="footer_"] [class*="channelTextArea_"]:focus-within [class*="scrollableContainer_"] {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: color-mix(in srgb, var(--hxh-accent) 30%, transparent) !important;
+}
+
+/* 2. status bubble next to the avatar (+ its two thought circles) and the edit/delete popover above it */
+:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_::before,
+:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_::after { content: none !important; } /* the thought circles read as smudges on the glass */
+:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_ {
+    background-color: rgba(34, 34, 38, 0.78) !important;
+    border-color: var(--hxh-glass-border) !important;
+}
+:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_ { backdrop-filter: blur(16px) saturate(1.4); }
+:is(.user-profile-popout, .user-profile-modal-v2) .inner_rmCN9_ { background: transparent !important; }
+/* the react/reply (or edit/delete) chip that shows when you hover a status: glass pill, soft hover wells, rises in */
+.statusPopover_yDAPhH {
+    background-color: rgba(26, 26, 30, 0.62) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(20px) saturate(1.5) !important;
+    translate: 0 3px; /* rises into place when shown (a transition, not keyframes: see below) */
+    transition: transform .2s cubic-bezier(.2, .8, .3, 1), translate .2s cubic-bezier(.2, .9, .3, 1), box-shadow .2s ease !important;
+}
+.statusPopover_yDAPhH:is(.visible_yDAPhH, :hover) { translate: none; }
+/* lifts a hair while hovered, the same recipe as the profile cards */
+.statusPopover_yDAPhH:hover {
+    transform: translateY(round(-1.6px, var(--hxh-dpx)));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.statusPopover_yDAPhH .button_yDAPhH { color: rgba(255, 255, 255, 0.72); transition: background-color .12s ease, color .12s ease; }
+.statusPopover_yDAPhH .button_yDAPhH:hover { background: rgba(255, 255, 255, 0.1) !important; color: #fff; }
+.statusPopover_yDAPhH .button_yDAPhH:active { background: rgba(255, 255, 255, 0.14) !important; }
+.statusPopover_yDAPhH .button_yDAPhH:focus-visible { outline: 2px solid color-mix(in srgb, var(--hxh-accent) 60%, transparent); outline-offset: -2px; }
+/* never replace Discord's fadeIn keyframes here: the chip is pointer-events:none until that animation runs, so swapping it made the buttons unclickable */
+@media (prefers-reduced-motion: reduce) { .statusPopover_yDAPhH, .statusPopover_yDAPhH:hover { transform: none; translate: none; transition: none !important; } }
+
+/* 4. badges sit flat (no grey disc each), group pill + server tag + banner buttons as hairline glass */
+.user-profile-popout img[class*="badge_"]::before { background: transparent !important; }
+.user-profile-popout [class*="container_"][role="group"]::before,
+.user-profile-popout [class*="guildTagPill_"] {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--hxh-glass-border) !important;
+}
+.user-profile-popout img[class*="badge_"] { transition: transform .15s cubic-bezier(.2, .9, .3, 1); }
+.user-profile-popout img[class*="badge_"]:hover { transform: translateY(round(-1px, var(--hxh-dpx))); }
+.user-profile-popout [class*="bannerButton_"] {
+    background-color: rgba(0, 0, 0, 0.38) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px) saturate(1.4);
+    transition: background-color .12s ease;
+}
+.user-profile-popout [class*="bannerButton_"]:hover { background-color: rgba(0, 0, 0, 0.55) !important; }
+
+/* cards lift a hair on hover, the same recipe as the Friends list avatars */
+.user-profile-popout [class*="overlay_"][class*="card_"] { transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s ease; }
+.user-profile-popout [class*="overlay_"][class*="card_"]:hover {
+    transform: translateY(round(-1.6px, var(--hxh-dpx)));
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* 5. content rises in just after the glass pops (opacity + 4px translate, staggered) */
+@keyframes hxh-rise {
+    from { opacity: 0; translate: 0 4px; }
+    to { opacity: 1; translate: none; }
+}
+.user-profile-popout > [class*="inner_"] > [class*="body_"] > *,
+.user-profile-popout > [class*="inner_"] > [class*="footer_"] {
+    animation: hxh-rise .22s cubic-bezier(.2, .9, .3, 1) .04s backwards;
+}
+.user-profile-popout > [class*="inner_"] > [class*="body_"] > :nth-child(2) { animation-delay: .07s; }
+.user-profile-popout > [class*="inner_"] > [class*="body_"] > :nth-child(3) { animation-delay: .1s; }
+.user-profile-popout > [class*="inner_"] > [class*="body_"] > :nth-child(n+4),
+.user-profile-popout > [class*="inner_"] > [class*="footer_"] { animation-delay: .13s; }
+@media (prefers-reduced-motion: reduce) {
+    .user-profile-popout > [class*="inner_"] > [class*="body_"] > *,
+    .user-profile-popout > [class*="inner_"] > [class*="footer_"] { animation: none !important; }
+    .user-profile-popout img[class*="badge_"],
+    .user-profile-popout [class*="overlay_"][class*="card_"] { transition: none; }
+}
+
+/* 6. profile colours: no 2px frame; --hxh-profile-tint: on keeps the person's two theme colours as a faint wash at the top */
+.user-profile-popout.custom-theme-background { padding: 0 !important; }
+@container style(--hxh-profile-tint: on) {
+    .user-profile-popout.custom-theme-background {
+        background:
+            linear-gradient(to bottom,
+                color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent),
+                color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 45%,
+                transparent 75%),
+            rgba(22, 22, 22, 0.42) !important;
+    }
+}
+
+/* ---- full profile window (profile-full.json): the settings-screen glass, light card wells, accent tabs ---- */
+/* 1. glass window; the left column is a faint lighter area instead of a solid slab */
+.user-profile-modal-v2 {
+    background: rgba(14, 14, 16, 0.6) !important;
+    backdrop-filter: blur(24px) saturate(1.5) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.user-profile-modal-v2 > [class*="inner_"] { background: transparent !important; }
+.user-profile-modal-v2 main[class*="profile_"] {
+    background: rgba(255, 255, 255, 0.03) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* banner fades softly into the glass (same fade as the popout; replaces Discord's avatar cut-out mask) */
+.user-profile-modal-v2 [class*="banner_"][class*="fill_"] {
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent) !important;
+    mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent) !important;
+}
+/* status bubble: behind it is only the dark window, so the blur shows nothing; a denser frosted fill reads as glass */
+.user-profile-modal-v2 .outer_rmCN9_ { background-color: rgba(40, 40, 46, 0.88) !important; }
+/* tab row: it scrolls sideways only when the tabs overflow, so no scrollbar */
+.user-profile-modal-v2 [class*="tabListScroller_"] { scrollbar-width: none !important; }
+.user-profile-modal-v2 [class*="tabListScroller_"]::-webkit-scrollbar { display: none !important; }
+/* less dead space at the sides: tighter window padding, the right column takes the freed width */
+.user-profile-modal-v2 [class*="profileContentInner_"] { padding-left: 24px !important; padding-right: 12px !important; }
+.user-profile-modal-v2 [class*="profileContentColumns_"] { flex: 1 1 auto; min-width: 0; }
+.user-profile-modal-v2 .container_y4ZEM5 { flex: 1 1 auto; min-width: 0; }
+
+/* 2. cards: the Active Now card recipe (one tinted surface, one hairline, the dock's shadow, a top highlight).
+   Hover = a deeper shadow + brighter edge fading in on pseudos; the small cards also lift (the big game sections stay put,
+   their covers lift instead) */
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed) {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: translate .25s cubic-bezier(.2, .8, .3, 1);
+}
+.user-profile-modal-v2 .container_K8U7Ed { box-shadow: none !important; }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before,
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after { z-index: -1; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before { z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::before,
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::after { opacity: 1; }
+.user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):hover { translate: 0 round(-2px, var(--hxh-dpx)); }
+.user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):active { translate: 0 0; }
+
+/* 3. tabs: the Friends page pills; the open tab is an accent pill whose fill pops in under the text (text never scales) */
+.user-profile-modal-v2 [class*="tabListScroller_"] { /* room for the pills: padding grows, margin shrinks by the same amount */
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    padding-left: 14px !important;
+    margin-top: -8px !important;
+    margin-bottom: -8px !important;
+    margin-left: 18px !important;
+}
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF { overflow: visible !important; isolation: isolate; transition: color .15s ease; }
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF::after { content: none !important; }
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF::before {
+    content: "";
+    position: absolute;
+    inset: -6px -10px 10px; /* the item has 16px padding under its text */
+    z-index: -1;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF:hover::before { opacity: 1; }
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF.selected_6zZYhF { color: var(--hxh-accent-ink) !important; }
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF.selected_6zZYhF::before {
+    opacity: 1;
+    background: var(--hxh-accent);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: hxh-tab-pill .34s cubic-bezier(.3, 1.4, .5, 1);
+}
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF:focus-visible { outline: none; }
+.user-profile-modal-v2 .top_6zZYhF .item_6zZYhF:focus-visible::before { opacity: 1; box-shadow: 0 0 0 2px var(--hxh-accent); }
+
+/* 4. Message = outlined accent pill (like Add Friend); icon buttons + the close button = round glass */
+.user-profile-modal-v2 [class*="profileButtons_"] button[class*="primary_"] {
+    background: transparent !important;
+    color: var(--hxh-accent) !important;
+    border-color: transparent !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hxh-accent) 45%, transparent) !important;
+    transition: background-color .15s ease;
+}
+.user-profile-modal-v2 [class*="profileButtons_"] button[class*="primary_"]:hover { background: rgba(255, 255, 255, 0.06) !important; }
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: var(--hxh-glass-border) !important;
+    border-radius: 999px !important;
+    transition: background-color .15s ease;
+}
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:hover { background: rgba(255, 255, 255, 0.11) !important; }
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:active { background: rgba(255, 255, 255, 0.15) !important; }
+.user-profile-modal-v2 [class*="profileButtons_"] button > *,
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"] > * { border-radius: inherit !important; }
+.user-profile-modal-v2 button:is([class*="primary_"], [class*="secondary_"]):focus-visible,
+[class*="modalHeaderButtons_"] button:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* 5. switching tabs: the new content rises in (hxh-rise is the popout's keyframes) */
+.user-profile-modal-v2 [class*="tabPanelScroller_"] > * { animation: hxh-rise .22s cubic-bezier(.2, .9, .3, 1) backwards; }
+.user-profile-modal-v2 [class*="tabPanelScroller_"] > :nth-child(2) { animation-delay: .04s; }
+.user-profile-modal-v2 [class*="tabPanelScroller_"] > :nth-child(n+3) { animation-delay: .08s; }
+@media (prefers-reduced-motion: reduce) {
+    .user-profile-modal-v2 [class*="tabPanelScroller_"] > * { animation: none !important; }
+    .user-profile-modal-v2 .top_6zZYhF .item_6zZYhF.selected_6zZYhF::before { animation: none; }
+    .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed) { transition: none; }
+    .user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):hover { translate: none; }
+}
+
+/* ---- full profile: Board + Activity tab contents (same type and tile recipe as Active Now) ---- */
+/* titles: sentence case, semibold, slightly tight, like the Active Now header and card titles */
+.user-profile-modal-v2 .title_ltNcM4 h3 { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: #fff !important; }
+.user-profile-modal-v2 [class*="tabPanelScroller_"] .header_NcvRRg h3 { font-size: 16px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: #fff !important; }
+/* the "..." menu buttons: dim until their card is hovered, round glass well on hover */
+.user-profile-modal-v2 :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8) {
+    border-radius: 50%;
+    opacity: .55;
+    transition: background-color .15s ease, opacity .15s ease;
+}
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8):hover :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8),
+.user-profile-modal-v2 :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8):focus-visible { opacity: 1; }
+.user-profile-modal-v2 .menuButton_ltNcM4:hover { background: rgba(255, 255, 255, 0.09); }
+/* game covers + activity art: rounded tiles with the Active Now icon shadow; covers lift on hover instead of Discord's zoom */
+.user-profile-modal-v2 .gameCoverImage_R0hw0B,
+.user-profile-modal-v2 .card_Bu4Al8 .imagePosition_1AI0dL {
+    border-radius: 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+    transition: box-shadow .25s ease;
+}
+.user-profile-modal-v2 .gameCoverImage_R0hw0B img { border-radius: 10px !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B { border-radius: 10px !important; transition: transform .25s cubic-bezier(.2, .8, .3, 1) !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:hover { transform: translateY(round(-2px, var(--hxh-dpx))) !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:hover .gameCoverImage_R0hw0B { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45) !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:active { transform: none !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+/* game tags (Love it, ...): edgeless light wells, like the Active Now activity blocks */
+.user-profile-modal-v2 .tag_E5LDT0 {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: transparent !important;
+    border-radius: 999px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .user-profile-modal-v2 .hoverActiveEffect_R0hw0B { transition: none !important; }
+    .user-profile-modal-v2 .hoverActiveEffect_R0hw0B:is(:hover, :active) { transform: none !important; }
+}
+
+/* ---- full profile: Mutual Servers + Mutual Friends rows (profile-mutuals.json): the member/DM list rows ---- */
+/* each row is a small card, the same recipe as the Board/Activity cards: tinted surface, hairline, soft shadow.
+   Hover = lift + deeper shadow + brighter edge, and an arrow slides in on the right (the row opens the server / profile) */
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) {
+    position: relative;
+    isolation: isolate;
+    margin-block: 3px !important;
+    padding: 8px 40px 8px 8px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: translate .25s cubic-bezier(.2, .8, .3, 1), box-shadow .25s ease;
+}
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible) {
+    translate: 0 round(-2px, var(--hxh-dpx));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13), 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):active { translate: 0 0; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0)::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'm9%206%206%206-6%206'%2F%3E%3C%2Fsvg%3E") center / 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'm9%206%206%206-6%206'%2F%3E%3C%2Fsvg%3E") center / 16px no-repeat;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .2s ease, transform .25s cubic-bezier(.2, .8, .3, 1);
+    pointer-events: none;
+}
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible)::after { opacity: .7; transform: none; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):focus-visible { outline: 2px solid color-mix(in srgb, var(--hxh-accent) 60%, transparent); outline-offset: 2px; }
+/* names: the display face at medium weight, slightly tight; lighter than the old semibold, still clearly the row title */
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) :is(.name_wt-YD5, .displayName__Bgzj0) { font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92); }
+/* server icon / friend avatar: the Active Now tile shadow, lifts a hair on hover */
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > :is(.icon_wt-YD5, .noIcon_wt-YD5),
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) .avatar__Bgzj0 {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s ease;
+}
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover > :is(.icon_wt-YD5, .noIcon_wt-YD5),
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover .avatar__Bgzj0 {
+    transform: translateY(round(-1.6px, var(--hxh-dpx)));
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+}
+/* servers without an icon: a neutral glass tile instead of blurple */
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > .noIcon_wt-YD5 { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+/* the rows rise in one after another when the tab opens (hxh-rise on the tab panel children; a quicker per-row stagger) */
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(1) { animation-delay: 0.00s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(2) { animation-delay: 0.03s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(3) { animation-delay: 0.06s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(4) { animation-delay: 0.09s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(5) { animation-delay: 0.12s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(6) { animation-delay: 0.15s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(7) { animation-delay: 0.18s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(8) { animation-delay: 0.21s !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(n+9) { animation-delay: .24s !important; }
+@media (prefers-reduced-motion: reduce) {
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0),
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0)::after,
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > :is(.icon_wt-YD5, .noIcon_wt-YD5),
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) .avatar__Bgzj0 { transition: none; }
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover > :is(.icon_wt-YD5, .noIcon_wt-YD5),
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover .avatar__Bgzj0 { transform: none; }
+    .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible) { translate: none; }
+}
+
+/* 6. profile colours: the same faint top wash as the popout (--hxh-profile-tint) */
+@container style(--hxh-profile-tint: on) {
+    .user-profile-modal-v2.custom-theme-background {
+        background:
+            linear-gradient(to bottom,
+                color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent),
+                color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 40%,
+                transparent 70%),
+            rgba(14, 14, 16, 0.6) !important;
+    }
 }
 
 /* ==== real top-bar blur: content runs up under the bar ==== */
@@ -1467,43 +1809,96 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 
 
-/* ==== member list (ported) ==== */
-/* members scroll under the glass header too: pad the scroller, not the wrapper */
+/* ==== member list (members.json): a flat list like the DM list. Colour, opacity and transform only: Discord places rows
+   from fixed heights (virtualized), so no size changes ==== */
+/* members scroll under the glass header: pad the scroller, not the wrapper; a hairline (shadow, no width) separates it from the chat */
 :is([class^="membersWrap_"], [class*=" membersWrap_"]) {
     padding-top: 0 !important;
-    background: rgba(255, 255, 255, 0.015) !important;
-    border-left: 1px solid var(--hxh-glass-border);
+    background: transparent !important;
+    box-shadow: inset 1px 0 0 var(--hxh-glass-border);
 }
-
 [data-list-id^="members"] {
     padding-top: calc(var(--hxh-header-top) + var(--app-info-bar-height)) !important;
     box-sizing: border-box;
 }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] { margin: 0 8px !important; max-width: unset !important; background: transparent !important; }
 
+/* rows: the DM list recipe. Glass on ::before, only its opacity animates; appears instantly, fades out on leave */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] > [class*="childContainer_"] {
+    background: transparent !important;
+    border-radius: 8px !important;
+    isolation: isolate;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] > [class*="childContainer_"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 0;
+    transition: opacity .12s ease;
+    pointer-events: none;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:is(:hover, :focus-visible) > [class*="childContainer_"]::before { opacity: 1; transition-duration: 0s; }
+/* the member whose popout is open: soft fill + the accent mark on the left edge, like the open DM */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:is([aria-expanded="true"], [class*="selected_"]) > [class*="childContainer_"]::before { opacity: 1; background: rgba(255, 255, 255, 0.07); }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:is([aria-expanded="true"], [class*="selected_"]) > [class*="childContainer_"]::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: calc(50% - 10px);
+    width: 4px;
+    height: 20px;
+    border-radius: 0 4px 4px 0;
+    background: var(--hxh-accent);
+    animation: hxh-channel-mark .25s cubic-bezier(.2, .9, .3, 1.2);
+    pointer-events: none;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:focus-visible { outline: none; }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:focus-visible > [class*="childContainer_"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hxh-accent) 60%, transparent); }
+/* nameplates (animated colour bands) hidden, like in the DM list */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] > [class*="childContainer_"] > [class*="container_AFi54G"] { display: none !important; }
+/* avatar lifts a hair on hover, like the Friends list */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="avatar_"] > [class*="wrapper_"] { transition: transform .2s cubic-bezier(.2, .8, .3, 1); }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:hover [class*="avatar_"] > [class*="wrapper_"] { transform: translateY(round(-1.6px, var(--hxh-dpx))); }
+/* activity / custom status line: quieter */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="subText_"] { opacity: .7; }
 
+/* group labels: small caps, lined up with the avatars (row margin 8 + row padding 8) */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="membersGroup_"] {
+    padding-left: 16px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="membersGroupHeader_"] > span:last-of-type { opacity: .55; }
 
-/* member rows: 42px, rounded hover card */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) {
-    margin: 0 8px !important;
-    max-width: unset !important;
+/* server tags and APP badges: small hairline glass chips instead of grey / blurple blocks */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="clanTag_"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    border-radius: 6px !important;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="botTagRegular_"] {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-normal, #dbdee1) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    border-radius: 6px !important;
 }
 
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    border-radius: 8px;
-    transition: background-color .15s ease;
-}
+/* offline members: faded and grey until pointed at */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"][class*="offline_"] { opacity: 1 !important; }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"][class*="offline_"] > [class*="childContainer_"] > * { opacity: .4; filter: grayscale(1); transition: opacity .15s ease, filter .15s ease; }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"][class*="offline_"]:is(:hover, :focus-visible) > [class*="childContainer_"] > * { opacity: 1; filter: none; }
 
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]):hover > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    background-color: rgba(255, 255, 255, 0.04) !important;
-}
-
-/* offline members fade back */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"])[class*="offline_"] {
-    opacity: .35;
-    transition: opacity .15s ease;
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"])[class*="offline_"]:hover {
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+    :is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] > [class*="childContainer_"]::before,
+    :is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="avatar_"] > [class*="wrapper_"] { transition: none; }
+    :is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"]:hover [class*="avatar_"] > [class*="wrapper_"] { transform: none; }
+    :is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] > [class*="childContainer_"]::after { animation: none; }
 }
 
 /* ==== fix pass 4 ==== */
@@ -1560,47 +1955,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="newMessagesBar_"] [class*="barButtonAlt_"]:hover { text-decoration: underline; }
 [class*="newMessagesBar_"] [class*="barButtonAlt_"] svg { width: 14px; height: 14px; }
 
-/* ==== member list redesign (visual only: Discord positions rows from fixed 42px sizes, so no size changes) ==== */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)) !important;
-}
-
-/* group header: small caps label + fading rule line */
-:is([class^="membersGroup_"], [class*=" membersGroup_"]) {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--text-muted) !important;
-}
-:is([class^="membersGroupHeader_"], [class*=" membersGroupHeader_"]) { align-items: center; }
-:is([class^="membersGroupHeader_"], [class*=" membersGroupHeader_"]) > span:last-of-type { opacity: .6; }
-:is([class^="membersGroupHeader_"], [class*=" membersGroupHeader_"])::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    margin-left: 10px;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0.12), transparent);
-}
-
-/* member rows: glass card on hover / when its popout is open */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    border-radius: 10px !important;
-    border: 1px solid transparent;
-    box-sizing: border-box;
-    transition: background-color .15s ease, border-color .15s ease;
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]):is(:hover, [class*="selected_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-    border-color: rgba(255, 255, 255, 0.06);
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="nameAndDecorators_"], [class*=" nameAndDecorators_"]) {
-    font-family: var(--font-display);
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="subText_"], [class*=" subText_"]) {
-    opacity: .75;
-}
-
 /* ==== optional seamless glass (--hxh-seamless-header in the settings block at the top) ==== */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
     border-bottom-color: rgba(255, 255, 255, calc(0.07 * (1 - var(--hxh-seamless-header)))) !important;
@@ -1640,60 +1994,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="content_"], [class*=" content_"]) > :not(main):not(:is([class^="container_"], [class*=" container_"])) {
     padding-top: calc(var(--hxh-header-top) + var(--app-info-bar-height)) !important;
     box-sizing: border-box;
-}
-
-/* ==== member list v3: grouped cards ==== */
-/* undo v2 decoration */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) {
-    background: transparent !important;
-    border-left: 0 !important;
-}
-:is([class^="membersGroupHeader_"], [class*=" membersGroupHeader_"])::after { content: none !important; }
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    border: 0 !important;
-}
-
-/* label above each card */
-:is([class^="membersGroup_"], [class*=" membersGroup_"]) {
-    padding-left: 22px !important;
-    font-size: 11px !important;
-    font-weight: 600 !important;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--text-muted) !important;
-}
-:is([class^="membersGroupHeader_"], [class*=" membersGroupHeader_"]) > span:last-of-type { opacity: .55; }
-
-/* the card: every row shares the fill; first/last row of a group round the corners */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) {
-    background: rgba(255, 255, 255, 0.035);
-    border-radius: 0;
-}
-:is([class^="membersGroup_"], [class*=" membersGroup_"]) + :is([class^="member_"], [class*=" member_"]) {
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-}
-/* hover: highlight inset inside the card */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    margin: 0 4px;
-    border-radius: 8px !important;
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"]):is(:hover, [class*="selected_"]) > :is([class^="childContainer_"], [class*=" childContainer_"]) {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-}
-
-/* offline group: muted and greyscale until hovered */
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"])[class*="offline_"] {
-    opacity: 1 !important;
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"])[class*="offline_"] > * {
-    opacity: .4;
-    filter: grayscale(1);
-    transition: opacity .15s ease, filter .15s ease;
-}
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="member_"], [class*=" member_"])[class*="offline_"]:hover > * {
-    opacity: 1;
-    filter: none;
 }
 
 /* ==== fix pass 6 ==== */
@@ -1739,24 +2039,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] > * {
     opacity: 1 !important;
     visibility: visible !important;
-}
-
-/* ==== perf pass ==== */
-/* card bottoms without :has(): each group label draws a rounded cap closing the card above it.
-   position:relative changes no size, so Discord's fixed-height member layout is untouched */
-:is([class^="membersGroup_"], [class*=" membersGroup_"]) {
-    position: relative !important;
-}
-:is([class^="membersGroup_"], [class*=" membersGroup_"]):not(:first-of-type)::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8px;
-    right: 8px;
-    height: 10px;
-    border-radius: 0 0 12px 12px;
-    background: rgba(255, 255, 255, 0.035);
-    pointer-events: none;
 }
 
 /* ==== fix pass 7 ==== */
@@ -2897,7 +3179,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: rgba(16, 16, 18, 0.66);
     backdrop-filter: blur(24px) saturate(1.5);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     pointer-events: none;
     animation: hxh-fade .14s ease-out; /* fading the blurred layer itself keeps its blur live */
 }
@@ -2920,10 +3202,12 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background-color: rgba(255, 255, 255, 0.09) !important;
     color: #fff !important;
 }
+/* danger rows on hover: a soft red tint with soft red text + icon (a solid red fill was harsh, and Discord tinted the label pink on it) */
 [class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"][class*="focused_"] {
-    background-color: rgba(237, 66, 69, 0.85) !important;
-    color: #fff !important;
+    background-color: rgba(237, 66, 69, 0.16) !important;
+    color: #ff8a8c !important;
 }
+[class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"][class*="focused_"] > * { color: #ff8a8c !important; }
 [class*="menu_"][role="menu"] [class*="separator_"] {
     border-color: rgba(255, 255, 255, 0.07) !important;
     background-color: rgba(255, 255, 255, 0.07) !important;
@@ -3080,19 +3364,212 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 #textarea-context-copy { --hxh-icon: var(--hxh-icon-copy); }
 #textarea-context-paste { --hxh-icon: var(--hxh-icon-paste); }
 
+/* ==== right-click menu icons (--hxh-menu-icons: on/off): an outline icon in each item's empty left icon slot,
+   picked by the item's stable id; items without an icon keep an empty slot so all labels line up ==== */
+:root {
+    --hxh-mi-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'/%3E%3C/svg%3E");
+    --hxh-mi-at: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8'/%3E%3C/svg%3E");
+    --hxh-mi-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E");
+    --hxh-mi-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+    --hxh-mi-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M15 3v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E");
+    --hxh-mi-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
+    --hxh-mi-checks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 7 17l-5-5'/%3E%3Cpath d='m22 10-7.5 7.5L13 16'/%3E%3C/svg%3E");
+    --hxh-mi-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='7' x='3' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='3' rx='1'/%3E%3Crect width='7' height='7' x='14' y='14' rx='1'/%3E%3Crect width='7' height='7' x='3' y='14' rx='1'/%3E%3C/svg%3E");
+    --hxh-mi-userPlus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M19 8v6M22 11h-6'/%3E%3C/svg%3E");
+    --hxh-mi-userMinus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 11h-6'/%3E%3C/svg%3E");
+    --hxh-mi-eyeOff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.7 5.1A10.7 10.7 0 0 1 22 12a13 13 0 0 1-1.7 2.7M6.6 6.6A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20'/%3E%3C/svg%3E");
+    --hxh-mi-ban: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m4.9 4.9 14.2 14.2'/%3E%3C/svg%3E");
+    --hxh-mi-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/svg%3E");
+    --hxh-mi-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E");
+    --hxh-mi-shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3C/svg%3E");
+    --hxh-mi-shieldCheck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+    --hxh-mi-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+    --hxh-mi-logOut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E");
+    --hxh-mi-gavel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10'/%3E%3Cpath d='m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8'/%3E%3C/svg%3E");
+    --hxh-mi-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h16M4 15h16M10 3 8 21M16 3l-2 18'/%3E%3C/svg%3E");
+    --hxh-mi-bellOff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5M17 17H3s3-2 3-9a4.7 4.7 0 0 1 .3-1.7M10.3 21a1.9 1.9 0 0 0 3.4 0M2 2l20 20'/%3E%3C/svg%3E");
+    --hxh-mi-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0'/%3E%3C/svg%3E");
+    --hxh-mi-smilePlus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11v1a10 10 0 1 1-9-10'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M16 5h6M19 2v6'/%3E%3C/svg%3E");
+    --hxh-mi-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+    --hxh-mi-reply: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17 4 12l5-5'/%3E%3Cpath d='M20 18v-2a4 4 0 0 0-4-4H4'/%3E%3C/svg%3E");
+    --hxh-mi-forward: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 17 5-5-5-5'/%3E%3Cpath d='M4 18v-2a4 4 0 0 1 4-4h12'/%3E%3C/svg%3E");
+    --hxh-mi-thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z'/%3E%3Cpath d='M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'/%3E%3C/svg%3E");
+    --hxh-mi-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2'/%3E%3C/svg%3E");
+    --hxh-mi-bookmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+    --hxh-mi-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+    --hxh-mi-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-9 5.7a2 2 0 0 1-2 0L2 7'/%3E%3C/svg%3E");
+    --hxh-mi-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E");
+    --hxh-mi-volume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5zM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8'/%3E%3C/svg%3E");
+    --hxh-mi-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6'/%3E%3C/svg%3E");
+    --hxh-mi-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.3 2a6 6 0 0 0 4-1.3 1 1 0 0 1 1.7.7V15a1 1 0 0 1-.4.8A6 6 0 0 1 16 17c-3 0-5-2-8-2a6 6 0 0 0-4 1.5'/%3E%3C/svg%3E");
+    --hxh-mi-collapse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 20 5-5 5 5M7 4l5 5 5-5'/%3E%3C/svg%3E");
+    --hxh-mi-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+    --hxh-mi-folderIn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1M2 13h10M9 16l3-3-3-3'/%3E%3C/svg%3E");
+    --hxh-mi-sliders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4'/%3E%3C/svg%3E");
+    --hxh-mi-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+    --hxh-mi-folderPlus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10v6M9 13h6M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+    --hxh-mi-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8M3 10h18M16 19h6M19 16v6'/%3E%3C/svg%3E");
+    --hxh-mi-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+    --hxh-mi-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    --hxh-mi-phoneSmall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='20' x='5' y='2' rx='2'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E");
+    --hxh-mi-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+    --hxh-mi-toTop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h14M18 13l-6-6-6 6M12 7v14'/%3E%3C/svg%3E");
+    --hxh-mi-toBottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5M18 11l-6 6-6-6M12 17V3'/%3E%3C/svg%3E");
+    --hxh-mi-share: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13'/%3E%3C/svg%3E");
+    --hxh-mi-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/%3E%3C/svg%3E");
+}
+:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile) { --hxh-mi: var(--hxh-mi-user); }
+:is(#user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention) { --hxh-mi: var(--hxh-mi-at); }
+:is(#user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user) { --hxh-mi: var(--hxh-mi-chat); }
+:is(#user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat) { --hxh-mi: var(--hxh-mi-square); }
+:is(#user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call) { --hxh-mi: var(--hxh-mi-phone); }
+:is(#user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note) { --hxh-mi: var(--hxh-mi-note); }
+:is(#user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit) { --hxh-mi: var(--hxh-mi-pencil); }
+:is(#user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read) { --hxh-mi: var(--hxh-mi-checks); }
+:is(#user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps) { --hxh-mi: var(--hxh-mi-grid); }
+:is(#user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people) { --hxh-mi: var(--hxh-mi-userPlus); }
+:is(#user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend) { --hxh-mi: var(--hxh-mi-userMinus); }
+:is(#user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore) { --hxh-mi: var(--hxh-mi-eyeOff); }
+:is(#user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block) { --hxh-mi: var(--hxh-mi-ban); }
+:is(#user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel) { --hxh-mi: var(--hxh-mi-pin); }
+:is(#user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel) { --hxh-mi: var(--hxh-mi-star); }
+:is(#user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy) { --hxh-mi: var(--hxh-mi-shield); }
+:is(#user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view) { --hxh-mi: var(--hxh-mi-shieldCheck); }
+:is(#user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm) { --hxh-mi: var(--hxh-mi-x); }
+:is(#user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild) { --hxh-mi: var(--hxh-mi-logOut); }
+:is(#user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban) { --hxh-mi: var(--hxh-mi-gavel); }
+:is(#user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild) { --hxh-mi: var(--hxh-mi-bellOff); }
+:is(#user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications) { --hxh-mi: var(--hxh-mi-bell); }
+:is(#user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction) { --hxh-mi: var(--hxh-mi-smilePlus); }
+:is(#user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google) { --hxh-mi: var(--hxh-mi-search); }
+:is(#user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply) { --hxh-mi: var(--hxh-mi-reply); }
+:is(#user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward) { --hxh-mi: var(--hxh-mi-forward); }
+:is(#user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread) { --hxh-mi: var(--hxh-mi-thread); }
+:is(#user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel) { --hxh-mi: var(--hxh-mi-copy); }
+:is(#user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark) { --hxh-mi: var(--hxh-mi-bookmark); }
+:is(#user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder) { --hxh-mi: var(--hxh-mi-clock); }
+:is(#user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread) { --hxh-mi: var(--hxh-mi-mail); }
+:is(#user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link) { --hxh-mi: var(--hxh-mi-link); }
+:is(#user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts) { --hxh-mi: var(--hxh-mi-volume); }
+:is(#user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel) { --hxh-mi: var(--hxh-mi-trash); }
+:is(#user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report) { --hxh-mi: var(--hxh-mi-flag); }
+:is(#user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories) { --hxh-mi: var(--hxh-mi-collapse); }
+:is(#user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to) { --hxh-mi: var(--hxh-mi-folderIn); }
+:is(#user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings) { --hxh-mi: var(--hxh-mi-sliders); }
+:is(#user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel) { --hxh-mi: var(--hxh-mi-plus); }
+:is(#user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category) { --hxh-mi: var(--hxh-mi-folderPlus); }
+:is(#user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event) { --hxh-mi: var(--hxh-mi-calendar); }
+:is(#user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info) { --hxh-mi: var(--hxh-mi-info); }
+[role="menu"] [id*="-devmode-copy-id-"] { --hxh-mi: var(--hxh-mi-hash); }
+[role="menu"] :is(#message-copy, #message-actions-copy) { --hxh-mi: var(--hxh-mi-copy); }
+[role="menu"] :is([id^="guild-context-report"]) { --hxh-mi: var(--hxh-mi-flag); }
+[role="menu"] :is(#guild-context-hide-muted-channels) { --hxh-mi: var(--hxh-mi-eye); }
+[role="menu"] :is([id*="-mute-guild--"], [id*="-mute-channel--"]) { --hxh-mi: var(--hxh-mi-clock); }
+[role="menu"] :is([id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child) { --hxh-mi: var(--hxh-mi-bellOff); }
+[role="menu"] :is([id*="-notifications--0"]) { --hxh-mi: var(--hxh-mi-bell); }
+[role="menu"] :is([id*="-notifications--1"], [id$="-notifications--suppress-everyone"]) { --hxh-mi: var(--hxh-mi-at); }
+[role="menu"] :is([id*="-notifications--2"]) { --hxh-mi: var(--hxh-mi-bellOff); }
+[role="menu"] :is([id$="-notifications--suppress-roles"]) { --hxh-mi: var(--hxh-mi-shield); }
+[role="menu"] :is([id$="-notifications--suppress-highlights"]) { --hxh-mi: var(--hxh-mi-star); }
+[role="menu"] :is([id$="-notifications--mute-events"]) { --hxh-mi: var(--hxh-mi-calendar); }
+[role="menu"] :is([id$="-notifications--mobile-push"]) { --hxh-mi: var(--hxh-mi-phoneSmall); }
+[role="menu"] :is(#guild-context-unmute-guild, [id$="-unmute-channel"]) { --hxh-mi: var(--hxh-mi-bell); }
+[role="menu"] :is(#guild-context-opt-in) { --hxh-mi: var(--hxh-mi-eye); }
+[role="menu"] :is([id$="-move-to--move-to-folder"], [id*="-move-to-folder--"]) { --hxh-mi: var(--hxh-mi-folder); }
+[role="menu"] :is([id$="-move-to--move-to-first"]) { --hxh-mi: var(--hxh-mi-toTop); }
+[role="menu"] :is([id$="-move-to--move-to-last"]) { --hxh-mi: var(--hxh-mi-toBottom); }
+[role="menu"] :is(#user-profile-overflow-menu-share-profile) { --hxh-mi: var(--hxh-mi-share); }
+[role="menu"] :is(#user-profile-overflow-menu-invite-to-server) { --hxh-mi: var(--hxh-mi-userPlus); }
+[role="menu"] :is(#user-profile-overflow-menu-ignore) { --hxh-mi: var(--hxh-mi-eyeOff); }
+[role="menu"] :is(#user-profile-overflow-menu-block) { --hxh-mi: var(--hxh-mi-ban); }
+[role="menu"] :is(#user-profile-overflow-menu-report-user) { --hxh-mi: var(--hxh-mi-flag); }
+[role="menu"] :is(#user-profile-overflow-menu-copy-user-info) { --hxh-mi: var(--hxh-mi-copy); }
+[role="menu"] :is(#user-profile-overflow-menu-copy-user-info--copy-user-id) { --hxh-mi: var(--hxh-mi-hash); }
+[role="menu"] :is(#user-profile-overflow-menu-copy-user-info--copy-user-profile-link) { --hxh-mi: var(--hxh-mi-link); }
+[role="menu"] :is(#user-profile-overflow-menu-copy-user-info--copy-user-avatar-link) { --hxh-mi: var(--hxh-mi-image); }
+@container style(--hxh-menu-icons: on) {
+    /* every item in these menus gets the same indent, so labels line up whether or not they have an icon
+       (an item that keeps Discord's own left icon already has that space) */
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]:not(:has(> .iconContainerLeft_M3qk4j)):not([id*="-invite-to-server--"]),
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link) { padding-inline-start: 34px !important; }
+    /* our icon replaces Discord's own left icon, so each menu uses one icon style */
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link) > .iconContainerLeft_M3qk4j { display: none !important; }
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link)::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: calc(50% - 8px);
+        width: 16px;
+        height: 16px;
+        background-color: currentColor;
+        -webkit-mask: var(--hxh-mi) center / 16px no-repeat;
+        mask: var(--hxh-mi) center / 16px no-repeat;
+        opacity: .65;
+        pointer-events: none;
+        transition: opacity .15s ease, transform .18s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link)[class*="focused_"]::after { opacity: 1; transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) { :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu) [class*="item_"][role^="menuitem"]::after { transition: none !important; transform: none !important; } }
+
+/* ==== ticks: every checkbox and radio (menus, settings, dialogs) in the accent ====
+   Discord colours them all from these variables (ticks.json), so one definition covers every place */
+:root, .theme-dark, .theme-darker, .theme-midnight {
+    --checkbox-background-default: rgba(255, 255, 255, 0.04) !important;
+    --checkbox-border-default: rgba(255, 255, 255, 0.22) !important;
+    --checkbox-background-hover: rgba(255, 255, 255, 0.08) !important;
+    --checkbox-border-hover: rgba(255, 255, 255, 0.36) !important;
+    --checkbox-background-selected-default: var(--hxh-accent) !important;
+    --checkbox-border-selected-default: var(--hxh-accent) !important;
+    --checkbox-background-selected-hover: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important;
+    --checkbox-border-selected-hover: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important;
+    --checkbox-icon-active: var(--hxh-accent-ink) !important;
+    --radio-background-selected-default: var(--hxh-accent) !important;
+    --radio-border-selected-default: var(--hxh-accent) !important;
+    --radio-background-selected-hover: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important;
+    --radio-border-selected-hover: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important;
+    --radio-thumb-background-active: var(--hxh-accent-ink) !important;
+}
+/* rounder box (Discord: 4px) */
+[class*="checkboxIndicator_"] { border-radius: 6px !important; }
+/* in menus the tick/radio sits where the submenu arrow goes, which the menu effects dim: keep it fully visible and still */
+[class*="menu_"][role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"])[class*="item_"] > [class*="iconContainer_"]:not([class*="iconContainerLeft_"]) {
+    opacity: 1 !important;
+    transform: none !important;
+}
+/* theme + app icon swatches: Discord's blurple ring + badge sit on top of our accent ring; drop the ring, badge in the accent */
+:is([class*="themeSelectionContainer_"], [class*="appIconSelectionContainer_"]) [class*="selectionCircleBorder_"] { box-shadow: none !important; }
+:is([class*="themeSelectionContainer_"], [class*="appIconSelectionContainer_"]) [class*="checkmarkCircle_"] circle { fill: var(--hxh-accent) !important; }
+:is([class*="themeSelectionContainer_"], [class*="appIconSelectionContainer_"]) [class*="checkmarkCircle_"] [class*="checkmark_"] { fill: var(--hxh-accent-ink) !important; color: var(--hxh-accent-ink) !important; }
+
+/* ==== report vs leave/delete: two different warnings so they can't be mixed up ====
+   report = amber, destructive (leave, delete, ban...) = red; Leave Server also gets a little gap above it */
+#guild-context-leave-guild { margin-top: 6px; }
+:is([id^="guild-context-report"], #message-report, #message-actions-report, [id$="-context-report"], [id$="-report-user"])[class*="item_"][class*="focused_"] {
+    background-color: rgba(240, 162, 75, 0.15) !important;
+    color: #f5b46e !important;
+}
+:is([id^="guild-context-report"], #message-report, #message-actions-report, [id$="-context-report"], [id$="-report-user"])[class*="item_"][class*="focused_"] > * { color: #f5b46e !important; }
+:is([id^="guild-context-report"], #message-report, #message-actions-report, [id$="-context-report"], [id$="-report-user"])[class*="item_"]::before { background: #f0a24b !important; }
+
 /* ==== right-click menu presets (pick with --hxh-menu in the settings block): items hidden by their stable ids;
    only the menu's own rows are touched (submenus are nested inside it), and groups left empty take their separator with them ==== */
 @container style(--hxh-menu: essentials) {
     #message > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #message > [class*="scroller_"] > [role="group"] + [role="group"], #message > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #message > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #message > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #message-actions > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #message-actions > [class*="scroller_"] > [role="group"] + [role="group"], #message-actions > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #message-actions > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #message-actions > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #user-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #user-context > [class*="scroller_"] > [role="group"] + [role="group"], #user-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #user-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #user-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #channel-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #channel-context > [class*="scroller_"] > [role="group"] + [role="group"], #channel-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #channel-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #channel-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #guild-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #guild-context > [class*="scroller_"] > [role="group"] + [role="group"], #guild-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #guild-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #guild-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #message > [class*="scroller_"] > [role="group"] > :is([id="message-search-google"], [id="message-tts"], [id="message-apps"], [id="message-reminder"], [id="message-guild-automod-add-selection"]), #message > [class*="scroller_"] > [role="group"] > div:not([role]):has(> :is([id="message-search-google"], [id="message-tts"], [id="message-apps"], [id="message-reminder"], [id="message-guild-automod-add-selection"])) { display: none !important; }
     #message > [class*="scroller_"] > [role="group"]:not(:has(> :is([role^="menuitem"]:not([id="message-search-google"], [id="message-tts"], [id="message-apps"], [id="message-reminder"], [id="message-guild-automod-add-selection"])), > div > :is([role^="menuitem"]:not([id="message-search-google"], [id="message-tts"], [id="message-apps"], [id="message-reminder"], [id="message-guild-automod-add-selection"])))) { display: none !important; }
     #message-actions > [class*="scroller_"] > [role="group"] > :is([id="message-actions-search-google"], [id="message-actions-tts"], [id="message-actions-apps"], [id="message-actions-reminder"], [id="message-actions-guild-automod-add-selection"]), #message-actions > [class*="scroller_"] > [role="group"] > div:not([role]):has(> :is([id="message-actions-search-google"], [id="message-actions-tts"], [id="message-actions-apps"], [id="message-actions-reminder"], [id="message-actions-guild-automod-add-selection"])) { display: none !important; }
@@ -3106,15 +3583,20 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 @container style(--hxh-menu: minimal) {
     #message > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #message > [class*="scroller_"] > [role="group"] + [role="group"], #message > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #message > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #message > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #message-actions > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #message-actions > [class*="scroller_"] > [role="group"] + [role="group"], #message-actions > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #message-actions > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #message-actions > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #user-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #user-context > [class*="scroller_"] > [role="group"] + [role="group"], #user-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #user-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #user-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #channel-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #channel-context > [class*="scroller_"] > [role="group"] + [role="group"], #channel-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #channel-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #channel-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #guild-context > [class*="scroller_"] > [class*="separator_"] { display: none !important; }
-    #guild-context > [class*="scroller_"] > [role="group"] + [role="group"], #guild-context > [class*="scroller_"] > [class*="separator_"] + [role="group"] { margin-top: 6px; }
+    #guild-context > [class*="scroller_"] > [role="group"] { margin-top: 6px; }
+    #guild-context > [class*="scroller_"]::before { content: ""; display: block; margin-bottom: -6px; }
     #message > [class*="scroller_"] > [role="group"] > :is([role^="menuitem"]:not([id^="message-quickreact-"], [id="message-copy"], [id="message-add-reaction"], [id="message-edit"], [id="message-reply"], [id="message-copy-text"], [id="message-delete"])), #message > [class*="scroller_"] > [role="group"] > div:not([role]):has(> :is([role^="menuitem"]:not([id^="message-quickreact-"], [id="message-copy"], [id="message-add-reaction"], [id="message-edit"], [id="message-reply"], [id="message-copy-text"], [id="message-delete"]))) { display: none !important; }
     #message > [class*="scroller_"] > [role="group"]:not(:has(> :is([id^="message-quickreact-"], [id="message-copy"], [id="message-add-reaction"], [id="message-edit"], [id="message-reply"], [id="message-copy-text"], [id="message-delete"]), > div > :is([id^="message-quickreact-"], [id="message-copy"], [id="message-add-reaction"], [id="message-edit"], [id="message-reply"], [id="message-copy-text"], [id="message-delete"]))) { display: none !important; }
     #message-actions > [class*="scroller_"] > [role="group"] > :is([role^="menuitem"]:not([id^="message-actions-quickreact-"], [id="message-actions-copy"], [id="message-actions-add-reaction"], [id="message-actions-edit"], [id="message-actions-reply"], [id="message-actions-copy-text"], [id="message-actions-delete"])), #message-actions > [class*="scroller_"] > [role="group"] > div:not([role]):has(> :is([role^="menuitem"]:not([id^="message-actions-quickreact-"], [id="message-actions-copy"], [id="message-actions-add-reaction"], [id="message-actions-edit"], [id="message-actions-reply"], [id="message-actions-copy-text"], [id="message-actions-delete"]))) { display: none !important; }
@@ -3132,6 +3614,9 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    (a leftover transform would become the containing block of the fixed-position submenu and misplace it) */
 
 /* 1. items cascade in: group order + row order, capped so even long menus finish fast */
+/* reset first: a submenu sits inside the row that opened it and would otherwise inherit that row's position */
+[class*="menu_"][role="menu"] > [class*="scroller_"] > * { --hxh-g: 0; }
+[class*="menu_"][role="menu"] > [class*="scroller_"] > [role="group"] > * { --hxh-i: 0; }
 [class*="menu_"][role="menu"] > [class*="scroller_"] > :nth-child(n+3) { --hxh-g: 1; }
 [class*="menu_"][role="menu"] > [class*="scroller_"] > :nth-child(n+5) { --hxh-g: 2; }
 [class*="menu_"][role="menu"] > [class*="scroller_"] > :nth-child(n+7) { --hxh-g: 3; }
@@ -3142,28 +3627,18 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="menu_"][role="menu"] > [class*="scroller_"] > [role="group"] > :nth-child(n+5) { --hxh-i: 4; }
 /* animate the rows, never the wrapper Discord puts around submenu items: the wrapper also holds the fixed-position
    submenu, and while it animates (has a transform) the submenu would be placed relative to it and slide in from the side */
-[class*="menu_"][role="menu"] > [class*="scroller_"] > [role="group"] > [role^="menuitem"],
-[class*="menu_"][role="menu"] > [class*="scroller_"] > [role="group"] > div:not([role]) > [role^="menuitem"] {
+/* every row in the menu, whatever wraps it (some submenus put rows straight in the scroller or in extra divs) */
+[class*="menu_"][role="menu"] > [class*="scroller_"] [role^="menuitem"] {
     animation: hxh-item-in .2s cubic-bezier(.2, .8, .3, 1) backwards;
     animation-delay: min(calc((var(--hxh-g, 0) * 3 + var(--hxh-i, 0)) * 12ms), 150ms);
 }
+/* submenus: Discord draws them once, measures, then draws them again, which restarted the first row's rise mid-way (a flash);
+   a short head start keeps every row hidden until the submenu has settled */
+[class*="menu_"][role="menu"] [class*="menu_"][role="menu"] > [class*="scroller_"] [role^="menuitem"] {
+    animation-delay: calc(60ms + min(calc((var(--hxh-g, 0) * 3 + var(--hxh-i, 0)) * 12ms), 150ms));
+}
 @keyframes hxh-item-in {
     from { opacity: 0; transform: translateY(3px); }
-}
-
-/* 2. glass rim: a light edge along the top that fades down the sides (fades in with the glass) */
-[class*="menu_"][role="menu"]::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 35%, transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
-    animation: hxh-fade .14s ease-out;
 }
 
 /* 3. the theme's white mark on the hovered item (same as the selected channel and settings tab) */
@@ -3245,7 +3720,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     [class*="menu_"][role="menu"],
     [class*="menu_"][role="menu"]::before,
     [class*="menu_"][role="menu"]::after,
-    [class*="menu_"][role="menu"] > [class*="scroller_"] > [role="group"] [role^="menuitem"] { animation: none !important; }
+    [class*="menu_"][role="menu"] > [class*="scroller_"] [role^="menuitem"] { animation: none !important; }
     [class*="menu_"][role="menu"] *, [class*="menu_"][role="menu"] *::before { transition: none !important; }
 }
 
@@ -3954,6 +4429,80 @@ nav[class*="privateChannels_"] > [class*="searchBar_"] > button::after {
     pointer-events: none;
 }
 
+/* ==== DM list rows (from dm-list.json). Colour, opacity and transform only: the list is virtualized ==== */
+/* rows: the glass lives on ::before and only its opacity animates. Transitioning the row's own colour/background/shadow
+   restyled every name and status underneath each frame, which lagged when the mouse swept across rows quickly */
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"] { background: transparent !important; }
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 0;
+    transition: opacity .12s ease;
+    pointer-events: none;
+}
+/* appears instantly (a fade-in made rows the mouse crossed quickly look skipped), fades out on leave */
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"]:is(:hover, :focus-visible, :has(:focus-visible))::before { opacity: 1; transition-duration: 0s; }
+/* open conversation / page: a soft fill (no outline box) plus the channel list's mark on the left edge, in the accent */
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelected_"]::before {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.07);
+}
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelected_"]::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: calc(50% - 10px);
+    width: 4px;
+    height: 20px;
+    border-radius: 0 4px 4px 0;
+    background: var(--hxh-accent);
+    animation: hxh-channel-mark .25s cubic-bezier(.2, .9, .3, 1.2);
+    pointer-events: none;
+}
+/* unread: Discord's white name + edge pill stay; the pill pops in like the channel list's, and the status line stays muted so only the name stands out */
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="unreadPill_"] { animation: hxh-unread-pop .2s ease-out; }
+nav[class*="privateChannels_"] [class*="highlighted_"] [class*="subText_"] { color: var(--text-muted); }
+/* nameplate videos and their tint are hidden: loud next to the quiet rows, and they start playing on every hover */
+nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"] > [class*="fadeIn_"],
+nav[class*="privateChannels_"] li[class*="channel_"] [class*="videoContainer_"] { display: none !important; }
+
+/* close ×: Discord shows it on row hover/focus (display flips), so it fades in from @starting-style; round glass when pointed at */
+nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"] { transition: opacity .15s ease; }
+@starting-style {
+    nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"] { opacity: 0; }
+}
+nav[class*="privateChannels_"] li[class*="channel_"] [class*="innerCloseButton_"] { transition: background-color .15s ease, box-shadow .15s ease; }
+nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"]:is(:hover, :focus-visible) [class*="innerCloseButton_"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+}
+
+/* Nitro, Shop and the other top entries (not Friends): greyscale and dimmed until pointed at, so no gradient or badge shouts */
+nav[class*="privateChannels_"] :not([class*="friendsButtonContainer_"]) > li[class*="channel_"] > [class*="linkButton_"]:not([class*="interactiveSelected_"]) {
+    filter: grayscale(1);
+    opacity: .7;
+    transition: opacity .12s ease;
+}
+nav[class*="privateChannels_"] :not([class*="friendsButtonContainer_"]) > li[class*="channel_"] > [class*="linkButton_"]:is(:hover, :focus-visible, :has(:focus-visible)) { opacity: 1; transition-duration: 0s; }
+
+/* "Direct Messages" header: the + buttons get the same round glass */
+nav[class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] [role="button"] {
+    border-radius: 50%;
+    transition: background-color .15s ease, opacity .15s ease;
+}
+nav[class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] [role="button"]:is(:hover, :focus-visible) { background-color: rgba(255, 255, 255, 0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+    nav[class*="privateChannels_"] li[class*="channel_"] > [class*="unreadPill_"],
+    nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelected_"]::after { animation: none; }
+    nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"],
+    nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"]::before { transition: none; }
+}
+
 /* ==== rounded window corners (--hxh-window-radius; needs Vencord window transparency, which is on) ==== */
 /* shortcut: CSS can't tell when the window is maximized, so corners stay rounded then too; set 0px to turn off */
 html, body { background: transparent !important; }
@@ -3978,6 +4527,9 @@ html, body { background: transparent !important; }
 /* ---- tabs: pills; the selected one is an accent pill whose fill pops in under the text (text itself never scales) ---- */
 [role="tablist"][class*="topPill_"] > [role="tab"] {
     border-radius: 999px !important;
+    /* the label sat 1 screen px low (no descenders in these words); move it up without changing the pill's size */
+    padding-top: calc(4px - var(--hxh-dpx)) !important;
+    padding-bottom: calc(4px + var(--hxh-dpx)) !important;
     isolation: isolate;
     transition: background-color .15s ease, color .15s ease;
 }
