@@ -3971,3 +3971,280 @@ html, body { background: transparent !important; }
     pointer-events: none;
     z-index: 2147483647;
 }
+
+/* ==== Friends page (from friends.json) ==== */
+/* No blur here on purpose: the page sits on a solid background, so translucent tints + hairlines read as glass at no cost. */
+
+/* ---- tabs: pills; the selected one is an accent pill whose fill pops in under the text (text itself never scales) ---- */
+[role="tablist"][class*="topPill_"] > [role="tab"] {
+    border-radius: 999px !important;
+    isolation: isolate;
+    transition: background-color .15s ease, color .15s ease;
+}
+[role="tablist"][class*="topPill_"] > [role="tab"]:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+[role="tablist"][class*="topPill_"] > [role="tab"]:active { background-color: rgba(255, 255, 255, 0.1) !important; }
+[role="tablist"][class*="topPill_"] > [role="tab"][aria-selected="true"] {
+    background-color: transparent !important;
+    color: var(--hxh-accent-ink) !important;
+}
+[role="tablist"][class*="topPill_"] > [role="tab"][aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--hxh-accent);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: hxh-tab-pill .34s cubic-bezier(.3, 1.4, .5, 1);
+}
+@keyframes hxh-tab-pill { from { opacity: 0; transform: scale(.7, .55); } }
+[role="tablist"][class*="topPill_"] > [role="tab"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+/* Add Friend: an outlined accent pill instead of a blurple block; filled like the others once selected */
+[role="tablist"][class*="topPill_"] > [class*="addFriend_"]:not([aria-selected="true"]) {
+    background-color: transparent !important;
+    color: var(--hxh-accent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hxh-accent) 45%, transparent);
+}
+[role="tablist"][class*="topPill_"] > [class*="addFriend_"]:not([aria-selected="true"]):hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+
+/* ---- search field: the same glass pill as the other search bars; accent ring on focus ---- */
+[class*="peopleColumn_"] > [class*="searchBar_"] [class*="wrapper_"][class*="container_"] {
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    --custom-input-border-color: rgba(255, 255, 255, 0.09);
+    --custom-input-hover-border-color: rgba(255, 255, 255, 0.16);
+    --custom-input-focus-border-color: var(--hxh-accent);
+}
+[class*="peopleColumn_"] > [class*="searchBar_"] [class*="icon_"] { border-radius: 50% !important; }
+
+/* ---- friend rows: quiet glass on hover (colour only: the list is virtualized) ---- */
+[class*="peopleListItem_"] {
+    border-radius: 12px !important;
+    transition: background-color .15s ease, box-shadow .15s ease !important;
+}
+[class*="peopleListItem_"] > [class*="rowButton_"] { border-radius: inherit !important; }
+[class*="peopleListItem_"]:is(:hover, [class*="active_"]) {
+    background: rgba(255, 255, 255, 0.045) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+/* hide the hairline above a hovered row too (Discord only hides the one below) */
+[class*="divider_"]:has(+ .peopleListItem_y75PxA:hover),
+[class*="divider_"]:has(+ .peopleListItem_y75PxA.active_y75PxA) { background-color: transparent !important; }
+/* avatar lifts a hair on hover, like the server icons (pixel-rounded so it stays sharp) */
+[class*="peopleListItem_"] [class*="avatar_"][role="img"] {
+    border-radius: 50%;
+    transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s ease;
+}
+[class*="peopleListItem_"]:hover [class*="avatar_"][role="img"] {
+    transform: translateY(round(-1.6px, var(--hxh-dpx)));
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- action buttons: round glass; Message/More fade in on hover or keyboard focus, Accept/Ignore always visible ---- */
+[class*="peopleListItem_"] [class*="actionButton_"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    transition: opacity .18s ease, transform .22s cubic-bezier(.2, .8, .3, 1), background-color .15s ease, color .15s ease;
+}
+[class*="peopleListItem_"] [class*="actionButton_"]:hover { background: rgba(255, 255, 255, 0.11) !important; }
+[class*="peopleListItem_"] [class*="actionButton_"]:active { background: rgba(255, 255, 255, 0.15) !important; }
+[class*="peopleListItem_"] [class*="actionButton_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+[class*="peopleListItem_"] [class*="actionButton_"]:not([class*="actionAccept_"], [class*="actionDeny_"]) {
+    opacity: 0;
+    transform: translateX(round(6px, var(--hxh-dpx)));
+}
+[class*="peopleListItem_"] [class*="actionButton_"]:not([class*="actionAccept_"], [class*="actionDeny_"]):nth-child(2) { transition-delay: 0s, .04s, 0s, 0s; }
+[class*="peopleListItem_"]:is(:hover, :focus-within, [class*="active_"]) [class*="actionButton_"] {
+    opacity: 1;
+    transform: none;
+}
+[class*="peopleListItem_"]:not(:hover) [class*="actionButton_"]:nth-child(2) { transition-delay: 0s; }
+
+/* list content settles in when you switch tabs */
+[class*="peopleList_"] > [class*="content_"] { animation: hxh-friends-in .22s cubic-bezier(.2, .8, .3, 1); }
+@keyframes hxh-friends-in { from { opacity: 0; transform: translateY(round(4px, var(--hxh-dpx))); } }
+
+/* ---- Active Now: one glass surface per card, like the dock (from friends.json + activenow.json; the column already has Discord's hairline) ---- */
+/* Header: same weight as a card title, aligned with the cards */
+[class*="nowPlayingColumn_"] h2[class*="header_"] {
+    padding-inline: 6px;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
+
+/* Card: one tinted surface, one hairline, the dock's shadow. Hover = lift (transform) + a deeper shadow and brighter edge that fade in on pseudos. */
+[class*="nowPlayingColumn_"] [class*="itemCard_"] {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: translate .25s cubic-bezier(.2, .8, .3, 1);
+    animation: hxh-card-in .32s cubic-bezier(.2, .8, .3, 1) backwards;
+}
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:nth-child(3) { animation-delay: .05s; }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:nth-child(4) { animation-delay: .1s; }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:nth-child(n+5) { animation-delay: .15s; }
+@keyframes hxh-card-in { from { opacity: 0; transform: translateY(round(8px, var(--hxh-dpx))); } }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::before,
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::after { z-index: -1; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::before { z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    translate: 0 round(-2px, var(--hxh-dpx));
+}
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:hover::before,
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:hover::after { opacity: 1; }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:active { translate: 0 0; }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* Card header is part of the surface: no strip, no line */
+[class*="nowPlayingColumn_"] [class*="itemCard_"] header[class*="header_"] {
+    background: none !important;
+    box-shadow: none !important;
+}
+[class*="nowPlayingColumn_"] [class*="itemCard_"] img[class*="headerIcon_"] { border-radius: 6px !important; }
+
+/* Activity blocks: a slightly lighter well, no edge. Margin 8 + padding 8 = Discord's 16, so text width is unchanged;
+   the header's own 16px bottom padding is the gap above the first well. */
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] { padding: 0 0 8px; }
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > section[class*="section_"] {
+    margin: 0 8px;
+    padding: 10px 8px !important;
+    border: 0 !important;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+}
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > section[class*="section_"] + section[class*="section_"] { margin-top: 6px; }
+/* game icon and rich-presence / album art: rounded tile */
+[class*="nowPlayingColumn_"] img[class*="gameSectionIcon_"],
+[class*="nowPlayingColumn_"] [class*="activitySectionAssets_"] > img[class*="largeImage_"] {
+    border-radius: 8px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+/* small speaker badge and participant avatars: cut out from the well colour, no extra light ring */
+[class*="nowPlayingColumn_"] [class*="voiceSectionIconWrapper_"] {
+    background: #222224 !important;
+    box-shadow: 0 0 0 2px #222224;
+}
+[class*="nowPlayingColumn_"] [class*="partyMembers_"] > [class*="partyMember_"] {
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #222224;
+}
+/* LIVE badge: pill, stays red */
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="badge_"][class*="notification_"] { border-radius: 999px !important; }
+
+/* Stream preview: rounded; the image eases in a touch on hover, "Watch" is a glass chip that rises */
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"] {
+    border-radius: 8px !important;
+    overflow: hidden;
+    isolation: isolate;
+}
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"] img { transition: transform .4s cubic-bezier(.2, .8, .3, 1); }
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]:hover img { transform: scale(1.035); }
+[class*="nowPlayingColumn_"] [class*="applicationStreamingHoverText_"] {
+    z-index: 1;
+    background: rgba(18, 18, 20, 0.5) !important;
+    backdrop-filter: blur(10px) saturate(1.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35);
+    transform: translateY(round(4px, var(--hxh-dpx)));
+    transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1) !important;
+}
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]:hover [class*="applicationStreamingHoverText_"] { transform: none; }
+
+/* Spotify: a music-player row (48px album art, centred text) in a plain well like the others */
+[class*="nowPlayingColumn_"] [class*="spotifySection_"] {
+    grid-template-columns: 48px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+}
+[class*="nowPlayingColumn_"] [class*="spotifySection_"] > [class*="activitySectionAssets_"] {
+    grid-template-columns: 48px !important;
+    width: 48px;
+    height: 48px;
+}
+[class*="nowPlayingColumn_"] [class*="spotifySection_"] img[class*="largeImage_"] {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Stream: the LIVE pill moves onto the top-left of the video (anchored to its own preview), giving the title row its width back */
+[class*="nowPlayingColumn_"] section[class*="section_"]:has(> .applicationStreamingPreviewWrapper_o3hXTo) { anchor-scope: --hxh-stream; }
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"] { anchor-name: --hxh-stream; }
+[class*="nowPlayingColumn_"] [class*="applicationStreamingSection_"] > [class*="badgeWrapper_"] {
+    position: absolute;
+    z-index: 2;
+    top: calc(anchor(--hxh-stream top) + 8px);
+    left: calc(anchor(--hxh-stream left) + 8px);
+    pointer-events: none;
+}
+[class*="nowPlayingColumn_"] [class*="applicationStreamingSection_"] > [class*="badgeWrapper_"] [class*="badge_"] { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+/* a soft shade at the bottom of the video so the frame sits in the card instead of floating on it */
+[class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.22));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="nowPlayingColumn_"] [class*="itemCard_"] { animation: none !important; }
+    [class*="nowPlayingColumn_"] [class*="itemCard_"],
+    [class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"] img,
+    [class*="nowPlayingColumn_"] [class*="applicationStreamingHoverText_"] { transition: opacity .01s !important; }
+    [class*="nowPlayingColumn_"] [class*="itemCard_"]:hover,
+    [class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]:hover img,
+    [class*="nowPlayingColumn_"] [class*="applicationStreamingHoverText_"] { translate: none !important; transform: none !important; }
+}
+
+/* ---- Add Friend tab: glass input, accent send button, glass "other places" cards ---- */
+[class*="addFriendInputWrapper_"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 14px !important;
+    transition: border-color .15s ease;
+}
+[class*="addFriendInputWrapper_"]:focus-within { border-color: var(--hxh-accent) !important; }
+[class*="addFriendUsernameRow_"] button[class*="primary_"] {
+    background: var(--hxh-accent) !important;
+    color: var(--hxh-accent-ink) !important;
+    border-color: transparent !important;
+    border-radius: 999px !important;
+}
+[class*="addFriendUsernameRow_"] button[class*="primary_"] > * { border-radius: inherit !important; }
+[class*="addFriendUsernameRow_"] button[class*="primary_"]:hover:not(:disabled) { background: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important; }
+[class*="addFriendUsernameRow_"] button[class*="primary_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+[class*="peopleColumn_"] [class*="grid_"] > button[class*="container_"] {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 12px !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+[class*="peopleColumn_"] [class*="grid_"] > button[class*="container_"]:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [role="tablist"][class*="topPill_"] > [role="tab"][aria-selected="true"]::before,
+    [class*="peopleList_"] > [class*="content_"] { animation: none !important; }
+    [class*="peopleListItem_"] [class*="actionButton_"],
+    [class*="peopleListItem_"] [class*="avatar_"][role="img"] { transition: opacity .01s !important; }
+    [class*="peopleListItem_"] [class*="actionButton_"]:not([class*="actionAccept_"], [class*="actionDeny_"]),
+    [class*="peopleListItem_"]:hover [class*="avatar_"][role="img"] { transform: none !important; }
+}
