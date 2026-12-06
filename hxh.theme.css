@@ -2642,7 +2642,11 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
     top: calc(-1 * var(--hxh-header-top));
     height: calc(100% + var(--hxh-header-top));
-    background: linear-gradient(to bottom, var(--hxh-barglass-bg) calc(var(--hxh-header-top) - 14px), var(--hxh-topglass-bg) calc(var(--hxh-header-top) + 10px));
+    /* the strip's left edge meets the solid channel list: a 1px hairline (below the bar band) makes that edge read as a
+       deliberate pane divider instead of glass that was cut off. (A colour blend there was tried and buried the glass) */
+    background:
+        linear-gradient(var(--hxh-glass-border), var(--hxh-glass-border)) 0 100% / 1px calc(100% - var(--hxh-header-top)) no-repeat,
+        linear-gradient(to bottom, var(--hxh-barglass-bg) calc(var(--hxh-header-top) - 14px), var(--hxh-topglass-bg) calc(var(--hxh-header-top) + 10px));
     -webkit-mask: none !important;
     mask: none !important;
 }
