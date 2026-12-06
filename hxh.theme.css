@@ -1385,6 +1385,122 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     }
 }
 
+/* ---- DM profile side panel (dm-profile.json): the full profile's card, hugging its content ---- */
+/* 1. one Active Now card instead of the solid slab with a 2px frame; it ends under its content instead of filling the column
+   (no blur: the panel sits on the solid chat background, like the Friends page) */
+.user-profile-sidebar {
+    align-self: flex-start;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: 0 !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)), rgb(17, 17, 17) !important;
+    border: 1px solid var(--hxh-glass-border);
+    border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.user-profile-sidebar > .inner_P1YEjQ { min-height: 0; background: transparent !important; border-radius: 15px !important; }
+.user-profile-sidebar > .inner_P1YEjQ > [class*="scrollerBase_"] { min-height: 0; }
+@container style(--hxh-profile-tint: on) {
+    .user-profile-sidebar.custom-theme-background {
+        background:
+            linear-gradient(to bottom,
+                color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent),
+                color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 45%,
+                transparent 75%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)), rgb(17, 17, 17) !important;
+    }
+}
+
+/* 2. banner fades fully into the card (replaces Discord's avatar cut-out mask, like the popout) */
+.user-profile-sidebar [class*="banner_"][class*="fill_"] {
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent) !important;
+    mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 72%, transparent) !important;
+}
+
+/* 3. status bubble: no thought circles, the full profile's denser frosted fill (only the solid background is behind it) */
+.user-profile-sidebar .outer_rmCN9_::before,
+.user-profile-sidebar .outer_rmCN9_::after { content: none !important; }
+.user-profile-sidebar .outer_rmCN9_ { background-color: rgba(40, 40, 46, 0.88) !important; border-color: var(--hxh-glass-border) !important; }
+.user-profile-sidebar .inner_rmCN9_ { background: transparent !important; }
+
+/* 4. badges flat on a hairline glass group, 1px lift; banner buttons round glass */
+.user-profile-sidebar img[class*="badge_"]::before { background: transparent !important; }
+.user-profile-sidebar .container_IqWmhA::before {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--hxh-glass-border) !important;
+}
+.user-profile-sidebar img[class*="badge_"] { transition: transform .15s cubic-bezier(.2, .9, .3, 1); }
+.user-profile-sidebar img[class*="badge_"]:hover { transform: translateY(round(-1px, var(--hxh-dpx))); }
+.user-profile-sidebar [class*="bannerButton_"] {
+    background-color: rgba(0, 0, 0, 0.38) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px) saturate(1.4);
+    transition: background-color .12s ease;
+}
+.user-profile-sidebar [class*="bannerButton_"]:hover { background-color: rgba(0, 0, 0, 0.55) !important; }
+.user-profile-sidebar [class*="bannerButton_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* 5. View Full Profile: a soft glass pill, the mutuals pills scaled up; the near-white accent outline read as a heavy grey frame */
+.user-profile-sidebar [class*="redesignFooter_"] { padding: 4px 16px 16px !important; }
+.user-profile-sidebar [class*="redesignFooter_"] button {
+    height: 36px !important;
+    min-height: 0 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+.user-profile-sidebar [class*="redesignFooter_"] button > * { min-height: 0 !important; border-radius: inherit !important; color: inherit !important; }
+.user-profile-sidebar [class*="redesignFooter_"] button span { font-size: 14px !important; font-weight: 600 !important; }
+.user-profile-sidebar [class*="redesignFooter_"] button:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+.user-profile-sidebar [class*="redesignFooter_"] button:active { background: rgba(255, 255, 255, 0.14) !important; }
+.user-profile-sidebar [class*="redesignFooter_"] button:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
+/* 6. content rises in when the panel opens or the DM changes (the popout's hxh-rise, staggered) */
+.user-profile-sidebar [class*="body_"] > *,
+.user-profile-sidebar [class*="redesignFooter_"] { animation: hxh-rise .22s cubic-bezier(.2, .9, .3, 1) .04s backwards; }
+.user-profile-sidebar [class*="body_"] > :nth-child(2) { animation-delay: .07s; }
+.user-profile-sidebar [class*="body_"] > :nth-child(3) { animation-delay: .1s; }
+.user-profile-sidebar [class*="body_"] > :nth-child(n+4),
+.user-profile-sidebar [class*="redesignFooter_"] { animation-delay: .13s; }
+@media (prefers-reduced-motion: reduce) {
+    .user-profile-sidebar [class*="body_"] > *,
+    .user-profile-sidebar [class*="redesignFooter_"] { animation: none !important; }
+    .user-profile-sidebar img[class*="badge_"] { transition: none; }
+}
+
+/* 7. bio and Member Since: edgeless light wells like the Active Now activity blocks (margin -8 + padding 8 keeps the text width),
+   the section label muted so the value reads first */
+.user-profile-sidebar .body_A7qlid { gap: 12px !important; }
+.user-profile-sidebar .body_A7qlid > section[class*="section_"] {
+    margin: 0 -8px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+}
+.user-profile-sidebar .body_A7qlid > section[class*="section_"] h3 { color: rgba(255, 255, 255, 0.55) !important; }
+
+/* 8. mutual friends / servers: two light pills (the role pill recipe) instead of grey text split by a dot */
+.user-profile-sidebar .mutuals_PXYMZ1 { gap: 6px !important; }
+.user-profile-sidebar .mutuals_PXYMZ1 > .spacer_PXYMZ1 { display: none; }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1 {
+    box-sizing: border-box;
+    height: 24px;
+    padding: 0 10px !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color .15s ease;
+}
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:has(> .avatars_NbMTpy) { padding-left: 4px !important; }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover { background: rgba(255, 255, 255, 0.1); }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover .text_PXYMZ1 { color: #fff !important; text-decoration: none !important; }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
+
 /* ---- full profile window (profile-full.json): the settings-screen glass, light card wells, accent tabs ---- */
 /* 1. glass window; the left column is a faint lighter area instead of a solid slab */
 .user-profile-modal-v2 {
