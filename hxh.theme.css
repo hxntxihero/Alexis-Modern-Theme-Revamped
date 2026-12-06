@@ -5349,3 +5349,25 @@ html, body { background: transparent !important; }
     [class*="item_"][role^="menuitem"]:is(#stream-options *, #more-settings-context *, [id^="stream-options-advanced-items--"]):is(#stream-options-stream-preset-1, #stream-options-stream-preset-2, #stream-options-stream-preset-3, #stream-options-resolution, #stream-options-frame-rate, #stream-options-advanced-items, #stream-options-stream-option-mute, #stream-options-advanced-items--stream-option-share-preview, #stream-options-advanced-items--stream-option-notify, #more-settings-context-invite-friends, #more-settings-context-call-grid-view, #more-settings-context-self-video-hide, #more-settings-context-no-video-hide, #more-settings-context-show-call-chat-toasts, [id^="more-settings-context-transfer-xbox"], #more-settings-context-voice-and-video-settings)[class*="focused_"]::after { opacity: 1; transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) { [class*="item_"][role^="menuitem"]:is(#stream-options *, #more-settings-context *, [id^="stream-options-advanced-items--"])::after { transition: none !important; transform: none !important; } }
+
+/* ==== server bar: the "NEW" jump-to-mentions pill (serverbar2.json: unreadMentionsBar_, a flat red 40x24 box) ====
+   stays Discord's red with white text (it is a mention alert), as a rounded pill with a soft red glow, sitting a little
+   below the server icons so it never sits on top of one. The shift is rounded to whole screen pixels so the text stays crisp */
+[class*="unreadMentionsBar_"] {
+    width: auto !important;
+    padding: 0 10px !important;
+    background: #f23f43 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 0 2px rgba(16, 16, 18, 0.9), 0 0 8px rgba(242, 63, 67, 0.55) !important; /* centred, tight glow: the channel header paints over anything below the bar strip */
+    translate: 0 round(12px, var(--hxh-dpx)); /* 22px went under the channel header; 12px keeps the pill and its glow inside the bar strip */
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+[class*="unreadMentionsBar_"]:hover { background: #ff5a5e !important; box-shadow: 0 0 0 2px rgba(16, 16, 18, 0.9), 0 0 10px rgba(242, 63, 67, 0.7) !important; }
+[class*="unreadMentionsBar_"] [class*="text_"] {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .04em;
+    color: #fff !important;
+}
+/* Discord's 24px box around the pill clips (overflow: hidden), which cut the shifted pill in half */
+[class*="unreadMentionsIndicatorBottom_"] { overflow: visible !important; }
