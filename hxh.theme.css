@@ -3902,6 +3902,18 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="drawerSizingWrapper_"] [class*="categoryFadeBlurple_"] {
     background-color: rgba(0, 0, 0, 0.55) !important;
 }
+/* hover edge (gif.json): Discord's hover ring is a ::after 1px outside the tile with 7px corners, plus a 1px box-shadow ring,
+   both square-ish against the 12px tile, and the video's curve peeked past the dark fade. Clip the tile to its own curve,
+   drop the ring layer, hover = a soft shadow; keyboard focus keeps a ring in the accent */
+[class*="drawerSizingWrapper_"] [class*="result_"][role="button"] { overflow: hidden; isolation: isolate; }
+[class*="drawerSizingWrapper_"] [class*="result_"][role="button"]::after { inset: 0 !important; border-radius: inherit !important; background: none !important; }
+[class*="drawerSizingWrapper_"] [class*="result_"][role="button"]:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important; }
+[class*="drawerSizingWrapper_"] [class*="result_"][role="button"][data-focused="true"] { box-shadow: 0 0 0 2px var(--hxh-accent) !important; }
+/* the dark fade also gets a 1px light border on hover: that was the last hairline */
+[class*="drawerSizingWrapper_"] [class*="categoryFade"] { border-color: transparent !important; }
+/* its edge sat exactly on the tile's (fractional px at 125%), so the anti-aliased edge pixels showed the sharp video under it.
+   The fade overhangs 2px; the tile's own clip is now the only edge */
+[class*="drawerSizingWrapper_"] [class*="categoryFade"] { inset: -2px !important; }
 
 /* ---- Pins / Inbox / Threads popouts ---- */
 [class*="messagesPopoutWrap_"] {
