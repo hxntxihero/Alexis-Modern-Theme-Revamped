@@ -2787,13 +2787,12 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     box-shadow: none !important;
 }
 
-/* floating dock: Discord stops the channel list above the dock with a bottom margin on its scroller (sidebar.json), which
-   left a flat slab behind the dock. The list now runs to the bottom behind the glass, with room inside so the last channel
-   still scrolls clear of the dock */
-:is([class^="sidebar_"], [class*=" sidebar_"]) { --hxh-dock-room: 76px; }
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O > .activityPanel_pog62O) { --hxh-dock-room: 136px; }
-/* shortcut: player + activity card together isn't measured, add a combined value if that case shows up */
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O > #vc-spotify-player) { --hxh-dock-room: 232px; }
+/* floating dock: the channel list runs to the bottom behind the glass, with room inside so the last row scrolls clear.
+   Discord keeps the stack's live height in --custom-app-panels-height (on body, dockpad.json) and pads the server list's
+   nav with it, which stopped the list above the stack (a flat band in servers, not in DMs). That padding is removed and
+   the same height becomes the scroller's room, so every stack (call, activity card, Spotify player) sizes itself */
+:is([class^="sidebar_"], [class*=" sidebar_"]) { --hxh-dock-room: calc(var(--custom-app-panels-height, 64px) + 8px); }
+[class*="sidebarList_"] > nav[class*="container_"] { padding-bottom: 0 !important; }
 [class*="sidebarList_"] [class*="scrollerBase_"] {
     margin-bottom: 0 !important;
     padding-bottom: var(--hxh-dock-room) !important;
@@ -2937,6 +2936,15 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) {
     -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
     mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+}
+/* server channel lists fade out as they reach the dock stack instead of showing rows through the gaps between the cards
+   (DMs keep the short bottom fade, the user prefers rows behind the glass there); the stack's top is the list bottom minus
+   Discord's live stack height and the dock lift, so the fade follows every stack. Scrolling is unchanged: the last row
+   still stops clear above the stack */
+:is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]):has(> nav.container_H5ozaj) {
+    --hxh-stack-top: calc(100% - var(--custom-app-panels-height, 64px) - var(--hxh-safe-zone));
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--hxh-stack-top) - 12px), rgba(0, 0, 0, 0.3) calc(var(--hxh-stack-top) + 6px), transparent calc(var(--hxh-stack-top) + 24px));
+    mask-image: linear-gradient(to bottom, #000 calc(var(--hxh-stack-top) - 12px), rgba(0, 0, 0, 0.3) calc(var(--hxh-stack-top) + 6px), transparent calc(var(--hxh-stack-top) + 24px));
 }
 
 /* ==== channel rows: smooth hover background (Connect / status reveal: pending a probe of the real elements) ==== */
@@ -4655,9 +4663,6 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child { background: rgba(242, 63, 67, 0.14) !important; transition: background-color .15s ease, color .15s ease; }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child:hover { background: #f23f43 !important; color: #fff !important; }
 
-/* room at the bottom of the channel list for the taller stack */
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O .rtcConnectionStatus_4LJE6I) { --hxh-dock-room: 148px; }
-:is([class^="sidebar_"], [class*=" sidebar_"]):has(> section.panels_pog62O .rtcConnectionStatus_4LJE6I):has(> section.panels_pog62O > .activityPanel_pog62O) { --hxh-dock-room: 206px; }
 
 @media (prefers-reduced-motion: reduce) {
     section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"], section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] *, section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] { transition: none !important; }
