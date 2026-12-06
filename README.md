@@ -40,6 +40,7 @@ Change a value, save, then Ctrl+R.
 | `--hxh-dock-stack` | `joined` / `separate` | `joined` | in-call activity card, voice panel and Spotify player as one island or separate cards |
 | `--hxh-safe-zone` | length | `12px` | breathing room around the message box and dock |
 | `--hxh-typing-dots` | `discord` / `alexis` | `discord` | typing indicator style |
+| `--hxh-sticker-corners` | `round` / `square` | `round` | sticker picker tiles: one shape at rest and on hover |
 | `--hxh-memberlist-anim` | time | `.2s` | member list toggle animation |
 | `--hxh-menu` | `full` / `essentials` / `minimal` | `essentials` | how many right-click menu items show |
 | `--hxh-menu-icons` | `on` / `off` | `on` | outline icons in right-click menus |

@@ -44,6 +44,7 @@
 
     /* chat and members */
     --hxh-typing-dots: discord;     /* typing indicator. discord = stock bounce, alexis = the original theme's small white dots breathing together (discord) */
+    --hxh-sticker-corners: round;   /* sticker picker tiles. round = every sticker clipped to a 12px rounded square, square = plain square edges; either way the same at rest and on hover (round) */
     --hxh-memberlist-anim: .2s;     /* member list toggle: icon flip + slide-in duration; 0s = instant (.2s) */
 
     /* right-click menus */
@@ -3922,6 +3923,16 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* its edge sat exactly on the tile's (fractional px at 125%), so the anti-aliased edge pixels showed the sharp video under it.
    The fade overhangs 2px; the tile's own clip is now the only edge */
 [class*="drawerSizingWrapper_"] [class*="categoryFade"] { inset: -2px !important; }
+
+/* sticker tiles (sticker.json): Discord masks a sticker with a rounded SVG shape only while it's hovered (assetWrapperMasked_),
+   so stickers flipped between square and rounded, and the mask's soft edge left a hairline. One shape for every state instead,
+   clipped by border-radius; the hover well behind it (inspectedIndicator_, also masked) takes the same shape */
+.sticker_5z8c5P .assetWrapper_1399Om { -webkit-mask: none !important; mask: none !important; border-radius: 12px; overflow: hidden; }
+.sticker_5z8c5P .inspectedIndicator_5z8c5P { -webkit-mask: none !important; mask: none !important; border-radius: 13px; }
+@container style(--hxh-sticker-corners: square) {
+    .sticker_5z8c5P .assetWrapper_1399Om { border-radius: 0; }
+    .sticker_5z8c5P .inspectedIndicator_5z8c5P { border-radius: 4px; }
+}
 
 /* ---- Pins / Inbox / Threads popouts ---- */
 [class*="messagesPopoutWrap_"] {
