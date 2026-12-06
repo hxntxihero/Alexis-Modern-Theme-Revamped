@@ -4301,14 +4301,29 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* the track scrolls, Home does not: the scroller starts at 68px (after the divider) and its own edge clips the icons,
    so nothing can slide behind Home. Home + divider sit in the non-scrolling parent (tree_, position: relative):
    with the scroller static, Home's containing block is tree_, so the scroller neither moves nor clips it. */
+/* soft ends, as one mask on tree_ (NOT on the scroller: Home is the scroller's child placed over 12-52px, outside the
+   scroller's box, so a scroller mask erased it). 0-68px (Home + divider) stays opaque.
+   right end = an eased 72px fade (28px was shorter than one icon and read as a hard cut through an open folder's tray);
+   left end = right after the divider, a fade that grows from 0 to 24px over the first 24px of scrolling (the scroller's
+   named timeline, shared up to tree_ by timeline-scope), so the first icon is crisp at rest.
+   Rotated list: "bottom" = screen right, "top" = screen left */
+@property --hxh-bar-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes hxh-bar-l { to { --hxh-bar-l: 24px; } }
 [data-list-id="guildsnav"] {
-    -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-    mask: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); /* soft right end (rotated: bottom = screen right) */
+    timeline-scope: --hxh-bar;
+    --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px, #000 calc(68px + var(--hxh-bar-l)), #000 calc(100% - 72px), rgba(0, 0, 0, 0.75) calc(100% - 48px), rgba(0, 0, 0, 0.3) calc(100% - 22px), transparent 100%);
+    -webkit-mask: var(--hxh-bar-mask);
+    mask: var(--hxh-bar-mask);
+    animation: hxh-bar-l linear both;
+    animation-timeline: --hxh-bar;
+    animation-range: 0px 24px;
 }
+[data-list-id="guildsnav"] > [class*="scroller_"] { scroll-timeline: --hxh-bar block; }
 [data-list-id="guildsnav"] > [class*="scroller_"] {
     position: static !important;
     margin-top: 68px !important;
     padding-top: 0 !important;
+    padding-bottom: 60px !important; /* room at the right end so the last servers scroll clear of the NEW pill (serverbar2.json) */
 }
 [data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"]) {
     position: absolute !important;
