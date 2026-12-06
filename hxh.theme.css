@@ -547,6 +547,20 @@
     width: 32px !important;
     height: 32px !important
 }
+/* Add a Server / Discover: Discord fills them with --background-brand (blurple) on hover and when selected (circlebtn.json);
+   hxh uses the accent with its ink on top, like the other on/selected controls. Discord eases the fill in, which read as lag
+   once the fill was light on a dark bar: same recipe as the DM list, the fill is there at once and only fades out */
+:is([class^="circleIconButton_"],[class*=" circleIconButton_"]) {
+    transition: background-color .16s ease, color .16s ease !important;
+}
+:is([class^="circleIconButton_"],[class*=" circleIconButton_"]):is(:hover:not([class*="disabled_"]), [class*="selected_"]) {
+    background-color: var(--hxh-accent) !important;
+    color: var(--hxh-accent-ink) !important;
+    transition-duration: 0s !important;
+}
+:is([class^="circleIconButton_"],[class*=" circleIconButton_"]):is(:hover:not([class*="disabled_"]), [class*="selected_"]) :is(svg, [class*="discoveryIcon_"]) {
+    color: var(--hxh-accent-ink) !important;
+}
 
 :is([class^="animatedContainer_"],[class*=" animatedContainer_"]) {
     transition: width var(--sidebar-width-transition), transform var(--sidebar-width-transition);
