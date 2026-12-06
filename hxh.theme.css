@@ -4484,16 +4484,18 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 /* camera / screen / activities / soundboard: on hover they morph in where the status text was, in the same row, so the
    stack never changes height (animating height re-laid-out and re-blurred all three glass pieces every frame) */
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { position: relative; }
-section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="connection_"] [class*="inner_"] { transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1); }
+/* only the status text morphs; the signal icon (clickablePing_) stays put on the left so its ping tooltip still works */
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="connection_"] [class*="labelWrapper_"] { transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1); }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] {
     position: absolute !important;
-    left: 10px;
-    right: 86px;
+    /* evenly between the 32px signal icon (ends at 42) and the noise button (starts at 192): 12px gaps all along */
+    left: 54px;
+    right: 90px;
     top: 8px;
     height: 40px;
     display: flex !important;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-between;
     gap: 0;
     margin: 0 !important;
     opacity: 0;
@@ -4501,7 +4503,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     pointer-events: none;
     transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1);
 }
-section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:is(:hover, :focus-within) [class*="connection_"] [class*="inner_"] { opacity: 0; transform: translateX(8px); }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:is(:hover, :focus-within) [class*="connection_"] [class*="labelWrapper_"] { opacity: 0; transform: translateX(8px); }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:is(:hover, :focus-within) [class*="actionButtons_"] { opacity: 1; transform: none; pointer-events: auto; }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] > div { flex: none !important; width: auto !important; }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button {
@@ -4509,6 +4511,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     width: 34px !important;
     min-width: 34px !important;
     height: 34px !important;
+    margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 50% !important;
@@ -4516,6 +4519,9 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     transition: background-color .15s ease, transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover { background: rgba(255, 255, 255, 0.12) !important; transform: scale(1.06); }
+/* Start an Activity is dropped to make room for the signal icon (it's still in the call view's control bar).
+   It has no matching label, so it's picked by position (activity.json): camera, screen, ACTIVITIES are direct buttons; soundboard sits in a div */
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] > button:nth-of-type(3) { display: none !important; }
 
 /* hang up: soft red, fills red on hover */
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="voiceButtonsContainer_"] > button:last-child { background: rgba(242, 63, 67, 0.14) !important; transition: background-color .15s ease, color .15s ease; }
