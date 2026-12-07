@@ -5365,8 +5365,8 @@ html, body { background: transparent !important; }
     isolation: isolate;
     transition: background-color .15s ease, color .15s ease;
 }
-[role="tablist"][class*="topPill_"] > [role="tab"]:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
-[role="tablist"][class*="topPill_"] > [role="tab"]:active { background-color: rgba(255, 255, 255, 0.1) !important; }
+[role="tablist"][class*="topPill_"] > [role="tab"]:hover { background-color: rgb(var(--hxh-ink) / 0.06) !important; }
+[role="tablist"][class*="topPill_"] > [role="tab"]:active { background-color: rgb(var(--hxh-ink) / 0.1) !important; }
 [role="tablist"][class*="topPill_"] > [role="tab"][aria-selected="true"] {
     background-color: transparent !important;
     color: var(--hxh-accent-ink) !important;
@@ -5378,7 +5378,7 @@ html, body { background: transparent !important; }
     z-index: -1;
     border-radius: inherit;
     background: var(--hxh-accent);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 10px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k)));
     animation: hxh-tab-pill .34s cubic-bezier(.3, 1.4, .5, 1);
 }
 @keyframes hxh-tab-pill { from { opacity: 0; transform: scale(.7, .55); } }
@@ -5389,7 +5389,7 @@ html, body { background: transparent !important; }
     color: var(--hxh-accent) !important;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hxh-accent) 45%, transparent);
 }
-[role="tablist"][class*="topPill_"] > [class*="addFriend_"]:not([aria-selected="true"]):hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+[role="tablist"][class*="topPill_"] > [class*="addFriend_"]:not([aria-selected="true"]):hover { background-color: rgb(var(--hxh-ink) / 0.06) !important; }
 
 /* ---- search field: the same glass pill as the other search bars; accent ring on focus ---- */
 [class*="peopleColumn_"] > [class*="searchBar_"] [class*="wrapper_"][class*="container_"] {
@@ -5408,8 +5408,8 @@ html, body { background: transparent !important; }
 }
 [class*="peopleListItem_"] > [class*="rowButton_"] { border-radius: inherit !important; }
 [class*="peopleListItem_"]:is(:hover, [class*="active_"]) {
-    background: rgba(255, 255, 255, 0.045) !important;
-    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    background: rgb(var(--hxh-ink) / 0.045) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.04 * var(--hxh-sheen-k))) !important;
 }
 /* hide the hairline above a hovered row too (Discord only hides the one below) */
 [class*="divider_"]:has(+ .peopleListItem_y75PxA:hover),
@@ -5421,17 +5421,17 @@ html, body { background: transparent !important; }
 }
 [class*="peopleListItem_"]:hover [class*="avatar_"][role="img"] {
     transform: translateY(round(-1.6px, var(--hxh-dpx)));
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 3px 8px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k)));
 }
 
 /* ---- action buttons: round glass; Message/More fade in on hover or keyboard focus, Accept/Ignore always visible ---- */
 [class*="peopleListItem_"] [class*="actionButton_"] {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
     transition: opacity .18s ease, transform .22s cubic-bezier(.2, .8, .3, 1), background-color .15s ease, color .15s ease;
 }
-[class*="peopleListItem_"] [class*="actionButton_"]:hover { background: rgba(255, 255, 255, 0.11) !important; }
-[class*="peopleListItem_"] [class*="actionButton_"]:active { background: rgba(255, 255, 255, 0.15) !important; }
+[class*="peopleListItem_"] [class*="actionButton_"]:hover { background: rgb(var(--hxh-ink) / 0.11) !important; }
+[class*="peopleListItem_"] [class*="actionButton_"]:active { background: rgb(var(--hxh-ink) / 0.15) !important; }
 [class*="peopleListItem_"] [class*="actionButton_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
 [class*="peopleListItem_"] [class*="actionButton_"]:not([class*="actionAccept_"], [class*="actionDeny_"]) {
     opacity: 0;
@@ -5461,10 +5461,10 @@ html, body { background: transparent !important; }
 [class*="nowPlayingColumn_"] [class*="itemCard_"] {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))), rgb(var(--hxh-sheen) / calc(0.025 * var(--hxh-sheen-k)))) !important;
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
     transition: translate .25s cubic-bezier(.2, .8, .3, 1);
     animation: hxh-card-in .32s cubic-bezier(.2, .8, .3, 1) backwards;
 }
@@ -5482,10 +5482,10 @@ html, body { background: transparent !important; }
     opacity: 0;
     transition: opacity .25s ease;
 }
-[class*="nowPlayingColumn_"] [class*="itemCard_"]::after { z-index: -1; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
-[class*="nowPlayingColumn_"] [class*="itemCard_"]::before { z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::after { z-index: -1; box-shadow: 0 14px 30px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))); }
+[class*="nowPlayingColumn_"] [class*="itemCard_"]::before { z-index: 2; box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.13); }
 [class*="nowPlayingColumn_"] [class*="itemCard_"]:hover {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))), rgb(var(--hxh-sheen) / calc(0.025 * var(--hxh-sheen-k)))) !important;
     translate: 0 round(-2px, var(--hxh-dpx));
 }
 [class*="nowPlayingColumn_"] [class*="itemCard_"]:hover::before,
@@ -5508,14 +5508,14 @@ html, body { background: transparent !important; }
     padding: 10px 8px !important;
     border: 0 !important;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.035);
+    background: rgb(var(--hxh-ink) / 0.035);
 }
 [class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > section[class*="section_"] + section[class*="section_"] { margin-top: 6px; }
 /* game icon and rich-presence / album art: rounded tile */
 [class*="nowPlayingColumn_"] img[class*="gameSectionIcon_"],
 [class*="nowPlayingColumn_"] [class*="activitySectionAssets_"] > img[class*="largeImage_"] {
     border-radius: 8px !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 2px 6px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
 /* small speaker badge and participant avatars: cut out from the well colour, no extra light ring */
 [class*="nowPlayingColumn_"] [class*="voiceSectionIconWrapper_"] {
@@ -5561,7 +5561,7 @@ html, body { background: transparent !important; }
     width: 48px !important;
     height: 48px !important;
     border-radius: 8px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 12px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k)));
 }
 
 /* Stream: the LIVE pill moves onto the top-left of the video (anchored to its own preview), giving the title row its width back */
@@ -5574,7 +5574,7 @@ html, body { background: transparent !important; }
     left: calc(anchor(--hxh-stream left) + 8px);
     pointer-events: none;
 }
-[class*="nowPlayingColumn_"] [class*="applicationStreamingSection_"] > [class*="badgeWrapper_"] [class*="badge_"] { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+[class*="nowPlayingColumn_"] [class*="applicationStreamingSection_"] > [class*="badgeWrapper_"] [class*="badge_"] { box-shadow: 0 2px 8px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))); }
 /* a soft shade at the bottom of the video so the frame sits in the card instead of floating on it */
 [class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]::after {
     content: "";
@@ -5598,8 +5598,8 @@ html, body { background: transparent !important; }
 
 /* ---- Add Friend tab: glass input, accent send button, glass "other places" cards ---- */
 [class*="addFriendInputWrapper_"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.09) !important;
     border-radius: 14px !important;
     transition: border-color .15s ease;
 }
@@ -5614,14 +5614,14 @@ html, body { background: transparent !important; }
 [class*="addFriendUsernameRow_"] button[class*="primary_"]:hover:not(:disabled) { background: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important; }
 [class*="addFriendUsernameRow_"] button[class*="primary_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
 [class*="peopleColumn_"] [class*="grid_"] > button[class*="container_"] {
-    background: rgba(255, 255, 255, 0.035) !important;
+    background: rgb(var(--hxh-ink) / 0.035) !important;
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 12px !important;
     transition: background-color .15s ease, border-color .15s ease;
 }
 [class*="peopleColumn_"] [class*="grid_"] > button[class*="container_"]:hover {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    border-color: rgb(var(--hxh-ink) / 0.12) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6041,3 +6041,7 @@ html, body { background: transparent !important; }
     box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.14 * var(--hxh-sheen-k))), 0 2px 8px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k))) !important;
 }
 @media (prefers-reduced-motion: reduce) { [class*="drawerSizingWrapper_"] [class*="emojiItem_"][data-type="emoji"] { transition: none !important; } }
+
+/* Friends + Active Now (light): the voice-channel icon well and party-member rings matched the dark card (#222224) */
+.theme-light [class*="nowPlayingColumn_"] [class*="voiceSectionIconWrapper_"] { background: #f4f4f6 !important; box-shadow: 0 0 0 2px #f4f4f6; }
+.theme-light [class*="nowPlayingColumn_"] [class*="partyMembers_"] > [class*="partyMember_"] { box-shadow: 0 0 0 2px #f4f4f6; }
