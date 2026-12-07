@@ -3883,18 +3883,18 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="drawerSizingWrapper_"]::before { content: none !important; }
 [class*="drawerSizingWrapper_"] { border-radius: 16px !important; }
 [class*="drawerSizingWrapper_"] > [class*="contentWrapper_"] {
-    background: rgba(16, 16, 18, 0.7) !important;
+    background: rgb(var(--hxh-pane) / 0.7) !important;
     backdrop-filter: blur(28px) saturate(1.5);
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 16px !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 20px 50px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
 }
 /* tabs (GIFs / Stickers / Emoji): glass pill on the active one */
 [class*="drawerSizingWrapper_"] [class*="navButton_"] { transition: background-color .12s ease, color .12s ease; }
-[class*="drawerSizingWrapper_"] [class*="navButton_"]:hover { background-color: rgba(255, 255, 255, 0.05) !important; }
+[class*="drawerSizingWrapper_"] [class*="navButton_"]:hover { background-color: rgb(var(--hxh-ink) / 0.05) !important; }
 [class*="drawerSizingWrapper_"] [class*="navButtonActive_"] {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    color: #fff !important;
+    background-color: rgb(var(--hxh-ink) / 0.1) !important;
+    color: rgb(var(--hxh-ink)) !important;
 }
 /* panels painted solid inside the picker become see-through */
 [class*="drawerSizingWrapper_"] [role="tabpanel"] > [class*="header_"],
@@ -3902,7 +3902,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: transparent !important;
 }
 [class*="drawerSizingWrapper_"] [class*="categoryList_"] {
-    background: rgba(0, 0, 0, 0.18) !important;
+    background: rgb(var(--hxh-shade) / calc(0.18 * var(--hxh-shade-k))) !important;
 }
 /* sticky section headers need a little body to stay readable over scrolling content */
 [class*="drawerSizingWrapper_"] [class*="packHeader_"],
@@ -3910,14 +3910,14 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: rgba(18, 18, 20, 0.9) !important;
 }
 [class*="drawerSizingWrapper_"] [class*="wrapper_"][class*="hasLeading_"] {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 999px !important; /* a pill, like the other search bars */
     transition: border-color .15s ease;
 }
 /* focused: a brighter hairline instead of Discord's blurple ring (same as the soundboard and settings searches) */
 [class*="drawerSizingWrapper_"] [class*="wrapper_"][class*="hasLeading_"]:focus-within {
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgb(var(--hxh-ink) / 0.22) !important;
     box-shadow: none !important;
     outline: none !important;
 }
@@ -4984,11 +4984,11 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 /* Discord fades the layer around the picker; a see-through ancestor holds the blur back, so the picker animates itself */
 [class*="animatorRight_"]:has(> div > [role="dialog"] > .gridNoticeWrapper_6EKaag) { animation: none !important; opacity: 1 !important; }
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) {
-    background: rgba(16, 16, 18, 0.82) !important;
+    background: rgb(var(--hxh-pane) / 0.82) !important;
     backdrop-filter: blur(14px);
     border: 1px solid var(--hxh-glass-border);
     border-radius: 18px !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
     overflow: hidden;
     transform-origin: left bottom;
     animation: hxh-sb-in .22s cubic-bezier(.2, .8, .3, 1);
@@ -4997,14 +4997,14 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] { box-shadow: none !important; }
 /* search */
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"] {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 12px !important;
 }
 /* category column */
-[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="categoryList_"] { background: rgba(0, 0, 0, 0.18) !important; border-radius: 0 0 0 18px !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="categoryList_"] { background: rgb(var(--hxh-shade) / calc(0.18 * var(--hxh-shade-k))) !important; border-radius: 0 0 0 18px !important; }
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="categoryIcon_"] { border-radius: 10px !important; transition: background-color .15s ease; }
-[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="categoryIcon_"][class*="selected_"] { background: rgba(255, 255, 255, 0.1) !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="categoryIcon_"][class*="selected_"] { background: rgb(var(--hxh-ink) / 0.1) !important; }
 /* sticky section headers: near-solid (a blur nested inside the panel's blur cost a repaint on every scroll step) */
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="sectionContainer_"] {
     background: rgba(22, 22, 25, 0.94) !important;
@@ -5013,14 +5013,14 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 /* sound tiles, everywhere they appear */
 [class*="soundButtonWrapper_"] { background: transparent !important; border-radius: 12px !important; }
 [class*="soundButton_"][class*="soundButtonInteractive_"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.06) !important;
     border-radius: 12px !important;
     transition: background-color .15s ease, border-color .15s ease, translate .2s cubic-bezier(.2, .8, .3, 1), scale .12s ease;
 }
 [class*="soundButton_"][class*="soundButtonInteractive_"]:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgb(var(--hxh-ink) / 0.1) !important;
+    border-color: rgb(var(--hxh-ink) / 0.12) !important;
     translate: 0 round(-1px, var(--hxh-dpx));
 }
 /* a quick squish when a sound fires */
@@ -5055,7 +5055,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 12px 12px !important;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
     transform-origin: left bottom;
     animation: hxh-sb-in .22s cubic-bezier(.2, .8, .3, 1);
 }
@@ -5095,8 +5095,8 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="upsellContainer_"] { display: none !important; }
 /* tiles everywhere: borderless, names never spill */
 [class*="soundButtonWrapper_"] { width: auto !important; min-width: 0; }
-[class*="soundButton_"][class*="soundButtonInteractive_"] { width: 100% !important; box-sizing: border-box; border-color: transparent !important; background: rgba(255, 255, 255, 0.045) !important; }
-[class*="soundButton_"][class*="soundButtonInteractive_"]:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: transparent !important; }
+[class*="soundButton_"][class*="soundButtonInteractive_"] { width: 100% !important; box-sizing: border-box; border-color: transparent !important; background: rgb(var(--hxh-ink) / 0.045) !important; }
+[class*="soundButton_"][class*="soundButtonInteractive_"]:hover { background: rgb(var(--hxh-ink) / 0.1) !important; border-color: transparent !important; }
 [class*="soundButton_"] [class*="soundInfo_"] { min-width: 0; }
 [class*="soundButton_"] [class*="soundName_"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -5110,15 +5110,15 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 [role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"] {
     padding: 3px 10px !important;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--hxh-ink) / 0.08);
     font-size: 12px;
     transition: background-color .15s ease;
 }
-[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"]:hover { background: rgba(255, 255, 255, 0.14); text-decoration: none; }
+[role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) [class*="textButton_"]:hover { background: rgb(var(--hxh-ink) / 0.14); text-decoration: none; }
 /* See All picker: pill search with a quiet white focus ring instead of the blurple one */
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) { border-radius: 22px 22px 10px 10px !important; }
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"] { border-radius: 999px !important; }
-[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"]:focus-within { border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: none !important; outline: none !important; }
+[class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) > [class*="header_"] [class*="hasLeading_"]:focus-within { border-color: rgb(var(--hxh-ink) / 0.22) !important; box-shadow: none !important; outline: none !important; }
 
 /* ==== thread side panel (from thread probe) ====
    The panel spans the full window height under the server bar. Its header becomes the same glass strip as the main
@@ -6019,3 +6019,25 @@ html, body { background: transparent !important; }
 .theme-light [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) { background: rgb(var(--hxh-pane) / 0.8) !important; }
 .theme-light [class*="layerContainer_"]:has(> * * nav.nav_cR4ic2) > [class*="scrim_"] { background: rgb(var(--hxh-shade) / 0.2) !important; }
 .theme-light [class*="modal_"] [class*="categories_"] button[class*="critical-secondary_"] { color: #c42b2f !important; }
+
+/* pickers (light): sticky pack headers, the soundboard picker's section strip and the sound-tile hover overlay in light glass */
+.theme-light [class*="drawerSizingWrapper_"] [class*="packHeader_"],
+.theme-light [class*="drawerSizingWrapper_"] [class*="packHeader_"]::after { background: rgb(var(--hxh-pane) / 0.92) !important; }
+.theme-light [class*="drawerSizingWrapper_"] > [class*="contentWrapper_"] { background: rgb(var(--hxh-pane) / 0.86) !important; }
+.theme-light [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) [class*="sectionContainer_"] { background: rgb(var(--hxh-pane) / 0.94) !important; }
+.theme-light [class*="soundButton_"] [class*="buttonOverlayBackground_"] { background: rgb(var(--hxh-pane) / 0.9) !important; }
+
+/* ==== emoji picker: the hovered / keyboard-selected emoji sits on a small liquid-glass tile (emoji.json) ====
+   Discord marks the hovered emoji emojiItemSelected_ and gives it a flat fill, a 1px ring and 4px corners. Instead: a faint
+   tint, a white sheen falling from the top, a hairline, a lit top edge and a soft drop, 12px round. Only colour fades,
+   the emoji itself never moves (a moving hover target flickers) */
+[class*="drawerSizingWrapper_"] [class*="emojiItem_"][data-type="emoji"] {
+    border-radius: 12px !important;
+    transition: background-color .15s ease, box-shadow .15s ease !important;
+}
+[class*="drawerSizingWrapper_"] [class*="emojiItem_"][class*="emojiItemSelected_"] {
+    background-color: rgb(var(--hxh-ink) / 0.06) !important;
+    background-image: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.08 * var(--hxh-sheen-k))), transparent 65%) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.14 * var(--hxh-sheen-k))), 0 2px 8px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k))) !important;
+}
+@media (prefers-reduced-motion: reduce) { [class*="drawerSizingWrapper_"] [class*="emojiItem_"][data-type="emoji"] { transition: none !important; } }
