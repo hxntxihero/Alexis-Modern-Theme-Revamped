@@ -13,6 +13,8 @@
     /* colour */
     --hxh-accent: #ececf1;          /* switches, radios, tabs, progress bars, marks when on/selected. Any colour, e.g. #5865f2 for Discord blurple (#ececf1, near-white) */
     --hxh-accent-ink: #141416;      /* colour drawn on top of the accent (switch knob, radio dot); keep it readable on the accent (#141416) */
+    --hxh-accent-light: #1c1c21;    /* accent when Discord is set to Light; the dark accent above is near-white and would vanish (#1c1c21, near-black) */
+    --hxh-accent-ink-light: #f5f5f7; /* colour on top of the light accent (#f5f5f7) */
     --hxh-profile-tint: on;         /* profile popouts of people with profile colours. on = faint wash of their two colours at the top of the glass, off = plain glass for everyone (on) */
 
     /* window and top bar */
@@ -51,6 +53,22 @@
     --hxh-menu: essentials;         /* which items show. full = Discord stock, essentials = rarely used items hidden, minimal = only the everyday handful (essentials) */
     --hxh-menu-icons: on;           /* on = an outline icon beside each item, off = Discord's labels only (on) */
 }
+/* ==== colour tokens ====
+   Dark values here; the light ones are in the "light theme" block at the end (Discord's Appearance > Light puts .theme-light on <html>).
+   --hxh-ink / --hxh-shade / --hxh-tint are bare r g b channels, used as rgb(var(--hxh-ink) / .06) so each place keeps its own strength.
+   Shadows multiply their strength by --hxh-shade-k (lighter on light glass). */
+:root, .theme-light .theme-dark, .theme-light .theme-darker, .theme-light .theme-midnight {
+    --hxh-ink: 255 255 255;         /* hairlines, wells, hover wells, marks */
+    --hxh-shade: 0 0 0;             /* shadows */
+    --hxh-shade-k: 1;
+    --hxh-tint: 18 18 18;           /* top bar + channel header glass tint */
+    --hxh-glass: rgba(24, 24, 24, 0.68);
+    --hxh-glass-solid: rgba(16, 16, 18, 0.9);
+    --hxh-glass-border: rgba(255, 255, 255, 0.07);
+    --hxh-topglass-bg: rgb(var(--hxh-tint) / 0.35);
+    --hxh-barglass-bg: rgb(var(--hxh-tint) / var(--hxh-bar-glass));
+}
+
 /* Internal, set by the theme further down; changing them breaks layout:
    --hxh-island (dock stack width), --hxh-sb-w (soundboard picker width), --hxh-pop-w, --hxh-dpx (one screen pixel at your
    display scaling), --hxh-dock-room, --hxh-bar-height, --hxh-header-top, --hxh-bar-l, --hxh-bar-mask, --hxh-user-button,
@@ -1050,7 +1068,6 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     /* width of Discord's own title-bar icons (inbox, help) + window buttons, kept clear on the right */
     --hxh-topbar-trailing: 236px;
     --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + (var(--username-button-padding) * 2));
-    --hxh-glass: rgba(24, 24, 24, 0.68);
     --hxh-blur: blur(20px) saturate(1.3);
     /* .app-focused no longer exists on modern Discord, so the original blur vars never switched on */
     --blur-header: blur(128px);
@@ -1182,7 +1199,6 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 :root {
     --hxh-user-button-height: 38px;
     --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + 3px + 14px);
-    --hxh-glass-border: rgba(255, 255, 255, 0.07);
 }
 
 /* glass top bar (server list row). Blur is visible wherever content sits behind it, e.g. Nitro app gradients */
@@ -1200,18 +1216,18 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     padding: 3px 14px 3px 3px !important;
     gap: 10px;
     border-radius: calc(var(--hxh-user-button-height) / 2) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
     border: 1px solid var(--hxh-glass-border);
     backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
     cursor: pointer;
 }
 
 :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]):hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    background: rgb(var(--hxh-ink) / 0.09) !important;
+    border-color: rgb(var(--hxh-ink) / 0.12);
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
 
 :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]) :is([class^="nameTag_"], [class*=" nameTag_"]) {
@@ -1795,7 +1811,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     height: 4px;
     margin: 0 auto;
     border-radius: 0 0 4px 4px;
-    background: #fff;
+    background: rgb(var(--hxh-ink));
     transform: scaleX(0);
     opacity: 0;
     transition: transform .2s cubic-bezier(.4, 0, .2, 1), opacity .16s ease;
@@ -2406,8 +2422,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 :is([class^="sidebar_"], [class*=" sidebar_"]) :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > header:first-child,
 :is([class^="sidebar_"], [class*=" sidebar_"]) :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > div:first-child:not([class*="scroller"]) {
-    background: rgba(18, 18, 18, calc(0.35 * var(--hxh-seamless-header))) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, calc(0.07 * var(--hxh-seamless-header)));
+    background: rgb(var(--hxh-tint) / calc(0.35 * var(--hxh-seamless-header))) !important;
+    border-bottom: 1px solid rgb(var(--hxh-ink) / calc(0.07 * var(--hxh-seamless-header)));
 }
 
 /* one screen pixel in CSS px, so shifted text lands on whole screen pixels at any Windows scaling (else it renders soft) */
@@ -2808,8 +2824,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    Same tint and blur on both, and each blur layer reaches past the seam into the other pane (masked off there),
    so both blur the same real pixels at the edge instead of smearing their own border. */
 :root {
-    --hxh-topglass-bg: rgba(18, 18, 18, 0.35);
-    --hxh-barglass-bg: rgba(18, 18, 18, var(--hxh-bar-glass));
     --hxh-topglass-filter: blur(30px) saturate(1.7);
 }
 
@@ -4518,26 +4532,26 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* closed: a glass tile holding the mini server icons */
 [data-list-id="guildsnav"] [class*="folderButtonInner_"] { border-radius: 14px !important; }
 [data-list-id="guildsnav"] [class*="folderPreviewWrapper_"] {
-    background: rgba(255, 255, 255, 0.06) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1), inset 0 1px 0 rgb(var(--hxh-ink) / 0.08);
     border-radius: 14px !important;
     transition: background-color .15s ease;
 }
 [data-list-id="guildsnav"] [class*="folderButton_"]:hover [class*="folderPreviewWrapper_"] {
-    background: rgba(255, 255, 255, 0.1) !important;
+    background: rgb(var(--hxh-ink) / 0.1) !important;
 }
 /* the open-folder glyph tile gets the same glass */
 [data-list-id="guildsnav"] [class*="folderIconWrapper_"] {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--hxh-ink) / 0.06);
     border-radius: 14px;
 }
 
 /* open: the servers sit in a glass tray that fades in */
 [data-list-id="guildsnav"] [class*="folderGroupBackground_"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.09) !important;
     border-radius: 18px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-ink) / 0.06);
 }
 [data-list-id="guildsnav"] [class*="isExpanded_"] > [class*="folderGroupBackground_"] {
     animation: hxh-fade .2s ease-out;
@@ -4562,10 +4576,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     position: absolute;
     top: 0; bottom: 0; left: 10px; width: 48px;
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgb(var(--hxh-ink) / 0.05);
+    border: 1px solid rgb(var(--hxh-ink) / 0.09);
     border-radius: 18px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-ink) / 0.06);
     pointer-events: none;
     animation: hxh-folder-out .16s ease-in forwards;
 }
@@ -4628,7 +4642,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     width: 24px;
     height: var(--hxh-dpx);
     border-radius: 1px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgb(var(--hxh-ink) / 0.2);
     pointer-events: none;
 }
 
@@ -5765,11 +5779,11 @@ html, body { background: transparent !important; }
     padding: 0 10px !important;
     background: #f23f43 !important;
     border-radius: 999px !important;
-    box-shadow: 0 0 0 2px rgba(16, 16, 18, 0.9), 0 0 8px rgba(242, 63, 67, 0.55) !important; /* centred, tight glow: the channel header paints over anything below the bar strip */
+    box-shadow: 0 0 0 2px var(--hxh-glass-solid), 0 0 8px rgba(242, 63, 67, 0.55) !important; /* centred, tight glow: the channel header paints over anything below the bar strip */
     translate: 0 round(12px, var(--hxh-dpx)); /* 22px went under the channel header; 12px keeps the pill and its glow inside the bar strip */
     transition: background-color .15s ease, box-shadow .15s ease;
 }
-[class*="unreadMentionsBar_"]:hover { background: #ff5a5e !important; box-shadow: 0 0 0 2px rgba(16, 16, 18, 0.9), 0 0 10px rgba(242, 63, 67, 0.7) !important; }
+[class*="unreadMentionsBar_"]:hover { background: #ff5a5e !important; box-shadow: 0 0 0 2px var(--hxh-glass-solid), 0 0 10px rgba(242, 63, 67, 0.7) !important; }
 [class*="unreadMentionsBar_"] [class*="text_"] {
     font-size: 11px !important;
     font-weight: 700 !important;
@@ -5778,3 +5792,17 @@ html, body { background: transparent !important; }
 }
 /* Discord's 24px box around the pill clips (overflow: hidden), which cut the shifted pill in half */
 [class*="unreadMentionsIndicatorBottom_"] { overflow: visible !important; }
+
+/* ==== light theme: token values when Discord is set to Light ====
+   Text on the light glass stays at 4.5:1 or more even with a dark image behind the blur. */
+.theme-light {
+    --hxh-ink: 22 22 30;
+    --hxh-shade: 24 24 40;
+    --hxh-shade-k: .45;
+    --hxh-tint: 246 246 248;
+    --hxh-glass: rgba(248, 248, 250, 0.82);
+    --hxh-glass-solid: rgba(252, 252, 253, 0.96);
+    --hxh-glass-border: rgba(20, 20, 28, 0.10);
+    --hxh-accent: var(--hxh-accent-light);
+    --hxh-accent-ink: var(--hxh-accent-ink-light);
+}
