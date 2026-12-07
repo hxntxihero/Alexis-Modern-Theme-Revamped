@@ -2395,58 +2395,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* ==== fix pass 4 ==== */
-/* "N new messages since …" as plain text under the header, not buttons */
-[class*="newMessagesBar_"] {
-    top: calc(var(--server-container) + var(--app-info-bar-height) + 4px) !important;
-    left: var(--chat-side-margin) !important;
-    right: var(--chat-side-margin) !important;
-    height: 26px !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
-
-[class*="newMessagesBar_"]::before {
-    content: "";
-    flex: 0 0 auto;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #f23f43;
-    box-shadow: 0 0 6px rgba(242, 63, 67, 0.7);
-}
-
-[class*="newMessagesBar_"] [class*="barButton"] {
-    flex: 0 0 auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1.4 !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    transform: none !important;
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    text-transform: none !important;
-    color: var(--text-muted) !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-}
-
-[class*="newMessagesBar_"] [class*="barButtonAlt_"] {
-    color: var(--text-link, #00b0f4) !important;
-    font-weight: 600 !important;
-}
-[class*="newMessagesBar_"] [class*="barButtonAlt_"]:hover { text-decoration: underline; }
-[class*="newMessagesBar_"] [class*="barButtonAlt_"] svg { width: 14px; height: 14px; }
 
 /* ==== optional seamless glass (--hxh-seamless-header in the settings block at the top) ==== */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
@@ -2502,37 +2450,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     height: 0 !important;
 }
 
-/* "N new messages" : one quiet glass capsule so it reads over any message/image */
-[class*="newMessagesBar_"] {
-    right: auto !important;
-    width: fit-content !important;
-    max-width: calc(100% - (2 * var(--chat-side-margin)));
-    height: 28px !important;
-    padding: 0 14px 0 12px !important;
-    border-radius: 14px !important;
-    background: rgba(17, 17, 17, 0.72) !important;
-    backdrop-filter: blur(16px) saturate(1.4) !important;
-    border: 1px solid rgba(242, 63, 67, 0.35) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-    z-index: 4 !important;
-}
-[class*="newMessagesBar_"] [class*="barButton"] {
-    color: var(--text-default) !important;
-    text-shadow: none;
-}
-[class*="newMessagesBar_"] [class*="barButtonAlt_"] {
-    color: var(--text-link, #00b0f4) !important;
-}
-
-/* the red "NEW" line inside the message list */
-[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] {
-    border-top-color: #f23f43 !important;
-    opacity: 1 !important;
-}
-[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] > * {
-    opacity: 1 !important;
-    visibility: visible !important;
-}
 
 /* ==== fix pass 7 ==== */
 /* bottom gap: the page column was lifted 60px but kept its height, leaving the bottom 60px empty */
@@ -2550,68 +2467,157 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 
-/* ==== new messages bar, ported from the original theme's design ====
-   full-width strip that fades out of the header glass, with two left-aligned glass chips */
+/* ==== unread (unread.json): the "N new messages" bar and the red NEW line ====
+   bar = one glass pill centred under the header, the Jump To Present chip's sibling: the count and Mark As Read are two
+   round wells inside it split by a hairline. Discord's bar box is the pill itself (fit to content), so there is no
+   full-width strip any more. It rises in once when Discord mounts it (@starting-style, no keyframes) */
 [class*="newMessagesBar_"] {
-    top: calc(var(--hxh-header-top) + var(--app-info-bar-height)) !important;
+    /* the bar sits in messagesWrapper_, which starts 40px down the chat column (unread.json), so take that off: 6px under the header */
+    top: calc(var(--hxh-header-top) + var(--app-info-bar-height) - 40px + 6px) !important;
     left: 0 !important;
     right: 0 !important;
-    width: auto !important;
-    max-width: none !important;
-    height: 48px !important;
-    padding: 8px var(--chat-side-margin) 0 !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    gap: 8px;
-    background: linear-gradient(to bottom, rgba(17, 17, 17, 0.55), transparent) !important;
+    width: fit-content !important;
+    max-width: calc(100% - 2 * var(--chat-side-margin));
+    height: 34px !important;
+    min-height: 0 !important;
+    margin-inline: auto;
+    padding: 3px !important;
+    gap: 2px;
+    align-items: center !important;
+    box-sizing: border-box;
+    /* the box itself is bare and never moves (the hover area); the glass and the shadow are the Jump To Present chip's
+       two layers on ::before / ::after, so the pill can spring up under the pointer without sliding out from under it */
+    isolation: isolate;
+    background: transparent !important;
     backdrop-filter: none !important;
     border: 0 !important;
-    border-radius: 0 !important;
+    border-radius: 999px !important;
     box-shadow: none !important;
+    pointer-events: auto;
+    /* entrance: a translate only. Opacity on the box would make it a backdrop root and hold the glass's blur back */
+    transition: translate .22s cubic-bezier(.2, .9, .3, 1) !important;
+}
+@starting-style { [class*="newMessagesBar_"] { translate: 0 round(-6px, var(--hxh-dpx)); } }
+[class*="newMessagesBar_"]::before,
+[class*="newMessagesBar_"]::after {
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     pointer-events: none;
 }
-[class*="newMessagesBar_"]::before { content: none !important; }
-
-[class*="newMessagesBar_"] [class*="buttonWrapper_"] {
-    height: auto !important;
-    overflow: visible !important;
-    background: transparent !important;
+/* the Jump To Present chip's dark glass, so the two bars read as one pair; the blur only covers this small box */
+[class*="newMessagesBar_"]::before {
+    z-index: -1;
+    background-color: rgba(16, 16, 18, 0.66);
+    backdrop-filter: blur(24px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: translate .42s cubic-bezier(.34, 1.56, .64, 1), background-color .32s cubic-bezier(.25, .8, .35, 1), border-color .32s cubic-bezier(.25, .8, .35, 1), opacity .2s ease;
 }
-
-[class*="newMessagesBar_"] [class*="barButton"]:is([class*="barButtonMain_"], [class*="barButtonAlt_"]) {
-    pointer-events: auto;
+/* the deeper hover shadow on its own unblurred layer, faded in by opacity */
+[class*="newMessagesBar_"]::after {
+    z-index: -2;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: translate .42s cubic-bezier(.34, 1.56, .64, 1), opacity .32s cubic-bezier(.25, .8, .35, 1);
+}
+[class*="newMessagesBar_"] > * { transition: translate .42s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease; }
+@starting-style {
+    [class*="newMessagesBar_"]::before,
+    [class*="newMessagesBar_"] > * { opacity: 0; }
+}
+/* hover: the pill springs up 2px with a soft overshoot (glass, shadow and content together), brightens, its edge catches
+   light; press settles it back */
+[class*="newMessagesBar_"]:is(:hover, :focus-within)::before {
+    translate: 0 round(-2px, var(--hxh-dpx));
+    background-color: rgba(38, 38, 42, 0.74);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+[class*="newMessagesBar_"]:is(:hover, :focus-within)::after { translate: 0 round(-2px, var(--hxh-dpx)); opacity: 1; }
+[class*="newMessagesBar_"]:is(:hover, :focus-within) > * { translate: 0 round(-2px, var(--hxh-dpx)); }
+[class*="newMessagesBar_"]:active::before { translate: 0 0; background-color: rgba(48, 48, 52, 0.78); transition-duration: .12s; }
+[class*="newMessagesBar_"]:active::after,
+[class*="newMessagesBar_"]:active > * { translate: 0 0; transition-duration: .12s; }
+[class*="newMessagesBar_"] [class*="buttonWrapper_"] { height: 100% !important; overflow: visible !important; background: transparent !important; align-items: center; }
+/* hairline between the two halves */
+[class*="newMessagesBar_"] [class*="buttonWrapper_"]::before {
+    content: "";
+    width: 1px;
+    height: 16px;
+    margin: 0 4px 0 2px;
+    /* fades out at both ends instead of a hard cut line */
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.16), transparent);
+    transition: opacity .15s ease;
+}
+/* like a segmented control: the hairline gives way while either half shows its hover well, so a well never butts into it */
+[class*="newMessagesBar_"] [class*="buttonWrapper_"]:is(:hover, :focus-within)::before,
+[class*="newMessagesBar_"] [class*="barButtonMain_"]:is(:hover, :focus-visible) + [class*="buttonWrapper_"]::before { opacity: 0; }
+[class*="newMessagesBar_"] [class*="barButtonBase_"] {
     display: flex !important;
     align-items: center;
     gap: 6px;
-    height: 28px !important;
+    height: 100% !important;
     padding: 0 12px !important;
-    border-radius: 8px !important;
-    background: rgba(24, 24, 24, 0.6) !important;
-    backdrop-filter: blur(16px) saturate(1.4) !important;
-    border: 1px solid var(--hxh-glass-border) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-    color: var(--text-default) !important;
-    font-size: 12px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
     font-weight: 500 !important;
     text-decoration: none !important;
-    transition: background .15s ease, border-color .15s ease;
+    transition: background-color .12s ease, color .12s ease;
 }
+[class*="newMessagesBar_"] [class*="barButtonMain_"] { color: #fff !important; font-weight: 600 !important; }
 [class*="newMessagesBar_"] [class*="barButtonMain_"]::first-letter { text-transform: uppercase; }
-
-/* small red dot marks the unread count chip */
+/* an up arrow says what the count does: it jumps up to the first new message */
 [class*="newMessagesBar_"] [class*="barButtonMain_"]::before {
     content: "";
-    flex: 0 0 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #f23f43;
+    flex: 0 0 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3Cpath d='M12 19V5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3Cpath d='M12 19V5'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: .7;
+    transition: translate .36s cubic-bezier(.25, .8, .35, 1), opacity .32s ease;
+}
+[class*="newMessagesBar_"] [class*="barButtonMain_"]:is(:hover, :focus-visible)::before { translate: 0 round(-2px, var(--hxh-dpx)); opacity: 1; }
+[class*="newMessagesBar_"] [class*="barButtonMain_"]:active::before { translate: 0 round(-3px, var(--hxh-dpx)); transition-duration: .1s; }
+[class*="newMessagesBar_"] [class*="barButtonAlt_"] { color: rgba(255, 255, 255, 0.65) !important; font-size: 12px !important; }
+[class*="newMessagesBar_"] [class*="barButtonIcon_"] { width: 14px; height: 14px; margin-inline-start: 0; top: 0 !important; opacity: .7; }
+[class*="newMessagesBar_"] [class*="barButtonBase_"]:hover { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+[class*="newMessagesBar_"] [class*="barButtonBase_"]:active { background: rgba(255, 255, 255, 0.12) !important; }
+[class*="newMessagesBar_"] [class*="barButtonBase_"]:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+    [class*="newMessagesBar_"],
+    [class*="newMessagesBar_"]:is(*, :hover, :focus-within, :active)::before,
+    [class*="newMessagesBar_"]:is(*, :hover, :focus-within, :active)::after,
+    [class*="newMessagesBar_"]:is(*, :hover, :focus-within, :active) > *,
+    [class*="newMessagesBar_"] [class*="barButtonMain_"]:is(*, :hover, :focus-visible, :active)::before { transition: none !important; translate: none !important; }
 }
 
-[class*="newMessagesBar_"] [class*="barButton"]:is([class*="barButtonMain_"], [class*="barButtonAlt_"]):hover {
-    background: rgba(40, 40, 40, 0.7) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
+/* the NEW line: the red hairline fades in from the left instead of starting hard; NEW is a flat red pill (no arrow cap) */
+[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] {
+    border-top-color: #f23f43 !important;
+    border-image: linear-gradient(90deg, rgba(242, 63, 67, 0), rgba(242, 63, 67, 0.85) 30%) 1 !important;
+    opacity: 1 !important;
 }
-[class*="newMessagesBar_"] [class*="barButtonAlt_"] svg { width: 14px; height: 14px; top: 0 !important; opacity: .7; }
+[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] > * { opacity: 1 !important; visibility: visible !important; }
+[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPill_"] {
+    height: 16px !important;
+    top: -8px !important;
+    padding: 0 7px !important;
+    border-radius: 999px !important;
+    background: #f23f43 !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .04em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPillCap_"] { display: none !important; }
+
 
 /* "jump to present" (jumpbar.json): Discord's bar is a fixed 284px box with a label on the left and a blurple button.
    With the label hidden the box stood half empty, so the bar becomes one pill fitted to the button and centred. The glass
@@ -2718,19 +2724,6 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     [class*="jumpToPresentBar_"]:is(*, :hover, :focus-within, :active) > button [class*="buttonChildren_"]::after { transition: none !important; translate: none !important; }
 }
 
-/* red "NEW" pill in the message list: flat rounded tag instead of the arrow cap */
-[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPill_"] {
-    height: 16px !important;
-    top: -8px !important;
-    padding: 0 6px !important;
-    border-radius: 8px !important;
-    background: #f23f43 !important;
-    color: #fff !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    letter-spacing: .04em;
-}
-[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPillCap_"] { display: none !important; }
 
 /* ==== fix pass 8 ==== */
 /* channel header hugs the server icons: start it right under them instead of under the bar's empty bottom margin */
@@ -5232,6 +5225,24 @@ nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelec
 /* unread: Discord's white name + edge pill stay; the pill pops in like the channel list's, and the status line stays muted so only the name stands out */
 nav[class*="privateChannels_"] li[class*="channel_"] > [class*="unreadPill_"] { animation: hxh-unread-pop .2s ease-out; }
 nav[class*="privateChannels_"] [class*="highlighted_"] [class*="subText_"] { color: var(--text-muted); }
+/* an unread DM has to be findable at a glance (Discord only whitens the name, and styled display names look the same read or
+   unread): the row is lit from its left edge with an accent wash, and Discord's edge pill grows into a taller accent bar.
+   The open row stays a flat fill with the 20px mark, so the two never look alike. No dots */
+nav[class*="privateChannels_"] li[class*="channel_"]:has(> .unreadPill_zln_tS) > [class*="interactive_"]::before {
+    opacity: 1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--hxh-accent) 18%, transparent), color-mix(in srgb, var(--hxh-accent) 5%, transparent) 60%, color-mix(in srgb, var(--hxh-accent) 2%, transparent));
+}
+/* the bar moves from the gutter onto the row's own left edge, so it and the wash read as one lit edge */
+nav[class*="privateChannels_"] li[class*="channel_"] > .unreadPill_zln_tS {
+    inset-inline-start: 0 !important;
+    z-index: 2;
+    width: 3px !important;
+    height: 16px !important;
+    margin-top: -8px !important;
+    border-radius: 0 3px 3px 0 !important;
+    background: var(--hxh-accent) !important;
+}
+nav[class*="privateChannels_"] li[class*="channel_"]:has(> .unreadPill_zln_tS) [class*="subText_"] { color: rgba(255, 255, 255, 0.72) !important; }
 /* nameplate videos and their tint are hidden: loud next to the quiet rows, and they start playing on every hover */
 nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"] > [class*="fadeIn_"],
 nav[class*="privateChannels_"] li[class*="channel_"] [class*="videoContainer_"] { display: none !important; }
