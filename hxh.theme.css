@@ -46,6 +46,7 @@
 
     /* chat and members */
     --hxh-typing-dots: discord;     /* typing indicator. discord = stock bounce, alexis = the original theme's small white dots breathing together (discord) */
+    --hxh-composer-glass: on;       /* message box. on = frosted glass, messages scroll on under it softly blurred; off = Discord's solid box (on) */
     --hxh-sticker-corners: round;   /* sticker picker tiles. round = every sticker clipped to a 12px rounded square, square = plain square edges; either way the same at rest and on hover (round) */
     --hxh-memberlist-anim: .2s;     /* member list toggle: icon flip + slide-in duration; 0s = instant (.2s) */
 
@@ -1423,10 +1424,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     max-height: 100%;
     box-sizing: border-box;
     padding: 0 !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)), rgb(17, 17, 17) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-ink) / 0.05), rgb(var(--hxh-ink) / 0.025)), rgb(var(--hxh-base)) !important;
     border: 1px solid var(--hxh-glass-border);
     border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.05) !important;
 }
 .user-profile-sidebar > .inner_P1YEjQ { min-height: 0; background: transparent !important; border-radius: 15px !important; }
 .user-profile-sidebar > .inner_P1YEjQ > [class*="scrollerBase_"] { min-height: 0; }
@@ -1437,7 +1438,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
                 color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent),
                 color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 45%,
                 transparent 75%),
-            linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)), rgb(17, 17, 17) !important;
+            linear-gradient(180deg, rgb(var(--hxh-ink) / 0.05), rgb(var(--hxh-ink) / 0.025)), rgb(var(--hxh-base)) !important;
     }
 }
 
@@ -1456,7 +1457,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* 4. badges flat on a hairline glass group, 1px lift; banner buttons round glass */
 .user-profile-sidebar img[class*="badge_"]::before { background: transparent !important; }
 .user-profile-sidebar .container_IqWmhA::before {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+    background-color: rgb(var(--hxh-ink) / 0.05) !important;
     border-color: var(--hxh-glass-border) !important;
 }
 .user-profile-sidebar img[class*="badge_"] { transition: transform .15s cubic-bezier(.2, .9, .3, 1); }
@@ -1475,20 +1476,20 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-sidebar [class*="redesignFooter_"] button {
     height: 36px !important;
     min-height: 0 !important;
-    background: rgba(255, 255, 255, 0.07) !important;
-    color: #fff !important;
+    background: rgb(var(--hxh-ink) / 0.07) !important;
+    color: rgb(var(--hxh-ink)) !important;
     border-color: transparent !important;
     border-radius: 999px !important;
-    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 2px 8px rgb(var(--hxh-shade) / calc(0.2 * var(--hxh-shade-k))) !important;
     transition: background-color .15s ease, box-shadow .15s ease;
 }
 .user-profile-sidebar [class*="redesignFooter_"] button > * { min-height: 0 !important; border-radius: inherit !important; color: inherit !important; }
 .user-profile-sidebar [class*="redesignFooter_"] button span { font-size: 14px !important; font-weight: 600 !important; }
 .user-profile-sidebar [class*="redesignFooter_"] button:hover {
-    background: rgba(255, 255, 255, 0.11) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    background: rgb(var(--hxh-ink) / 0.11) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.12), 0 4px 12px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))) !important;
 }
-.user-profile-sidebar [class*="redesignFooter_"] button:active { background: rgba(255, 255, 255, 0.14) !important; }
+.user-profile-sidebar [class*="redesignFooter_"] button:active { background: rgb(var(--hxh-ink) / 0.14) !important; }
 .user-profile-sidebar [class*="redesignFooter_"] button:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
 
 /* 6. content rises in when the panel opens or the DM changes (the popout's hxh-rise, staggered) */
@@ -1511,9 +1512,9 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     margin: 0 -8px;
     padding: 10px 8px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.035);
+    background: rgb(var(--hxh-ink) / 0.035);
 }
-.user-profile-sidebar .body_A7qlid > section[class*="section_"] h3 { color: rgba(255, 255, 255, 0.55) !important; }
+.user-profile-sidebar .body_A7qlid > section[class*="section_"] h3 { color: rgb(var(--hxh-ink) / 0.55) !important; }
 
 /* 8. mutual friends / servers: two light pills (the role pill recipe) instead of grey text split by a dot */
 .user-profile-sidebar .mutuals_PXYMZ1 { gap: 6px !important; }
@@ -1523,12 +1524,12 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     height: 24px;
     padding: 0 10px !important;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--hxh-ink) / 0.06);
     transition: background-color .15s ease;
 }
 .user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:has(> .avatars_NbMTpy) { padding-left: 4px !important; }
-.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover { background: rgba(255, 255, 255, 0.1); }
-.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover .text_PXYMZ1 { color: #fff !important; text-decoration: none !important; }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover { background: rgb(var(--hxh-ink) / 0.1); }
+.user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:hover .text_PXYMZ1 { color: rgb(var(--hxh-ink)) !important; text-decoration: none !important; }
 .user-profile-sidebar .mutuals_PXYMZ1 > .section_PXYMZ1:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
 
 /* ---- full profile window (profile-full.json): the settings-screen glass, light card wells, accent tabs ---- */
@@ -1536,13 +1537,13 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-modal-v2 {
     background: rgba(14, 14, 16, 0.6) !important;
     backdrop-filter: blur(24px) saturate(1.5) !important;
-    border-color: rgba(255, 255, 255, 0.09) !important;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    border-color: rgb(var(--hxh-ink) / 0.09) !important;
+    box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.06) !important;
 }
 .user-profile-modal-v2 > [class*="inner_"] { background: transparent !important; }
 .user-profile-modal-v2 main[class*="profile_"] {
-    background: rgba(255, 255, 255, 0.03) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    background: rgb(var(--hxh-ink) / 0.03) !important;
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-ink) / 0.05) !important;
 }
 
 /* banner fades softly into the glass (same fade as the popout; replaces Discord's avatar cut-out mask) */
@@ -1567,10 +1568,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-ink) / 0.05), rgb(var(--hxh-ink) / 0.025)) !important;
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.05) !important;
     transition: translate .25s cubic-bezier(.2, .8, .3, 1);
 }
 .user-profile-modal-v2 .container_K8U7Ed { box-shadow: none !important; }
@@ -1584,8 +1585,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     opacity: 0;
     transition: opacity .25s ease;
 }
-.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after { z-index: -1; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
-.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before { z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after { z-index: -1; box-shadow: 0 14px 30px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before { z-index: 2; box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.13); }
 .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::before,
 .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::after { opacity: 1; }
 .user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):hover { translate: 0 round(-2px, var(--hxh-dpx)); }
@@ -1608,7 +1609,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     inset: -6px -10px 10px; /* the item has 16px padding under its text */
     z-index: -1;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--hxh-ink) / 0.06);
     opacity: 0;
     transition: opacity .15s ease;
 }
@@ -1617,7 +1618,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-modal-v2 .top_6zZYhF .item_6zZYhF.selected_6zZYhF::before {
     opacity: 1;
     background: var(--hxh-accent);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 10px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k)));
     animation: hxh-tab-pill .34s cubic-bezier(.3, 1.4, .5, 1);
 }
 .user-profile-modal-v2 .top_6zZYhF .item_6zZYhF:focus-visible { outline: none; }
@@ -1632,15 +1633,15 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hxh-accent) 45%, transparent) !important;
     transition: background-color .15s ease;
 }
-.user-profile-modal-v2 [class*="profileButtons_"] button[class*="primary_"]:hover { background: rgba(255, 255, 255, 0.06) !important; }
+.user-profile-modal-v2 [class*="profileButtons_"] button[class*="primary_"]:hover { background: rgb(var(--hxh-ink) / 0.06) !important; }
 :is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"] {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
     border-color: var(--hxh-glass-border) !important;
     border-radius: 999px !important;
     transition: background-color .15s ease;
 }
-:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:hover { background: rgba(255, 255, 255, 0.11) !important; }
-:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:active { background: rgba(255, 255, 255, 0.15) !important; }
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:hover { background: rgb(var(--hxh-ink) / 0.11) !important; }
+:is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:active { background: rgb(var(--hxh-ink) / 0.15) !important; }
 .user-profile-modal-v2 [class*="profileButtons_"] button > *,
 :is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"] > * { border-radius: inherit !important; }
 .user-profile-modal-v2 button:is([class*="primary_"], [class*="secondary_"]):focus-visible,
@@ -1659,8 +1660,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* ---- full profile: Board + Activity tab contents (same type and tile recipe as Active Now) ---- */
 /* titles: sentence case, semibold, slightly tight, like the Active Now header and card titles */
-.user-profile-modal-v2 .title_ltNcM4 h3 { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: #fff !important; }
-.user-profile-modal-v2 [class*="tabPanelScroller_"] .header_NcvRRg h3 { font-size: 16px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: #fff !important; }
+.user-profile-modal-v2 .title_ltNcM4 h3 { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: rgb(var(--hxh-ink)) !important; }
+.user-profile-modal-v2 [class*="tabPanelScroller_"] .header_NcvRRg h3 { font-size: 16px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: rgb(var(--hxh-ink)) !important; }
 /* the "..." menu buttons: dim until their card is hovered, round glass well on hover */
 .user-profile-modal-v2 :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8) {
     border-radius: 50%;
@@ -1669,23 +1670,23 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8):hover :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8),
 .user-profile-modal-v2 :is(.menuButton_ltNcM4, .contextMenu_Bu4Al8):focus-visible { opacity: 1; }
-.user-profile-modal-v2 .menuButton_ltNcM4:hover { background: rgba(255, 255, 255, 0.09); }
+.user-profile-modal-v2 .menuButton_ltNcM4:hover { background: rgb(var(--hxh-ink) / 0.09); }
 /* game covers + activity art: rounded tiles with the Active Now icon shadow; covers lift on hover instead of Discord's zoom */
 .user-profile-modal-v2 .gameCoverImage_R0hw0B,
 .user-profile-modal-v2 .card_Bu4Al8 .imagePosition_1AI0dL {
     border-radius: 10px !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: 0 2px 6px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))) !important;
     transition: box-shadow .25s ease;
 }
 .user-profile-modal-v2 .gameCoverImage_R0hw0B img { border-radius: 10px !important; }
 .user-profile-modal-v2 .hoverActiveEffect_R0hw0B { border-radius: 10px !important; transition: transform .25s cubic-bezier(.2, .8, .3, 1) !important; }
 .user-profile-modal-v2 .hoverActiveEffect_R0hw0B:hover { transform: translateY(round(-2px, var(--hxh-dpx))) !important; }
-.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:hover .gameCoverImage_R0hw0B { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45) !important; }
+.user-profile-modal-v2 .hoverActiveEffect_R0hw0B:hover .gameCoverImage_R0hw0B { box-shadow: 0 10px 22px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))) !important; }
 .user-profile-modal-v2 .hoverActiveEffect_R0hw0B:active { transform: none !important; }
 .user-profile-modal-v2 .hoverActiveEffect_R0hw0B:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 2px; }
 /* game tags (Love it, ...): edgeless light wells, like the Active Now activity blocks */
 .user-profile-modal-v2 .tag_E5LDT0 {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
     border-color: transparent !important;
     border-radius: 999px !important;
 }
@@ -1702,14 +1703,14 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     isolation: isolate;
     margin-block: 3px !important;
     padding: 8px 40px 8px 8px !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025)) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-ink) / 0.05), rgb(var(--hxh-ink) / 0.025)) !important;
     border-radius: 14px !important;
-    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 4px 14px rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 4px 14px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: translate .25s cubic-bezier(.2, .8, .3, 1), box-shadow .25s ease;
 }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible) {
     translate: 0 round(-2px, var(--hxh-dpx));
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13), 0 10px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.13), 0 10px 24px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k)));
 }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):active { translate: 0 0; }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0)::after {
@@ -1730,20 +1731,20 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible)::after { opacity: .7; transform: none; }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):focus-visible { outline: 2px solid color-mix(in srgb, var(--hxh-accent) 60%, transparent); outline-offset: 2px; }
 /* names: the display face at medium weight, slightly tight; lighter than the old semibold, still clearly the row title */
-.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) :is(.name_wt-YD5, .displayName__Bgzj0) { font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92); }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) :is(.name_wt-YD5, .displayName__Bgzj0) { font-family: var(--font-display); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: rgb(var(--hxh-ink) / 0.92); }
 /* server icon / friend avatar: the Active Now tile shadow, lifts a hair on hover */
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > :is(.icon_wt-YD5, .noIcon_wt-YD5),
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) .avatar__Bgzj0 {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 2px 6px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
     transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s ease;
 }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover > :is(.icon_wt-YD5, .noIcon_wt-YD5),
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):hover .avatar__Bgzj0 {
     transform: translateY(round(-1.6px, var(--hxh-dpx)));
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 5px 12px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k)));
 }
 /* servers without an icon: a neutral glass tile instead of blurple */
-.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > .noIcon_wt-YD5 { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+.user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0) > .noIcon_wt-YD5 { background: rgb(var(--hxh-ink) / 0.08) !important; color: rgb(var(--hxh-ink)) !important; }
 /* the rows rise in one after another when the tab opens (hxh-rise on the tab panel children; a quicker per-row stagger) */
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(1) { animation-delay: 0.00s !important; }
 .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):nth-child(2) { animation-delay: 0.03s !important; }
@@ -5877,7 +5878,7 @@ html, body { background: transparent !important; }
 }
 .theme-light [class*="profilePopout_"] { background: rgb(var(--hxh-pane) / 0.7) !important; }
 /* status bubble (light): frosted pill like the message box, a lit top edge and a soft drop */
-.theme-light :is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_ {
+.theme-light :is(.user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar) .outer_rmCN9_ {
     background-color: rgb(255 255 255 / 0.5) !important;
     background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0)) !important;
     backdrop-filter: blur(20px) saturate(1.6);
@@ -5893,3 +5894,106 @@ html, body { background: transparent !important; }
 .theme-light [class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"]:not(#textarea-context-cut, #textarea-context-copy, #textarea-context-paste)::before { background: #d83a3e; }
 .theme-light :is([id^="guild-context-report"], #message-report, #message-actions-report, [id$="-context-report"], [id$="-report-user"])[class*="item_"][class*="focused_"],
 .theme-light :is([id^="guild-context-report"], #message-report, #message-actions-report, [id$="-context-report"], [id$="-report-user"])[class*="item_"][class*="focused_"] > * { color: #9a5a0c !important; }
+
+/* ==== composer glass (--hxh-composer-glass, composer.json) ====
+   chatContent_ is a column: messagesWrapper_ (absolute scroller inside) then the form, which Discord already pulls 16px up.
+   Pull it up by the whole box instead, so messages run on under the pill, and give the list the same room at its end
+   (on top of Discord's 40px spacer) so the last message still stops above the box. A strip in the chat colour hides
+   whatever is left in the gap under the pill. Only margins/padding at the ends, nothing animates. */
+@container style(--hxh-composer-glass: on) {
+    main[class*="chatContent_"] > form[class*="form_"] { margin-top: calc(-1 * (var(--hxh-safe-zone) + 60px)) !important; }
+    main[class*="chatContent_"] [data-list-id="chat-messages"] { padding-bottom: calc(var(--hxh-safe-zone) + 44px) !important; }
+    main[class*="chatContent_"] > form[class*="form_"]::before { content: none !important; }
+    /* Jump To Present sits on the list's bottom edge (28px, jumpbar.json): lift it by the same room so it clears the box */
+    main[class*="chatContent_"] [class*="jumpToPresentBar_"] { bottom: calc(28px + var(--hxh-safe-zone) + 44px) !important; }
+    main[class*="chatContent_"] > form[class*="form_"]::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(var(--hxh-safe-zone) + 28px);
+        background: linear-gradient(to top, var(--chat-background-default) var(--hxh-safe-zone), transparent);
+        pointer-events: none;
+    }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"] { z-index: 1; }
+    /* typing line: Discord puts it 24px tall right on top of the box (typing2.json: typing_ absolute, top -24px). While someone
+       types, the box's one glass layer grows up over it, so it reads as part of the box like the reply bar */
+    main[class*="chatContent_"] > form:has(> .typing_U9Tvvz .text_U9Tvvz) [class*="channelTextArea_"]::before { top: -28px; border-radius: 18px 18px 22px 22px; }
+    /* above the box (it has z-index 1, which hid the dots under its glass), in a 28px band, dots + text centred in it */
+    main[class*="chatContent_"] > form > .typing_U9Tvvz { top: -28px !important; height: 28px !important; z-index: 2; align-items: center; left: 0; right: 0; width: auto !important; box-sizing: border-box; padding-right: 24px !important; } /* 24px = the pill's 8px offset + 16px, same inset as the dots on the left (slowmode note sat in the corner) */
+    /* reply bar + pill share ONE glass layer and one outline (two blurs met in a visible seam). It sits on ::before, not the
+       box itself, so the @ / slash popups inside the box keep their own blur */
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: 22px;
+        background-color: rgb(var(--hxh-pane) / 0.62);
+        backdrop-filter: blur(20px) saturate(1.6);
+        box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+        pointer-events: none;
+    }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:has(> .stackedBars_2x8-Qn)::before { border-radius: 18px 18px 22px 22px; }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"] > :is([class*="scrollableContainer_"], [class*="stackedBars_"]) {
+        background-color: transparent !important;
+        border-color: transparent !important;
+    }
+}
+@container style(--hxh-composer-glass: on) {
+    .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]::before {
+        background-color: rgb(var(--hxh-pane) / 0.72) !important;
+    }
+}
+
+
+/* full profile (light): the settings-screen glass in light; cards, tabs and rows follow the tokens */
+.theme-light .user-profile-modal-v2 { background: rgb(var(--hxh-pane) / 0.8) !important; }
+@container style(--hxh-profile-tint: on) {
+    .theme-light .user-profile-modal-v2.custom-theme-background { background: linear-gradient(to bottom, color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent), color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 40%, transparent 70%), rgb(var(--hxh-pane) / 0.8) !important; }
+}
+
+/* ==== text formatting chip (format.json): B / I / U / S | quote / code / spoiler over selected text ====
+   Same family as the message toolbar: one glass pill, round buttons, icons muted until pointed, the active format in the
+   accent. Discord places it with inline top/left; only colour, radius, a 3px inset and a fade/rise on entry change */
+.toolbar_hPmUPu {
+    padding: 3px;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: rgb(var(--hxh-pane) / 0.66) !important;
+    backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))) !important;
+    transition: opacity .12s ease-out, translate .14s cubic-bezier(.2, .8, .3, 1) !important;
+}
+@starting-style { .toolbar_hPmUPu { opacity: 0; translate: 0 round(3px, var(--hxh-dpx)); } }
+.toolbar_hPmUPu::before, .toolbar_hPmUPu::after { content: none !important; }
+.toolbar_hPmUPu .buttons_hPmUPu { gap: 2px; border-radius: inherit; }
+.toolbar_hPmUPu .button_hPmUPu {
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: rgb(var(--hxh-ink) / 0.6) !important;
+    transition: background-color .15s ease, color .15s ease !important;
+}
+.toolbar_hPmUPu .button_hPmUPu:is(:hover, :focus-visible) { background: rgb(var(--hxh-ink) / 0.11) !important; color: rgb(var(--hxh-ink)) !important; }
+.toolbar_hPmUPu .button_hPmUPu:active { background: rgb(var(--hxh-ink) / 0.15) !important; }
+.toolbar_hPmUPu .button_hPmUPu[aria-pressed="true"] { background: var(--hxh-accent) !important; color: var(--hxh-accent-ink) !important; }
+.toolbar_hPmUPu .button_hPmUPu:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: -2px; }
+.toolbar_hPmUPu .divider_hPmUPu { background: rgb(var(--hxh-ink) / 0.12) !important; margin: 6px 3px; }
+.theme-light .toolbar_hPmUPu { background: rgb(var(--hxh-pane) / 0.86) !important; }
+@media (prefers-reduced-motion: reduce) { .toolbar_hPmUPu, .toolbar_hPmUPu .button_hPmUPu { transition: none !important; } }
+
+/* ==== message "More" menu opens to the right of the "..." button, like a desktop menu ====
+   Discord places it left of the button in JS (inline left/top). Anchor positioning takes over instead: right of the button,
+   top edges lined up; flips to the left when it doesn't fit, and opens upward near the bottom (menu-ids.json: #message-actions) */
+@supports (position-area: right span-bottom) {
+    li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-expanded="true"] { anchor-name: --hxh-more; }
+    [class*="layer_"]:has(#message-actions) {
+        position: fixed !important;
+        position-anchor: --hxh-more;
+        inset: auto !important;
+        position-area: right span-bottom;
+        margin: 0 0 0 6px;
+        position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    }
+}
