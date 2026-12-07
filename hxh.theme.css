@@ -3416,9 +3416,9 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) {
     background: rgba(14, 14, 16, 0.6) !important;
     backdrop-filter: blur(24px) saturate(1.5) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgb(var(--hxh-ink) / 0.09);
     border-radius: 20px !important;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))) !important;
     overflow: hidden;
 }
 [class*="modal_"] > [class*="modalContent_"] > [class*="modalContentInner_"] {
@@ -3426,36 +3426,36 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 /* lighter dimmer so the window blurs the real app; scoped to its own layer container, not the whole page */
 [class*="layerContainer_"]:has(> * * nav.nav_cR4ic2) > [class*="scrim_"] {
-    background: rgba(0, 0, 0, 0.3) !important;
+    background: rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))) !important;
 }
 
 /* ---- sidebar: darker slab ---- */
 [class*="modal_"] aside[class*="sidebar_"] {
-    background: rgba(0, 0, 0, 0.3) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))) !important;
+    border-right: 1px solid rgb(var(--hxh-ink) / 0.06);
 }
 /* profile card */
 [class*="modal_"] aside[class*="sidebar_"] [class*="fixedContent_"] [class*="item_"][role="link"] {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, rgb(var(--hxh-sheen) / calc(0.09 * var(--hxh-sheen-k))), rgb(var(--hxh-sheen) / calc(0.03 * var(--hxh-sheen-k)))) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.08);
     border-radius: 16px !important;
     transition: border-color .15s ease, background-color .15s ease;
 }
 [class*="modal_"] aside[class*="sidebar_"] [class*="fixedContent_"] [class*="item_"][role="link"]:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: rgb(var(--hxh-ink) / 0.18);
 }
 [class*="modal_"] aside[class*="sidebar_"] [class*="profileCustomizationTab_"] [class*="wrapper_"][role="img"] {
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 0 2px rgb(var(--hxh-ink) / 0.14);
 }
 /* search */
 [class*="modal_"] aside[class*="sidebar_"] [class*="searchBarContainer_"] [class*="hasLeading_"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.07);
     border-radius: 12px !important;
     transition: border-color .15s ease;
 }
 [class*="modal_"] aside[class*="sidebar_"] [class*="searchBarContainer_"] [class*="hasLeading_"]:focus-within {
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: rgb(var(--hxh-ink) / 0.22);
 }
 /* section labels */
 [class*="modal_"] nav[class*="nav_"] [class*="sectionLabel_"] h3 {
@@ -3476,14 +3476,14 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: opacity .15s ease;
 }
 [class*="modal_"] nav[class*="nav_"] [class*="item_"][role="link"]:hover {
-    background-color: rgba(255, 255, 255, 0.045) !important;
+    background-color: rgb(var(--hxh-ink) / 0.045) !important;
 }
 [class*="modal_"] nav[class*="nav_"] [class*="item_"][role="link"]:is(:hover, [aria-current="page"]) svg {
     opacity: 1;
 }
 [class*="modal_"] nav[class*="nav_"] [class*="item_"][role="link"][aria-current="page"] {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--hxh-ink) / 0.08) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.06);
 }
 [class*="modal_"] nav[class*="nav_"] [class*="item_"][role="link"][aria-current="page"]::before {
     content: "";
@@ -3493,7 +3493,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     width: 4px;
     height: 20px;
     border-radius: 0 4px 4px 0;
-    background: #fff;
+    background: rgb(var(--hxh-ink));
     animation: hxh-channel-mark .25s cubic-bezier(.2, .9, .3, 1.2);
     pointer-events: none;
 }
@@ -3504,7 +3504,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: transparent !important;
 }
 [class*="modal_"] [class*="contentHeader_"] {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgb(var(--hxh-ink) / 0.06);
 }
 /* big page title, soft white-to-grey */
 [class*="modal_"] [class*="contentHeader_"] [class*="breadcrumb_"][aria-current="page"] [class*="breadcrumbText_"] {
@@ -3513,7 +3513,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     font-weight: 800 !important;
     line-height: 32px !important;
     letter-spacing: -.02em;
-    background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, 0.62));
+    background: linear-gradient(180deg, rgb(var(--hxh-ink)) 30%, rgb(var(--hxh-ink) / 0.62));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent !important;
@@ -3533,8 +3533,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     border-radius: 50% !important;
 }
 [class*="modal_"] [class*="contentHeader_"] button[class*="icon-only_"] {
-    background: rgba(255, 255, 255, 0.07) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgb(var(--hxh-ink) / 0.07) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.12) !important;
     transition: background-color .15s ease, transform .2s ease;
 }
 [class*="modal_"] [class*="contentHeader_"] button[class*="icon-only_"]:hover {
@@ -3545,10 +3545,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* groups: glass cards with a lit top edge (top level only, so cards don't stack) */
 [class*="modal_"] [class*="categories_"] > [class*="container_"] {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))), rgb(var(--hxh-sheen) / calc(0.025 * var(--hxh-sheen-k)))) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.07);
     border-radius: 20px !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.07 * var(--hxh-sheen-k))), 0 10px 30px rgb(var(--hxh-shade) / calc(0.2 * var(--hxh-shade-k)));
 }
 [class*="modal_"] [class*="categories_"] > [class*="divider_"] {
     opacity: 0;
@@ -3565,7 +3565,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background-color .15s ease;
 }
 [class*="modal_"] [class*="baseControlItem_"]:hover {
-    background-color: rgba(255, 255, 255, 0.045) !important;
+    background-color: rgb(var(--hxh-ink) / 0.045) !important;
 }
 /* buttons: glass pills; destructive ones red glass */
 [class*="modal_"] [class*="categories_"] button[class*="button_"]:is([class*="secondary_"], [class*="primary_"]):not([class*="textButton_"]) {
@@ -3573,11 +3573,11 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background-color .15s ease, border-color .15s ease;
 }
 [class*="modal_"] [class*="categories_"] button[class*="button_"][class*="secondary_"]:not([class*="critical"]) {
-    background: rgba(255, 255, 255, 0.07) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgb(var(--hxh-ink) / 0.07) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.1) !important;
 }
 [class*="modal_"] [class*="categories_"] button[class*="button_"][class*="secondary_"]:not([class*="critical"]):hover {
-    background: rgba(255, 255, 255, 0.13) !important;
+    background: rgb(var(--hxh-ink) / 0.13) !important;
 }
 [class*="modal_"] [class*="categories_"] button[class*="critical-secondary_"] {
     background: rgba(237, 66, 69, 0.08) !important;
@@ -3591,14 +3591,14 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* thin glass scrollbar */
 [class*="modal_"] [class*="scrollerBase_"] {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    scrollbar-color: rgb(var(--hxh-ink) / 0.16) transparent;
 }
 
 /* ==== settings controls (from a dump of 28 settings pages) ==== */
 /* Vencord switches: glass track off, accent track + dark knob on */
 .vc-switch-container {
-    background-color: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background-color: rgb(var(--hxh-ink) / 0.12) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.1) !important;
     transition: background-color .2s ease, border-color .2s ease;
 }
 .vc-switch-container .vc-switch-slider svg path { fill: rgba(20, 20, 22, 0.9) !important; }
@@ -3615,27 +3615,27 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     border-radius: 12px !important;
     transition: background-color .15s ease, box-shadow .15s ease;
 }
-[class*="modal_"] label[class*="radioGroupOption_"]:hover { background-color: rgba(255, 255, 255, 0.04) !important; }
+[class*="modal_"] label[class*="radioGroupOption_"]:hover { background-color: rgb(var(--hxh-ink) / 0.04) !important; }
 [class*="modal_"] label[class*="radioGroupOption_"]:has(input:checked) {
-    background-color: rgba(255, 255, 255, 0.07) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background-color: rgb(var(--hxh-ink) / 0.07) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1);
 }
 /* the ring: Discord shows the picked option by colouring these circles, so only the checked one gets the accent */
-[class*="modal_"] [class*="radioIndicator_"] [class*="outerRadioBase_"] { stroke: rgba(255, 255, 255, 0.3) !important; }
+[class*="modal_"] [class*="radioIndicator_"] [class*="outerRadioBase_"] { stroke: rgb(var(--hxh-ink) / 0.3) !important; }
 [class*="modal_"] label[class*="radioGroupOption_"]:not(:has(input:checked)) [class*="radioIndicator_"] circle { fill: transparent !important; }
 [class*="modal_"] label[class*="radioGroupOption_"]:has(input:checked) [class*="radioIndicator_"] :is([class*="outerRadioBase_"], [class*="outerRadioFill_"]) { fill: var(--hxh-accent) !important; stroke: none !important; }
 [class*="modal_"] label[class*="radioGroupOption_"]:has(input:checked) [class*="radioIndicator_"] [class*="innerDotRadio_"] { fill: var(--hxh-accent-ink) !important; }
 
 /* big radio cards (billing, boosts): glass tiles, selected one lit */
 [class*="modal_"] [role="radio"] > [class*="radioBar_"] {
-    background: rgba(255, 255, 255, 0.035) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    background: rgb(var(--hxh-ink) / 0.035) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.07) !important;
     transition: background-color .15s ease, border-color .15s ease;
 }
-[class*="modal_"] [role="radio"]:hover > [class*="radioBar_"] { background: rgba(255, 255, 255, 0.06) !important; }
+[class*="modal_"] [role="radio"]:hover > [class*="radioBar_"] { background: rgb(var(--hxh-ink) / 0.06) !important; }
 [class*="modal_"] [role="radio"] > [class*="radioBarSelected_"] {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    background: rgb(var(--hxh-ink) / 0.08) !important;
+    border-color: rgb(var(--hxh-ink) / 0.22) !important;
 }
 [class*="modal_"] [class*="radioIndicatorChecked_"] [class*="refreshIconFill_"] { fill: var(--hxh-accent) !important; }
 [class*="modal_"] [class*="radioIndicatorChecked_"] [class*="refreshIcon_"] { fill: var(--hxh-accent-ink) !important; }
@@ -3643,24 +3643,24 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* theme + app icon swatches: rounder, lift on hover, ring when picked */
 [class*="modal_"] :is([class*="themeSelection_"], [class*="appIconSelection_"])[role="radio"] {
     border-radius: 14px !important;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 0 0 1px rgb(var(--hxh-ink) / 0.12) !important;
     transition: transform .15s ease, box-shadow .15s ease;
 }
 [class*="modal_"] :is([class*="themeSelection_"], [class*="appIconSelection_"])[role="radio"]:hover { transform: translateY(-2px); }
 [class*="modal_"] :is([class*="themeSelection_"], [class*="appIconSelection_"])[role="radio"][aria-checked="true"] {
-    box-shadow: 0 0 0 2px var(--hxh-accent), 0 0 0 6px rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 0 0 2px var(--hxh-accent), 0 0 0 6px rgb(var(--hxh-ink) / 0.08) !important;
 }
 [class*="modal_"] [class*="appIconSelection_"] img { border-radius: 14px; }
 
 /* dropdowns + text fields: glass, brighter edge on hover/focus */
 [class*="modal_"] [class*="categories_"] [class*="wrapper_"]:is([class*="select_"], [class*="container_"][class*="md_"]) {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 12px !important;
     transition: border-color .15s ease, background-color .15s ease;
 }
 [class*="modal_"] [class*="categories_"] [class*="wrapper_"]:is([class*="select_"], [class*="container_"][class*="md_"]):is(:hover, :focus-within) {
-    border-color: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgb(var(--hxh-ink) / 0.2) !important;
 }
 
 /* tab bars: selected tab white instead of blurple; side tabs become glass pills */
@@ -3669,26 +3669,26 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background-color .15s ease, color .15s ease;
 }
 [class*="modal_"] [role="tablist"] [role="tab"][aria-selected="true"] {
-    color: #fff !important;
+    color: rgb(var(--hxh-ink)) !important;
     border-color: var(--hxh-accent) !important;
 }
-[class*="modal_"] [role="tablist"][aria-orientation="vertical"] [role="tab"]:hover { background-color: rgba(255, 255, 255, 0.04) !important; }
+[class*="modal_"] [role="tablist"][aria-orientation="vertical"] [role="tab"]:hover { background-color: rgb(var(--hxh-ink) / 0.04) !important; }
 [class*="modal_"] [role="tablist"][aria-orientation="vertical"] [role="tab"][aria-selected="true"] {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    background-color: rgb(var(--hxh-ink) / 0.08) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.06);
 }
 
 /* content cards (family centre, perks, keybind groups): same glass as the group cards */
 [class*="modal_"] :is([class*="card_"]:not([class*="nitro"]):not([class*="tier"]), [class*="perkCard_"], [class*="defaultKeybindGroup_"]) {
-    background: rgba(255, 255, 255, 0.035) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    background: rgb(var(--hxh-ink) / 0.035) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.07) !important;
     border-radius: 16px !important;
     box-shadow: none !important;
     overflow: hidden;
 }
-[class*="modal_"] [class*="card_"] > [class*="header_"] { background: rgba(255, 255, 255, 0.03) !important; }
+[class*="modal_"] [class*="card_"] > [class*="header_"] { background: rgb(var(--hxh-ink) / 0.03) !important; }
 [class*="modal_"] [class*="noticeWrapper_"] [class*="container_"]:not([class*="info_"]):not([class*="warning_"]):not([class*="danger_"]) {
-    background: rgba(255, 255, 255, 0.035) !important;
+    background: rgb(var(--hxh-ink) / 0.035) !important;
     border-radius: 14px !important;
 }
 /* notices keep their colour, just rounder */
@@ -3696,13 +3696,13 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* keycaps: little glass keys with a bottom edge */
 [class*="modal_"] [class*="key_"][class*="key_"]:not([class*="keybind"]) {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgb(var(--hxh-ink) / 0.08) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.12) !important;
     border-radius: 6px !important;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 2px 0 rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))) !important;
 }
 [class*="modal_"] [class*="recorderContainer_"] {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
     border-radius: 12px !important;
 }
 
@@ -3710,8 +3710,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    48x24 box is all track; Discord positions the knob as if there were no border, which put it ~1px off centre */
 [class*="container_"] > [class*="switchIndicator_"] {
     border: none !important;
-    background-color: rgba(255, 255, 255, 0.12) !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background-color: rgb(var(--hxh-ink) / 0.12) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1);
     transition: background-color .2s ease !important;
 }
 [class*="container_"] > [class*="switchIndicator_"] > svg[class*="thumb_"] {
@@ -3728,7 +3728,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="container_"]:has(> * > input:checked) > [class*="switchIndicator_"] rect { fill: var(--hxh-accent-ink) !important; }
 
 /* sliders: glass bar, accent fill, knob = dark centre + accent ring (like the radios) */
-[class*="slider_"][role="group"] > [class*="bar_"] { background-color: rgba(255, 255, 255, 0.12) !important; }
+[class*="slider_"][role="group"] > [class*="bar_"] { background-color: rgb(var(--hxh-ink) / 0.12) !important; }
 [class*="slider_"][role="group"] [class*="barFill_"] {
     background-color: var(--hxh-accent) !important;
     border: none !important;
@@ -3737,7 +3737,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="slider_"][role="group"] [class*="grabber_"] {
     background-color: var(--hxh-accent-ink) !important;
     border: 3px solid var(--hxh-accent) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 2px 8px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))) !important;
     transition: scale .15s ease;
 }
 [class*="slider_"][role="group"] [class*="grabber_"]:hover { scale: 1.15; }
@@ -4193,10 +4193,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ==== ticks: every checkbox and radio (menus, settings, dialogs) in the accent ====
    Discord colours them all from these variables (ticks.json), so one definition covers every place */
 :root, .theme-dark, .theme-darker, .theme-midnight {
-    --checkbox-background-default: rgba(255, 255, 255, 0.04) !important;
-    --checkbox-border-default: rgba(255, 255, 255, 0.22) !important;
-    --checkbox-background-hover: rgba(255, 255, 255, 0.08) !important;
-    --checkbox-border-hover: rgba(255, 255, 255, 0.36) !important;
+    --checkbox-background-default: rgb(var(--hxh-ink) / 0.04) !important;
+    --checkbox-border-default: rgb(var(--hxh-ink) / 0.22) !important;
+    --checkbox-background-hover: rgb(var(--hxh-ink) / 0.08) !important;
+    --checkbox-border-hover: rgb(var(--hxh-ink) / 0.36) !important;
     --checkbox-background-selected-default: var(--hxh-accent) !important;
     --checkbox-border-selected-default: var(--hxh-accent) !important;
     --checkbox-background-selected-hover: color-mix(in srgb, var(--hxh-accent) 86%, #000) !important;
@@ -6014,3 +6014,8 @@ html, body { background: transparent !important; }
 .theme-light .user-profile-modal-v2 :is(.row_wt-YD5, .row__Bgzj0):is(:hover, :focus-visible) {
     box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.85), 0 8px 22px rgb(var(--hxh-shade) / 0.1) !important;
 }
+
+/* settings (light): light glass window, a soft dimmer behind it, readable red on the outlined danger buttons */
+.theme-light [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) { background: rgb(var(--hxh-pane) / 0.8) !important; }
+.theme-light [class*="layerContainer_"]:has(> * * nav.nav_cR4ic2) > [class*="scrim_"] { background: rgb(var(--hxh-shade) / 0.2) !important; }
+.theme-light [class*="modal_"] [class*="categories_"] button[class*="critical-secondary_"] { color: #c42b2f !important; }
