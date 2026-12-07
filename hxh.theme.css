@@ -62,6 +62,7 @@
     --hxh-shade: 0 0 0;             /* shadows */
     --hxh-shade-k: 1;
     --hxh-tint: 18 18 18;           /* top bar + channel header glass tint */
+    --hxh-base: 17 17 17;           /* the window's solid base (fades into it) */
     --hxh-glass: rgba(24, 24, 24, 0.68);
     --hxh-glass-solid: rgba(16, 16, 18, 0.9);
     --hxh-glass-border: rgba(255, 255, 255, 0.07);
@@ -1054,6 +1055,12 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     --interactive-text-default: #4f5660 !important;
     --interactive-text-hover: #2e3338 !important;
     --interactive-text-active: #060607 !important;
+    --header-primary: #060607 !important;
+    --header-secondary: #4f5660 !important;
+    --text-normal: #2e3338 !important;
+    --interactive-normal: #4f5660 !important;
+    --interactive-hover: #2e3338 !important;
+    --interactive-active: #060607 !important;
 }
 
 /* dark sub-trees (popouts/profiles) nested inside a light root keep the dark palette */
@@ -3047,7 +3054,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     top: -24px;
     bottom: -8px;
     z-index: -1;
-    background: linear-gradient(to bottom, transparent, rgba(17, 17, 17, 0.55) 55%, rgba(17, 17, 17, 0.8));
+    background: linear-gradient(to bottom, transparent, rgb(var(--hxh-base) / 0.55) 55%, rgb(var(--hxh-base) / 0.8));
     pointer-events: none;
 }
 
@@ -3070,7 +3077,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: var(--hxh-topglass-bg) !important;
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
 
 /* round buttons */
@@ -3089,7 +3096,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background .15s ease, color .15s ease;
 }
 :is([class^="panels_"], [class*=" panels_"]) [class*="buttons_"] button:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: rgb(var(--hxh-ink) / 0.08) !important;
     color: var(--interactive-hover) !important;
 }
 
@@ -3125,7 +3132,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: var(--hxh-topglass-bg) !important;
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
 
 /* ping icon: no tinted square, just the bars */
@@ -3139,7 +3146,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background .15s ease;
 }
 :is([class^="panels_"], [class*=" panels_"]) [class*="voiceButtonsContainer_"] button:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: rgb(var(--hxh-ink) / 0.08) !important;
 }
 :is([class^="panels_"], [class*=" panels_"]) [class*="voiceButtonsContainer_"] > button:last-child {
     color: #f23f43 !important;
@@ -3151,15 +3158,15 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* camera / screen share / activities / soundboard: quiet glass tiles */
 :is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
     border-radius: 10px !important;
     transition: background .15s ease;
 }
 :is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
+    background: rgb(var(--hxh-ink) / 0.1) !important;
 }
 :is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button[aria-pressed="true"] {
-    background: rgba(255, 255, 255, 0.16) !important;
+    background: rgb(var(--hxh-ink) / 0.16) !important;
 }
 
 /* dock below the card: no leftover rounded box from Discord's "rtc opened" state */
@@ -3204,10 +3211,10 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     margin: 0 !important;
     padding: 0 10px !important;
     border-radius: 12px !important;
-    background: rgba(18, 18, 18, 0.75) !important;
+    background: rgb(var(--hxh-tint) / 0.75) !important;
     backdrop-filter: blur(12px);
     border: 1px solid rgba(35, 165, 90, 0.35);
-    color: #3ec97a !important;
+    color: var(--hxh-voice-green) !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     opacity: 0;
@@ -3223,8 +3230,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     pointer-events: auto !important;
 }
 :is([class^="containerDefault_"], [class*=" containerDefault_"]) a[class*="link_"]:hover::after {
-    background: rgba(18, 18, 18, 0.75) !important;
-    color: #3ec97a !important;
+    background: rgb(var(--hxh-tint) / 0.75) !important;
+    color: var(--hxh-voice-green) !important;
 }
 :is([class^="containerDefault_"], [class*=" containerDefault_"]) a[class*="link_"]:active::after {
     transform: translateY(1px) !important;
@@ -3312,7 +3319,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ==== channel list (visual only: Discord's row heights are untouched) ==== */
 /* rows: quiet hover, glass highlight for the open channel */
 :is([class^="containerDefault_"], [class*=" containerDefault_"]) a[class*="link_"]:hover {
-    background-color: rgba(255, 255, 255, 0.04) !important;
+    background-color: rgb(var(--hxh-ink) / 0.04) !important;
 }
 [class*="selectedChannel_"] a[class*="link_"],
 [class*="selectedChannel_"] a[class*="link_"]:hover {
@@ -3380,7 +3387,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     transition: background-color .15s ease;
 }
 [class*="voiceUser_"]:hover > [class*="content_"] {
-    background-color: rgba(255, 255, 255, 0.04) !important;
+    background-color: rgb(var(--hxh-ink) / 0.04) !important;
 }
 [class*="voiceUser_"] [class*="avatar_"] {
     transition: box-shadow .15s ease !important;
@@ -4710,15 +4717,15 @@ section[class*="panels_"] > [class*="activityPanel_"] {
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 14px 14px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.05);
     animation: hxh-activity-in .3s cubic-bezier(.2, .8, .3, 1);
     transition: translate .25s cubic-bezier(.2, .8, .3, 1), box-shadow .25s ease, border-color .25s ease, background-color .15s ease;
 }
 section[class*="panels_"] > [class*="activityPanel_"] > [class*="body_"] { width: auto; gap: 10px; }
 section[class*="panels_"] > [class*="activityPanel_"]:hover {
     translate: 0 round(-2px, var(--hxh-dpx));
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: rgb(var(--hxh-ink) / 0.14);
+    box-shadow: 0 12px 28px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.08);
 }
 /* light sweep: a soft band glides along the edge every 7s (ring cut out with a mask so only the border catches it) */
 section[class*="panels_"] > [class*="activityPanel_"]::after {
@@ -4756,13 +4763,13 @@ section[class*="panels_"] > [class*="activityPanel_"]::after {
 section[class*="panels_"] > [class*="activityPanel_"] [class*="clickableGameIcon_"],
 section[class*="panels_"] > [class*="activityPanel_"] img[class*="gameIcon_"] { border-radius: 10px !important; }
 section[class*="panels_"] > [class*="activityPanel_"] [class*="clickableGameIcon_"] {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 2px 8px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
     transition: transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
 section[class*="panels_"] > [class*="activityPanel_"] [class*="clickableGameIcon_"]:hover { transform: scale(1.06); }
 /* the action button matches the round dock buttons */
 section[class*="panels_"] > [class*="activityPanel_"] [class*="panelButtonContainer_"] > button { border-radius: 50% !important; }
-section[class*="panels_"] > [class*="activityPanel_"] [class*="panelButtonContainer_"] > button:hover { background: rgba(255, 255, 255, 0.09) !important; }
+section[class*="panels_"] > [class*="activityPanel_"] [class*="panelButtonContainer_"] > button:hover { background: rgb(var(--hxh-ink) / 0.09) !important; }
 /* rises in when a game starts (own opacity, so its blur shows from the first frame) */
 @keyframes hxh-activity-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
@@ -4782,17 +4789,17 @@ section[class*="panels_"] > #vc-spotify-player {
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 14px 14px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.05);
     animation: hxh-activity-in .3s cubic-bezier(.2, .8, .3, 1);
     transition: border-color .25s ease;
 }
-section[class*="panels_"] > #vc-spotify-player:hover { border-color: rgba(255, 255, 255, 0.14); }
+section[class*="panels_"] > #vc-spotify-player:hover { border-color: rgb(var(--hxh-ink) / 0.14); }
 /* album art: soft corners and the Active Now tile shadow, so it sits in the glass instead of on it */
 #vc-spotify-player #vc-spotify-album-image {
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    box-shadow: 0 2px 8px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), 0 0 0 1px rgb(var(--hxh-ink) / 0.06);
 }
 /* text: the plugin paints title, artist and album the same white, with padding that overflowed the 48px row. Now three
    steps of one hierarchy (title > artist > album), centred on the art, links keep their row's colour until pointed */
@@ -4814,7 +4821,7 @@ section[class*="panels_"] > #vc-spotify-player:hover { border-color: rgba(255, 2
 #vc-spotify-player :is(.vc-spotify-artist, .vc-spotify-album) { color: inherit !important; }
 #vc-spotify-player :is(#vc-spotify-song-title, .vc-spotify-artist, .vc-spotify-album):hover { color: var(--header-primary) !important; text-decoration: underline; text-underline-offset: 2px; }
 /* progress: thin hairline track, accent fill; the knob only shows while pointing at or focusing the bar */
-#vc-spotify-player [class*="bar_"]:not([class*="barFill_"]) { background: rgba(255, 255, 255, 0.12) !important; }
+#vc-spotify-player [class*="bar_"]:not([class*="barFill_"]) { background: rgb(var(--hxh-ink) / 0.12) !important; }
 #vc-spotify-player [class*="barFill_"] { background: var(--hxh-accent) !important; border: 0 !important; }
 #vc-spotify-player [class*="grabber_"] {
     background: var(--hxh-accent) !important;
@@ -4842,12 +4849,12 @@ section[class*="panels_"] > #vc-spotify-player:hover { border-color: rgba(255, 2
     background: transparent !important;
     transition: background-color .15s ease, color .15s ease;
 }
-#vc-spotify-player .vc-spotify-button:hover { background: rgba(255, 255, 255, 0.09) !important; color: var(--interactive-hover) !important; }
+#vc-spotify-player .vc-spotify-button:hover { background: rgb(var(--hxh-ink) / 0.09) !important; color: var(--interactive-hover) !important; }
 #vc-spotify-player .vc-spotify-button:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
 #vc-spotify-player .vc-spotify-shuffle:not(.vc-spotify-shuffle-off):is(button),
 #vc-spotify-player .vc-spotify-repeat:not(.vc-spotify-repeat-off):is(button) {
     color: var(--hxh-accent) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
 }
 @media (prefers-reduced-motion: reduce) {
     section[class*="panels_"] > #vc-spotify-player, #vc-spotify-player * { animation: none !important; transition: none !important; }
@@ -4873,7 +4880,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     backdrop-filter: var(--hxh-topglass-filter);
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 22px 22px 18px 18px !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-ink) / 0.05) !important;
     transition: border-color .25s ease, box-shadow .25s ease;
 }
 /* --hxh-dock-stack: joined = activity card, voice panel and Spotify player tighten their corners where they meet, one island;
@@ -4885,7 +4892,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     section[class*="panels_"]:has(> .activityPanel_pog62O):has(> #vc-spotify-player) > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] { border-radius: 8px !important; }
     section[class*="panels_"]:has(.rtcConnectionStatus_4LJE6I) > #vc-spotify-player { border-radius: 8px 8px 14px 14px; }
 }
-section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:hover { border-color: rgba(255, 255, 255, 0.12) !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"]:hover { border-color: rgb(var(--hxh-ink) / 0.12) !important; }
 
 /* camera / screen / activities / soundboard: on hover they morph in where the status text was, in the same row, so the
    stack never changes height (animating height re-laid-out and re-blurred all three glass pieces every frame) */
@@ -4921,10 +4928,10 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     padding: 0 !important;
     border: 0 !important;
     border-radius: 50% !important;
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgb(var(--hxh-ink) / 0.05) !important;
     transition: background-color .15s ease, transform .2s cubic-bezier(.3, 1.4, .5, 1);
 }
-section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover { background: rgba(255, 255, 255, 0.12) !important; transform: scale(1.06); }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover { background: rgb(var(--hxh-ink) / 0.12) !important; transform: scale(1.06); }
 /* Start an Activity is dropped to make room for the signal icon (it's still in the call view's control bar).
    It has no matching label, so it's picked by position (activity.json): camera, screen, ACTIVITIES are direct buttons; soundboard sits in a div */
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] > button:nth-of-type(3) { display: none !important; }
@@ -5175,15 +5182,15 @@ nav[class*="privateChannels_"] > [class*="scrollerBase_"] {
 nav[class*="privateChannels_"] > [class*="searchBar_"] > button {
     position: relative;
     height: 32px !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    border: 1px solid rgb(var(--hxh-ink) / 0.09) !important;
     border-radius: 999px !important;
     color: var(--text-muted) !important;
     transition: background-color .15s ease, border-color .15s ease;
 }
 nav[class*="privateChannels_"] > [class*="searchBar_"] > button:hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
+    background: rgb(var(--hxh-ink) / 0.09) !important;
+    border-color: rgb(var(--hxh-ink) / 0.14) !important;
 }
 nav[class*="privateChannels_"] > [class*="searchBar_"] > button > [class*="buttonChildrenWrapper_"] {
     justify-content: flex-start !important;
@@ -5212,7 +5219,7 @@ nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"]::
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgb(var(--hxh-ink) / 0.04);
     opacity: 0;
     transition: opacity .12s ease;
     pointer-events: none;
@@ -5222,7 +5229,7 @@ nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"]:i
 /* open conversation / page: a soft fill (no outline box) plus the channel list's mark on the left edge, in the accent */
 nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelected_"]::before {
     opacity: 1;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgb(var(--hxh-ink) / 0.07);
 }
 nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactiveSelected_"]::after {
     content: "";
@@ -5256,7 +5263,7 @@ nav[class*="privateChannels_"] li[class*="channel_"] > .unreadPill_zln_tS {
     border-radius: 0 3px 3px 0 !important;
     background: var(--hxh-accent) !important;
 }
-nav[class*="privateChannels_"] li[class*="channel_"]:has(> .unreadPill_zln_tS) [class*="subText_"] { color: rgba(255, 255, 255, 0.72) !important; }
+nav[class*="privateChannels_"] li[class*="channel_"]:has(> .unreadPill_zln_tS) [class*="subText_"] { color: rgb(var(--hxh-ink) / 0.72) !important; }
 /* nameplate videos and their tint are hidden: loud next to the quiet rows, and they start playing on every hover */
 nav[class*="privateChannels_"] li[class*="channel_"] > [class*="interactive_"] > [class*="fadeIn_"],
 nav[class*="privateChannels_"] li[class*="channel_"] [class*="videoContainer_"] { display: none !important; }
@@ -5268,7 +5275,7 @@ nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"] { t
 }
 nav[class*="privateChannels_"] li[class*="channel_"] [class*="innerCloseButton_"] { transition: background-color .15s ease, box-shadow .15s ease; }
 nav[class*="privateChannels_"] li[class*="channel_"] [class*="closeButton_"]:is(:hover, :focus-visible) [class*="innerCloseButton_"] {
-    background-color: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgb(var(--hxh-ink) / 0.1) !important;
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
 }
 
@@ -5285,7 +5292,7 @@ nav[class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] [role=
     border-radius: 50%;
     transition: background-color .15s ease, opacity .15s ease;
 }
-nav[class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] [role="button"]:is(:hover, :focus-visible) { background-color: rgba(255, 255, 255, 0.08); }
+nav[class*="privateChannels_"] [class*="privateChannelsHeaderContainer_"] [role="button"]:is(:hover, :focus-visible) { background-color: rgb(var(--hxh-ink) / 0.08); }
 
 @media (prefers-reduced-motion: reduce) {
     nav[class*="privateChannels_"] li[class*="channel_"] > [class*="unreadPill_"],
@@ -5800,6 +5807,8 @@ html, body { background: transparent !important; }
     --hxh-shade: 24 24 40;
     --hxh-shade-k: .45;
     --hxh-tint: 246 246 248;
+    --hxh-base: 242 243 245;
+    --hxh-voice-green: #137a43;
     --hxh-glass: rgba(248, 248, 250, 0.82);
     --hxh-glass-solid: rgba(252, 252, 253, 0.96);
     --hxh-glass-border: rgba(20, 20, 28, 0.10);
