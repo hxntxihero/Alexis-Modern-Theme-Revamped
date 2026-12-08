@@ -6479,8 +6479,10 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
     --hxh-shade-k: .3;
     --hxh-sheen: 255 255 255;
     --hxh-sheen-k: 12;              /* .05 sheen -> .6: cards become white glass tiles on the light surfaces */
-    --hxh-tint: 246 246 248;
+    --hxh-tint: 242 243 245;
     --hxh-base: 242 243 245;
+    --hxh-topglass-bg: rgb(var(--hxh-base));
+    --hxh-barglass-bg: rgb(var(--hxh-base));
     --hxh-card: 255 255 255;
     --hxh-bubble: 238 238 242;
     --hxh-pane: 250 250 252;
