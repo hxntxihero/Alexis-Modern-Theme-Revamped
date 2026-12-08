@@ -69,6 +69,7 @@
     --hxh-tint: 18 18 18;           /* top bar + channel header glass tint */
     --hxh-base: 31 31 31;           /* the window's solid base: server bar, channel list, header row, member list (fades into it) */
     --hxh-card: 43 43 43;           /* the chat card that sits on the base */
+    --hxh-bubble: 65 65 65;         /* message box bubbles, Follow bar, toolbar, tooltips on the card (concept #414141) */
     --hxh-pane: 16 16 18;           /* small floating glass: message toolbar, jump bars, autocomplete */
     --hxh-glass: rgba(24, 24, 24, 0.68);
     --hxh-glass-solid: rgba(16, 16, 18, 0.9);
@@ -2029,16 +2030,18 @@ li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"])::after {
 }
 /* @mention / #channel chips: edgeless accent pills (radius and colour only: they are inline text) */
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive {
+    --hxh-mention: #5865f2; /* concept: blue chip, light blue text (2026-12-08) */
     border-radius: 999px !important;
-    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 16%, transparent);
+    --hxh-chip: color-mix(in srgb, var(--hxh-mention) 38%, transparent);
     background: var(--hxh-chip) !important;
     /* breathing room drawn with shadows, not padding: inline padding would re-wrap the measured text */
     box-shadow: 0 0 0 2px var(--hxh-chip);
-    color: color-mix(in srgb, var(--hxh-accent) 70%, white) !important;
+    color: color-mix(in srgb, var(--hxh-mention) 22%, white) !important;
     transition: background-color .12s ease, box-shadow .12s ease !important;
 }
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:is(:hover, [aria-expanded="true"]) {
-    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 28%, transparent);
+    --hxh-mention: #5865f2;
+    --hxh-chip: color-mix(in srgb, var(--hxh-mention) 55%, transparent);
     text-decoration: none !important;
 }
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
@@ -2195,7 +2198,7 @@ li[id^="chat-messages-"] [class*="buttonsInner_"] > span:has(> [aria-label="Add 
 @media (prefers-reduced-motion: reduce) { li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]::after { transition: none; } }
 /* icons: no 1.1x bounce (Discord's .4s overshoot); quiet at rest, full white only on the pointed button */
 li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] [class*="icon_"] { transform: none !important; transition: none !important; }
-li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] { color: rgb(var(--hxh-ink) / 0.6) !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] { color: rgb(var(--hxh-ink) / 0.88) !important; }
 li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:is(:hover, :focus-visible, [aria-expanded="true"]) { color: rgb(var(--hxh-ink)) !important; }
 li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--hxh-accent); }
 @media (prefers-reduced-motion: reduce) {
@@ -6152,12 +6155,12 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 {
 main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69),
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 {
-    background: rgb(var(--hxh-pane) / 0.62) !important;
+    background: rgb(var(--hxh-bubble) / 0.94) !important;
     backdrop-filter: blur(20px) saturate(1.6);
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
 }
 .theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
-.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :is(*) { background: rgb(var(--hxh-pane) / 0.72) !important; }
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :is(*) { background: rgb(var(--hxh-bubble) / 0.94) !important; }
 main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
 main[class*="chatContent_"] > form > .wrapper_ST_Y69::after {
     content: "";
@@ -6279,7 +6282,7 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
         content: "";
         position: absolute;
         z-index: -1;
-        background-color: rgb(var(--hxh-pane) / 0.62);
+        background-color: rgb(var(--hxh-bubble) / 0.94);
         backdrop-filter: blur(20px) saturate(1.6);
         box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
         pointer-events: none;
@@ -6312,7 +6315,7 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
 @container style(--hxh-composer-glass: on) {
     .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="attachWrapper_"]::before,
     .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::after {
-        background-color: rgb(var(--hxh-pane) / 0.72);
+        background-color: rgb(var(--hxh-bubble) / 0.94);
     }
 }
 
@@ -6399,6 +6402,71 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
 @container style(--hxh-gift-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .container_ejC3ZL { display: none !important; } }
 @container style(--hxh-apps-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .app-launcher-entrypoint { display: none !important; } }
 
+/* brighter icons (2026-12-08, closer to the concept): header icons and the message box's buttons near-white at rest
+   instead of Discord's grey, so they don't read as disabled */
+:is([class^="chat_"], [class*=" chat_"]) > [class*="subtitleContainer_"] [class*="toolbar_"] > [class*="iconWrapper_"]:not(:hover) { color: rgb(var(--hxh-ink) / .88) !important; }
+form [class*="channelTextArea_"] :is([class*="buttons_"], [class*="attachWrapper_"]) :is(button, [role="button"]) { color: rgb(var(--hxh-ink) / .88) !important; }
+form [class*="channelTextArea_"] :is([class*="buttons_"], [class*="attachWrapper_"]) :is(button, [role="button"]):hover { color: rgb(var(--hxh-ink)) !important; }
+/* member list ACTIVITY cards (activity-cards.json). Discord's hover area (the row button) is the list's full 292px but the card
+   was drawn 248px wide, so the empty 36px on its right opened the popout: the card now fills its row like the member rows
+   (8px in on both sides), which also ends the "ghost" hover. Card colours follow the chat card; hover lifts to the bubble grey */
+[class*="membersWrap_"] .container_g7esM5 {
+    width: calc(100% - 8px) !important; /* reaches the hover area's right edge, so there's no empty strip that still opens it */
+    max-width: none !important; /* Discord caps it at 248px (ghost.json: still 248 wide with the width above), which kept the strip */
+    margin: 8px 0 0 8px !important;
+    box-sizing: border-box;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: rgb(var(--hxh-card)) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / .06);
+    transition: background-color .12s ease;
+}
+[class*="membersWrap_"] [role="button"]:is(:hover, :focus-visible) > .container_g7esM5,
+[class*="membersWrap_"] .container_g7esM5:hover { background: rgb(var(--hxh-bubble)) !important; }
+/* its popout: the chat card colour, one 16px panel with a hairline between the activity and the reply area, calm shadow */
+.popout_R0WNX5 {
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / .07), 0 1px 2px rgb(var(--hxh-shade) / calc(.18 * var(--hxh-shade-k))), 0 10px 28px rgb(var(--hxh-shade) / calc(.28 * var(--hxh-shade-k)));
+}
+.popout_R0WNX5 > .popoutContentWrapper_R0WNX5 { background: rgb(var(--hxh-card)) !important; border-radius: 16px 16px 0 0 !important; }
+.popout_R0WNX5 > .interactionsContainer_R0WNX5 {
+    background: rgb(var(--hxh-card)) !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-ink) / .06);
+}
+/* the game block: a bubble-grey well like the message box bubbles; Play stays Discord's white button, rounder */
+.popout_R0WNX5 .hero_R0WNX5 { background: rgb(var(--hxh-bubble)) !important; border-radius: 12px !important; }
+.popout_R0WNX5 .hero_R0WNX5 button { border-radius: 10px !important; }
+
+/* the + bubble: Discord's box clips its contents, which shaved the circle's left edge. Like the right pill, it's drawn outside
+   that box now: on the form's ::before, centred on the + button by anchor */
+form [class*="channelTextArea_"] [class*="attachButton_"] { anchor-name: --hxh-plus; }
+@container style(--hxh-composer-glass: on) {
+    main[class*="chatContent_"] > form [class*="channelTextArea_"] [class*="attachWrapper_"]::before { content: none !important; }
+    main[class*="chatContent_"] > form:has(.attachButton_7TM4SO):not(:has(.stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::before {
+        content: "" !important;
+        position: absolute;
+        z-index: -1;
+        left: calc(anchor(--hxh-plus center) - 28px);
+        top: calc(anchor(--hxh-plus center) - 28px);
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgb(var(--hxh-bubble) / 0.94);
+        backdrop-filter: blur(20px) saturate(1.6);
+        box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+        pointer-events: none;
+    }
+}
+/* the form's bottom fade must stay under that bubble (it's painted later and would wash the circle's lower half) */
+main[class*="chatContent_"] > form[class*="form_"]::after { z-index: -2; }
+/* room for the message list's scrollbar on the right: the box, Follow bar and their bubbles end 10px before it */
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] > form { margin-right: 10px !important; }
+/* message box text + placeholder a touch bigger (16 -> 17px; the concept's box text reads larger) */
+form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_"]) { font-size: 17px !important; }
+/* light: the near-white mention text would vanish on the pale chip; a deep blue keeps 4.5:1 */
+.theme-light li[id^="chat-messages-"] :is(.mention, .channelMention).interactive { color: #2f3aa8 !important; --hxh-chip: color-mix(in srgb, #5865f2 18%, transparent); }
+
 /* ==== light theme: token values when Discord is set to Light ====
    Text on the light glass stays at 4.5:1 or more even with a dark image behind the blur. */
 .theme-light {
@@ -6410,6 +6478,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
     --hxh-tint: 246 246 248;
     --hxh-base: 242 243 245;
     --hxh-card: 255 255 255;
+    --hxh-bubble: 238 238 242;
     --hxh-pane: 250 250 252;
     --hxh-voice-green: #137a43;
     --hxh-glass: rgba(248, 248, 250, 0.82);
@@ -6500,7 +6569,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
         inset: 0;
         z-index: -1;
         border-radius: 22px;
-        background-color: rgb(var(--hxh-pane) / 0.62);
+        background-color: rgb(var(--hxh-bubble) / 0.94);
         backdrop-filter: blur(20px) saturate(1.6);
         box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
         pointer-events: none;
@@ -6513,7 +6582,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
 }
 @container style(--hxh-composer-glass: on) {
     .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]::before {
-        background-color: rgb(var(--hxh-pane) / 0.72) !important;
+        background-color: rgb(var(--hxh-bubble) / 0.94) !important;
     }
 }
 
