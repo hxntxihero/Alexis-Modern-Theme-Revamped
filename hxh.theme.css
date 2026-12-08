@@ -20,12 +20,12 @@
     /* window and top bar */
     --hxh-window-radius: 10px;      /* rounded window corners; needs Vencord Settings > Enable window transparency. 0px = square (10px) */
     --hxh-bar-glass: .78;           /* server bar tint, 0-1. high = one frosted strip over channel list and chat, low = more see-through, shows the seam (.78) */
-    --hxh-header-gap: 6px;          /* space between the server icons and where the top bar ends; keep 4px or more so the account button fits (6px) */
+    --hxh-header-gap: 12px;         /* space between the server icons and where the top bar ends; keep 4px or more so the account button fits (12px) */
     --hxh-seamless-header: 0;       /* channel list header (under the bar, left). 1 = same glass as the bar, 0 = its own surface; the chat header always matches the bar (0) */
 
     /* server bar */
-    --server-icon-size: 40px;       /* must match Discord's real icon size; the bar and header positions are computed from it (40px) */
-    --server-outer-margin: 14px;    /* space between the bar's edge and the icons (14px) */
+    --hxh-icon-scale: 1.25;         /* server icon size. Discord draws 40px; the strip is zoomed by this. 1 = 40px, 1.25 = 50px (1.25) */
+    --server-outer-margin: 12px;    /* space between the bar's edge and the icons (12px) */
     --server-spacing: 10px;         /* space between server icons (10px) */
 
     /* account button (top right) */
@@ -38,7 +38,7 @@
     --hxh-banner-fade: 48px;        /* native banner: height of the fade at its bottom (48px) */
     --hxh-category-align: left;     /* category labels. left | center (left) */
     --hxh-voice-hover: both;        /* hovering a voice channel. icon = speaker turns into a green join icon, mark = thin green bar on the left, both = icon + mark, stock = nothing extra (both) */
-    --app-info-bar-height: 40px;    /* height of the strip with the server name, actions and search (40px) */
+    --app-info-bar-height: 48px;    /* height of the strip with the server name, actions and search (48px) */
 
     /* dock (bottom left) */
     --hxh-dock-stack: joined;       /* in-call stack (activity card, voice panel, Spotify player). joined = corners tighten where they meet, one island; separate = each its own rounded card (joined) */
@@ -47,6 +47,8 @@
     /* chat and members */
     --hxh-typing-dots: discord;     /* typing indicator. discord = stock bounce, alexis = the original theme's small white dots breathing together (discord) */
     --hxh-composer-glass: on;       /* message box. on = frosted glass, messages scroll on under it softly blurred; off = Discord's solid box (on) */
+    --hxh-gift-button: off;         /* gift (Nitro) button in the message box. on = shown, off = hidden (off) */
+    --hxh-apps-button: off;         /* apps / activities button at the right end of the message box. on = shown, off = hidden (off) */
     --hxh-sticker-corners: round;   /* sticker picker tiles. round = every sticker clipped to a 12px rounded square, square = plain square edges; either way the same at rest and on hover (round) */
     --hxh-memberlist-anim: .2s;     /* member list toggle: icon flip + slide-in duration; 0s = instant (.2s) */
 
@@ -65,7 +67,8 @@
     --hxh-sheen: 255 255 255;       /* white sheen on cards: the soft top gradient + 1px top highlight */
     --hxh-sheen-k: 1;
     --hxh-tint: 18 18 18;           /* top bar + channel header glass tint */
-    --hxh-base: 17 17 17;           /* the window's solid base (fades into it) */
+    --hxh-base: 31 31 31;           /* the window's solid base: server bar, channel list, header row, member list (fades into it) */
+    --hxh-card: 43 43 43;           /* the chat card that sits on the base */
     --hxh-pane: 16 16 18;           /* small floating glass: message toolbar, jump bars, autocomplete */
     --hxh-glass: rgba(24, 24, 24, 0.68);
     --hxh-glass-solid: rgba(16, 16, 18, 0.9);
@@ -132,7 +135,7 @@
     --interactive-active: #fff;
     --interactive-muted: #575757;
     --embed-color: hsl(0, 0%, 34%);
-    --background-primary: #111111;
+    --background-primary: #1f1f1f;
     --background-primary-transparent: rgba(26, 26, 26, 0.6);
     --background-transparent-header: rgba(49, 49, 49, 0.5);
     --background-secondary: #181818;
@@ -993,22 +996,22 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .theme-dark, .theme-darker, .theme-midnight,
 .visual-refresh.theme-dark, .visual-refresh.theme-darker, .visual-refresh.theme-midnight,
 .visual-refresh .theme-dark, .visual-refresh .theme-darker, .visual-refresh .theme-midnight {
-    --background-base-lowest: #111111 !important;
-    --background-base-lower: #111111 !important;
+    --background-base-lowest: #1f1f1f !important;
+    --background-base-lower: #1f1f1f !important;
     --background-base-low: #181818 !important;
     --background-surface-low: #181818 !important;
     --background-surface-high: #1a1a1a !important;
     --background-surface-higher: #202020 !important;
     --background-surface-highest: #282828 !important;
-    --chat-background-default: #111111 !important;
+    --chat-background-default: #1f1f1f !important;
     --modal-background: #1a1a1a !important;
     --modal-footer-background: #181818 !important;
     --input-background: #282828 !important;
     --input-background-default: #282828 !important;
-    --bg-overlay-app-frame: #111111 !important;
-    --bg-overlay-chat: #111111 !important;
+    --bg-overlay-app-frame: #1f1f1f !important;
+    --bg-overlay-chat: #1f1f1f !important;
     --bg-overlay-floating: #1a1a1a !important;
-    --bg-overlay-1: #111111 !important;
+    --bg-overlay-1: #1f1f1f !important;
     --bg-overlay-2: #181818 !important;
     --bg-overlay-3: #1a1a1a !important;
     --bg-overlay-4: #202020 !important;
@@ -1123,6 +1126,38 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     height: calc(100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - 16px) !important;
     background: transparent !important;
     z-index: 100 !important;
+}
+
+/* bigger server icons (guildsize.json): Discord draws every icon at 40px (svg viewBox -4 -4 48 48), so the whole strip
+   is zoomed instead of resized. Zoom lays the icons out at the bigger size (crisp images) and scales the strip's own
+   px values (Home slot, divider, fades) with them. Inside the strip the size vars are set back to Discord's units. */
+:root { --server-icon-size: calc(40px * var(--hxh-icon-scale)); --hxh-bar-zoom: var(--hxh-icon-scale); --hxh-bar-margin: var(--server-outer-margin); --hxh-mac-room: 0px; }
+#app-mount nav:is([class^="guilds_"], [class*=" guilds_"]) {
+    zoom: var(--hxh-bar-zoom);
+    --server-size: 40px;
+    --server-outer-margin: calc(var(--hxh-bar-margin) / var(--hxh-bar-zoom));
+    --server-container: calc(var(--server-size) + 2 * var(--server-outer-margin));
+    top: calc(var(--server-container) + var(--hxh-mac-room) / var(--hxh-bar-zoom)) !important;
+    /* zoom multiplies vw too, so divide the whole length */
+    height: calc((100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - 16px) / var(--hxh-bar-zoom)) !important;
+}
+
+/* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
+   The right side holds only inbox + help (60px, 12px from the edge), no window buttons. */
+:root.platform-osx {
+    --hxh-topbar-trailing: 72px;
+    --hxh-mac-room: 22px;
+}
+:root.platform-osx {
+    --hxh-bar-height: calc(var(--server-container) - var(--server-outer-margin) + var(--hxh-header-gap) + var(--hxh-mac-room));
+}
+.platform-osx :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]) {
+    top: calc((var(--server-container) - var(--hxh-user-button-height)) / 2 + var(--hxh-mac-room)) !important;
+}
+
+/* Discord's title-overflow fade (8px to solid #111) shows as a dark block on the glass header (header-dump-mac.json) */
+:is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) :is([class^="children_"], [class*=" children_"])::after {
+    content: none !important;
 }
 
 /* only the icons are no-drag; empty bar space still drags the window */
@@ -3856,15 +3891,26 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ---- tooltips: small glass chip, no pointer ---- */
 [class*="tooltip_"][role="tooltip"] {
     /* solid, no backdrop blur: Discord fades an ancestor, which would hold a blur back until its fade ends */
-    background: rgba(22, 22, 25, 0.96) !important;
-    border-radius: 10px !important;
-    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.08), 0 8px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))) !important;
+    /* macOS touch (2026-12-08): a smaller, quieter hint. Lighter neutral chip like macOS dark tooltips, 8px corners, softer shadow */
+    background: rgba(44, 44, 48, 0.97) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1), 0 4px 14px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))) !important;
 }
 [class*="tooltip_"][role="tooltip"] > [class*="caret_"] { display: none !important; }
-/* quick, quiet entrance: fade + 3px rise on the chip itself (not Discord's keyframes; server tooltips keep their own translate) */
-[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { transition: opacity .12s ease-out, translate .14s cubic-bezier(.2, .8, .3, 1); }
+/* 12px medium text, tighter padding (server-name tooltips keep their own layout) */
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)),
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) > :not([class*="caret_"]) {
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: .01em;
+    -webkit-font-smoothing: antialiased;
+}
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) > :not([class*="caret_"]) { padding: 5px 9px !important; }
+/* quick fade in place, no rise (macOS tooltips don't move); not Discord's keyframes; server tooltips keep their own translate */
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { transition: opacity .1s ease-out; }
 @starting-style {
-    [class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { opacity: 0; translate: 0 round(3px, var(--hxh-dpx)); }
+    [class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { [class*="tooltip_"][role="tooltip"] { transition: none !important; } }
 
@@ -4165,14 +4211,17 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [role="menu"] :is(#textarea-context-spellcheck) { --hxh-mi: var(--hxh-mi-spell); }
 [role="menu"] :is(#textarea-context-languages) { --hxh-mi: var(--hxh-mi-globe); }
 [role="menu"] :is(#textarea-context-suggestions--command-suggestions) { --hxh-mi: var(--hxh-mi-slash); }
+[role="menu"] #user-context-invite-to-listen { --hxh-mi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3'/%3E%3C/svg%3E"); } /* headphones (listen.json) */
+[role="menu"] #user-context-add-friend { --hxh-mi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M19 8v6M22 11h-6'/%3E%3C/svg%3E"); } /* user-plus (menu-ids2.json) */
+[role="menu"] #user-context-timeout { --hxh-mi: var(--hxh-mi-clock); }
 @container style(--hxh-menu-icons: on) {
     /* every item in these menus gets the same indent, so labels line up whether or not they have an icon
        (an item that keeps Discord's own left icon already has that space) */
     :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:not(:has(> .iconContainerLeft_M3qk4j)):not([id*="-invite-to-server--"], [id*="-languages--"], #textarea-context-cut, #textarea-context-copy, #textarea-context-paste),
-    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions) { padding-inline-start: 34px !important; }
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #user-context-invite-to-listen, #user-context-add-friend, #user-context-timeout, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions) { padding-inline-start: 34px !important; }
     /* our icon replaces Discord's own left icon, so each menu uses one icon style */
-    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions) > .iconContainerLeft_M3qk4j { display: none !important; }
-    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions)::after {
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #user-context-invite-to-listen, #user-context-add-friend, #user-context-timeout, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions) > .iconContainerLeft_M3qk4j { display: none !important; }
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #user-context-invite-to-listen, #user-context-add-friend, #user-context-timeout, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions)::after {
         content: "";
         position: absolute;
         left: 8px;
@@ -4186,7 +4235,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
         pointer-events: none;
         transition: opacity .15s ease, transform .18s cubic-bezier(.3, 1.4, .5, 1);
     }
-    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions)[class*="focused_"]::after { opacity: 1; transform: translateX(2px); }
+    :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]:is(#user-context-user-profile, #user-context-invite-to-listen, #user-context-add-friend, #user-context-timeout, #message-user-profile, #message-actions-user-profile, #channel-context-user-profile, #guild-context-user-profile, #user-context-mention, #message-mention, #message-actions-mention, #channel-context-mention, #guild-context-mention, #user-context-message-user, #message-message-user, #message-actions-message-user, #channel-context-message-user, #guild-context-message-user, #user-context-open-chat, #message-open-chat, #message-actions-open-chat, #channel-context-open-chat, #guild-context-open-chat, #user-context-call, #message-call, #message-actions-call, #channel-context-call, #guild-context-call, #user-context-note, #message-note, #message-actions-note, #channel-context-note, #guild-context-note, #user-context-add-friend-nickname, #user-context-edit-friend-nickname, #user-context-change-nickname, #user-context-edit, #message-add-friend-nickname, #message-edit-friend-nickname, #message-change-nickname, #message-edit, #message-actions-add-friend-nickname, #message-actions-edit-friend-nickname, #message-actions-change-nickname, #message-actions-edit, #channel-context-add-friend-nickname, #channel-context-edit-friend-nickname, #channel-context-change-nickname, #channel-context-edit, #guild-context-add-friend-nickname, #guild-context-edit-friend-nickname, #guild-context-change-nickname, #guild-context-edit, #user-context-mark-channel-read, #user-context-mark-guild-read, #message-mark-channel-read, #message-mark-guild-read, #message-actions-mark-channel-read, #message-actions-mark-guild-read, #channel-context-mark-channel-read, #channel-context-mark-guild-read, #guild-context-mark-channel-read, #guild-context-mark-guild-read, #guild-context-mark-folder-read, #user-context-apps, #message-apps, #message-actions-apps, #channel-context-apps, #guild-context-apps, #user-context-invite-to-server, #user-context-invite-people, #message-invite-to-server, #message-invite-people, #message-actions-invite-to-server, #message-actions-invite-people, #channel-context-invite-to-server, #channel-context-invite-people, #guild-context-invite-to-server, #guild-context-invite-people, #user-context-remove-friend, #message-remove-friend, #message-actions-remove-friend, #channel-context-remove-friend, #guild-context-remove-friend, #user-context-ignore, #message-ignore, #message-actions-ignore, #channel-context-ignore, #guild-context-ignore, #user-context-block, #message-block, #message-actions-block, #channel-context-block, #guild-context-block, #user-context-pin-dm, #user-context-pin, #user-context-pin-channel, #message-pin-dm, #message-pin, #message-pin-channel, #message-actions-pin-dm, #message-actions-pin, #message-actions-pin-channel, #channel-context-pin-dm, #channel-context-pin, #channel-context-pin-channel, #guild-context-pin-dm, #guild-context-pin, #guild-context-pin-channel, #user-context-favorite-channel, #message-favorite-channel, #message-actions-favorite-channel, #channel-context-favorite-channel, #guild-context-favorite-channel, #user-context-roles, #user-context-privacy, #message-roles, #message-privacy, #message-actions-roles, #message-actions-privacy, #channel-context-roles, #channel-context-privacy, #guild-context-roles, #guild-context-privacy, #user-context-mod-view, #message-mod-view, #message-actions-mod-view, #channel-context-mod-view, #guild-context-mod-view, #user-context-close-dm, #message-close-dm, #message-actions-close-dm, #channel-context-close-dm, #guild-context-close-dm, #user-context-kick, #user-context-leave-guild, #message-kick, #message-leave-guild, #message-actions-kick, #message-actions-leave-guild, #channel-context-kick, #channel-context-leave-guild, #guild-context-kick, #guild-context-leave-guild, #user-context-ban, #message-ban, #message-actions-ban, #channel-context-ban, #guild-context-ban, #user-context-mute-channel, #user-context-mute-guild, #message-mute-channel, #message-mute-guild, #message-actions-mute-channel, #message-actions-mute-guild, #channel-context-mute-channel, #channel-context-mute-guild, #guild-context-mute-channel, #guild-context-mute-guild, #user-context-channel-notifications, #user-context-guild-notifications, #message-channel-notifications, #message-guild-notifications, #message-actions-channel-notifications, #message-actions-guild-notifications, #channel-context-channel-notifications, #channel-context-guild-notifications, #guild-context-channel-notifications, #guild-context-guild-notifications, #user-context-add-reaction, #message-add-reaction, #message-actions-add-reaction, #channel-context-add-reaction, #guild-context-add-reaction, #user-context-search-google, #message-search-google, #message-actions-search-google, #channel-context-search-google, #guild-context-search-google, #user-context-reply, #message-reply, #message-actions-reply, #channel-context-reply, #guild-context-reply, #user-context-forward, #message-forward, #message-actions-forward, #channel-context-forward, #guild-context-forward, #user-context-thread, #message-thread, #message-actions-thread, #channel-context-thread, #guild-context-thread, #user-context-copy-text, #user-context-clone-channel, #message-copy-text, #message-clone-channel, #message-actions-copy-text, #message-actions-clone-channel, #channel-context-copy-text, #channel-context-clone-channel, #guild-context-copy-text, #guild-context-clone-channel, #user-context-bookmark, #message-bookmark, #message-actions-bookmark, #channel-context-bookmark, #guild-context-bookmark, #user-context-reminder, #message-reminder, #message-actions-reminder, #channel-context-reminder, #guild-context-reminder, #user-context-mark-unread, #message-mark-unread, #message-actions-mark-unread, #channel-context-mark-unread, #guild-context-mark-unread, #user-context-copy-link, #user-context-channel-copy-link, #message-copy-link, #message-channel-copy-link, #message-actions-copy-link, #message-actions-channel-copy-link, #channel-context-copy-link, #channel-context-channel-copy-link, #guild-context-copy-link, #guild-context-channel-copy-link, #user-context-tts, #message-tts, #message-actions-tts, #channel-context-tts, #guild-context-tts, #user-context-delete, #user-context-delete-channel, #message-delete, #message-delete-channel, #message-actions-delete, #message-actions-delete-channel, #channel-context-delete, #channel-context-delete-channel, #guild-context-delete, #guild-context-delete-channel, #user-context-report, #message-report, #message-actions-report, #channel-context-report, #guild-context-report, #user-context-collapse-all-categories, #message-collapse-all-categories, #message-actions-collapse-all-categories, #channel-context-collapse-all-categories, #guild-context-collapse-all-categories, #guild-context-folder-collapse, #user-context-move-to, #message-move-to, #message-actions-move-to, #channel-context-move-to, #guild-context-move-to, #user-context-edit-channel, #user-context-guild-settings, #message-edit-channel, #message-guild-settings, #message-actions-edit-channel, #message-actions-guild-settings, #channel-context-edit-channel, #channel-context-guild-settings, #guild-context-edit-channel, #guild-context-guild-settings, #guild-context-folder-settings, #user-context-create-channel, #user-context-create-text-channel, #user-context-create-voice-channel, #message-create-channel, #message-create-text-channel, #message-create-voice-channel, #message-actions-create-channel, #message-actions-create-text-channel, #message-actions-create-voice-channel, #channel-context-create-channel, #channel-context-create-text-channel, #channel-context-create-voice-channel, #guild-context-create-channel, #guild-context-create-text-channel, #guild-context-create-voice-channel, #user-context-create-category, #message-create-category, #message-actions-create-category, #channel-context-create-category, #guild-context-create-category, #user-context-create-event, #message-create-event, #message-actions-create-event, #channel-context-create-event, #guild-context-create-event, #user-context-copy-server-info, #message-copy-server-info, #message-actions-copy-server-info, #channel-context-copy-server-info, #guild-context-copy-server-info, [id*="-devmode-copy-id-"], #message-copy, #message-actions-copy, [id^="guild-context-report"], #guild-context-hide-muted-channels, [id*="-mute-guild--"], [id*="-mute-channel--"], [id*="-mute-guild--"]:last-child, [id*="-mute-channel--"]:last-child, [id*="-notifications--0"], [id*="-notifications--1"], [id$="-notifications--suppress-everyone"], [id*="-notifications--2"], [id$="-notifications--suppress-roles"], [id$="-notifications--suppress-highlights"], [id$="-notifications--mute-events"], [id$="-notifications--mobile-push"], #guild-context-unmute-guild, [id$="-unmute-channel"], #guild-context-opt-in, [id$="-move-to--move-to-folder"], [id*="-move-to-folder--"], [id$="-move-to--move-to-first"], [id$="-move-to--move-to-last"], #user-profile-overflow-menu-share-profile, #user-profile-overflow-menu-invite-to-server, #user-profile-overflow-menu-ignore, #user-profile-overflow-menu-block, #user-profile-overflow-menu-report-user, #user-profile-overflow-menu-copy-user-info, #user-profile-overflow-menu-copy-user-info--copy-user-id, #user-profile-overflow-menu-copy-user-info--copy-user-profile-link, #user-profile-overflow-menu-copy-user-info--copy-user-avatar-link, #textarea-context-suggestions, #textarea-context-vc-chat-buttons, #textarea-context-submit-button, #textarea-context-vc-silent-typing, [id$="-vc-chat-button-SilentTyping"], #textarea-context-spellcheck, #textarea-context-languages, #textarea-context-suggestions--command-suggestions)[class*="focused_"]::after { opacity: 1; transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) { :is(#user-context, #message, #message-actions, #channel-context, #guild-context, #user-profile-overflow-menu, #textarea-context) [class*="item_"][role^="menuitem"]::after { transition: none !important; transform: none !important; } }
 
@@ -4710,7 +4759,11 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* open folder tray: centred on the icons (Discord's 12px put it 2px above their centre line) */
-[data-list-id="guildsnav"] [class*="folderGroupBackground_"] { left: 10px !important; }
+/* 50px icons (tray-date.json): the tray sat 5.5 screen px above the icons, which poked out under it. In the rotated bar
+   right = screen top; values are css px inside the 1.25 zoom (4.4px = 5.5 screen px), height unchanged */
+/* its far end stopped flush with the last icon's edge (screen x 1402 = icon edge), so that icon seemed to poke through:
+   bottom = screen right here, -4px = 5 screen px, the same room the folder button has at the near end */
+[data-list-id="guildsnav"] [class*="folderGroupBackground_"] { left: 5.6px !important; right: 18.4px !important; bottom: -4px !important; }
 
 @media (prefers-reduced-motion: reduce) {
     [data-list-id="guildsnav"] [class*="listItem_"] > span,
@@ -5834,6 +5887,416 @@ html, body { background: transparent !important; }
 /* Discord's 24px box around the pill clips (overflow: hidden), which cut the shifted pill in half */
 [class*="unreadMentionsIndicatorBottom_"] { overflow: visible !important; }
 
+/* ==== one header row (item 18a, header-row.json, members-head.json): server name | channel name, divider, topic, icons | "Members",
+   all centred on the same 48px row under the bar ==== */
+/* channel-list header: same height as the chat header (it was 49px, so the server name sat 1px low) */
+:is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header_"]:not([class*="hasBanner_"]) {
+    height: var(--app-info-bar-height) !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    box-sizing: border-box;
+}
+[class*="headerContent_"][class*="primaryInfo_"] [class*="guildDropdown_"] [class*="name_"] {
+    font-size: 20px !important;
+    line-height: 24px !important;
+    font-weight: 600 !important;
+}
+:is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) h1[class*="title_"] {
+    font-weight: 600 !important;
+}
+/* member list open: icons end where the list starts, and its column gets a "Members" title (Discord's own h2 is a long
+   screen-reader label, so the title is drawn here). --memberlist-width is Discord's, on <html>: 300px wide windows, less on narrow ones */
+:is([class^="chat_"], [class*=" chat_"]):has(> .content_z_gUBg > .container_86es0b) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section {
+    padding-right: calc(var(--memberlist-width) + 8px) !important;
+}
+:is([class^="chat_"], [class*=" chat_"]):has(> .content_z_gUBg > .container_86es0b) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::after {
+    content: "Members";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--memberlist-width);
+    box-sizing: border-box;
+    padding-left: 16px;
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--text-strong, var(--header-primary));
+    pointer-events: none;
+}
+
+/* ==== chat card (item 18b, card.json): one flat base colour for the bar, channel list, header row and member list; the chat
+   is a lighter card with round top corners that starts under the header row. No divider lines. ==== */
+/* over the channel list the bar is the flat base, so the server name is never blurred */
+:is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"])::before,
+:is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"])::after {
+    background: rgb(var(--hxh-base)) !important;
+    backdrop-filter: none !important;
+}
+/* over the chat column, header + bar are one frosted glass: messages scroll up under it, blurred. The tint is the solid base at
+   both ends (the channel list edge, and the member list when it's open) and see-through in the middle, so the glass melts into
+   the flat parts with no seam */
+:is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section { --hxh-hdr-solid: 0px; }
+:is([class^="chat_"], [class*=" chat_"]):has(> .content_z_gUBg > .container_86es0b) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section { --hxh-hdr-solid: var(--memberlist-width); }
+:is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
+    background: linear-gradient(to right,
+        rgb(var(--hxh-base)) 0,
+        rgb(var(--hxh-base) / .55) 120px,
+        rgb(var(--hxh-base) / .55) calc(100% - var(--hxh-hdr-solid) - 120px),
+        rgb(var(--hxh-base)) calc(100% - var(--hxh-hdr-solid))) !important;
+    backdrop-filter: var(--hxh-topglass-filter) !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+}
+:is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"])::after { content: none !important; }
+:is([class^="chat_"], [class*=" chat_"]),
+:is([class^="chat_"], [class*=" chat_"]) .container_86es0b,
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="members_"][role="list"] {
+    background: rgb(var(--hxh-base)) !important;
+}
+/* the card is drawn behind the messages from the header's bottom edge down; above it, messages run on under the glass.
+   isolation keeps the card's z-index -1 inside chatContent (not a backdrop root, so the composer glass still works) */
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] {
+    --chat-background-default: rgb(var(--hxh-card)) !important;
+    background: transparent !important;
+    isolation: isolate;
+}
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"]::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--hxh-header-top) + var(--app-info-bar-height)) 0 0 0;
+    z-index: -1;
+    border-radius: 12px 12px 0 0;
+    background: rgb(var(--hxh-card));
+    pointer-events: none;
+}
+/* attached file tiles in the message box (shade2.json): a light well with a hairline and soft corners instead of a dark card
+   with a drop shadow; the eye / pencil / bin bar is a round glass pill like the message toolbar */
+form [class*="channelTextArea_"] .upload_JyxBSo {
+    background: rgb(var(--hxh-ink) / .04) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border) !important;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo :is(img, video) { border-radius: 10px !important; }
+/* macOS touch (upload2.json): Finder/Quick Look tile. The thumbnail floats with a soft shadow, the name is a small centred
+   caption that ends in "…", and the eye / pencil / bin group tucks into the top-right corner (Discord hangs it 16px off the
+   tile's edge) and fades in while the tile is pointed at or focused. Colour/opacity/transform only: the tile's box is Discord's */
+form [class*="channelTextArea_"] .upload_JyxBSo { transition: background-color .15s ease; }
+form [class*="channelTextArea_"] .upload_JyxBSo:is(:hover, :focus-within) { background: rgb(var(--hxh-ink) / .07) !important; }
+form [class*="channelTextArea_"] .upload_JyxBSo [class*="spoilerContainer_"] {
+    background: transparent !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgb(var(--hxh-shade) / calc(.35 * var(--hxh-shade-k)));
+}
+form [class*="channelTextArea_"] .upload_JyxBSo [class*="filename_"] {
+    text-align: center;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-font-smoothing: antialiased;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo .actionBar_JyxBSo {
+    translate: -22px 6px;
+    opacity: 0;
+    transition: opacity .12s ease;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo:is(:hover, :focus-within) .actionBar_JyxBSo { opacity: 1; transition-duration: .16s; }
+/* the group: a compact glass capsule, 3px inner padding, round 30px buttons; Discord's filled icons swapped for the menu's
+   outline set (16px, 2px stroke): spoiler = eye-off (it hides the file), edit = pencil, remove = bin in red */
+form [class*="channelTextArea_"] .upload_JyxBSo .wrapper_Z0MHyc {
+    --hxh-mi-eyeoff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E");
+    padding: 3px !important;
+    gap: 2px;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc {
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    border-radius: 50%;
+    color: var(--interactive-hover) !important;
+    transition: background-color .12s ease;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc svg { opacity: 0; }
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--hxh-ab-icon) center / contain no-repeat;
+    mask: var(--hxh-ab-icon) center / contain no-repeat;
+    pointer-events: none;
+}
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc:nth-child(1) { --hxh-ab-icon: var(--hxh-mi-eyeoff); }
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc:nth-child(3) { --hxh-ab-icon: var(--hxh-mi-pencil); }
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc.dangerous_Z0MHyc { --hxh-ab-icon: var(--hxh-mi-trash); color: #f87e7a !important; }
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc:hover { background: rgb(var(--hxh-ink) / .1) !important; }
+form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc.dangerous_Z0MHyc:hover { background: rgb(248 126 122 / .14) !important; }
+@media (prefers-reduced-motion: reduce) {
+    form [class*="channelTextArea_"] .upload_JyxBSo .actionBar_JyxBSo { transition: none; }
+}
+form [class*="channelTextArea_"] .upload_JyxBSo .wrapper_Z0MHyc {
+    border-radius: 999px !important;
+    background: rgb(var(--hxh-pane) / .72) !important;
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 6px 18px rgb(var(--hxh-shade) / calc(.3 * var(--hxh-shade-k))) !important;
+    overflow: hidden;
+}
+/* Discord's 16px fade at the bottom of the message list ends in the base colour, a dark stripe on the card (shade2.json) */
+:is([class^="chat_"], [class*=" chat_"]) [class*="chatGradient_"] { background: linear-gradient(transparent, rgb(var(--hxh-card))) !important; }
+/* divider lines: header row, channel-list header, member list edge */
+:is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section,
+:is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header_"],
+:is([class^="chat_"], [class*=" chat_"]) .container_86es0b {
+    border: 0 !important;
+}
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) { box-shadow: none !important; }
+
+/* ==== concept extras (item 18, extras.json) ==== */
+/* Add a Server / Discover: no motion at all (no hover lift, no press dip, no fill fade) */
+[data-list-id="guildsnav"] [class*="listItem_"] > span:has([data-list-item-id="guildsnav___create-join-button"], [data-list-item-id="guildsnav___guild-discover-button"]) {
+    transform: none !important;
+    transition: none !important;
+}
+:is([data-list-item-id="guildsnav___create-join-button"], [data-list-item-id="guildsnav___guild-discover-button"]),
+:is([data-list-item-id="guildsnav___create-join-button"], [data-list-item-id="guildsnav___guild-discover-button"]) svg {
+    transition: none !important;
+}
+
+/* channel welcome ("Welcome to #x!", welcome.json): glass icon tile, calmer title, glass pill buttons, and one hairline pill per
+   role (Discord nests two .06 fills, which read as a pill inside a pill) */
+[data-list-id="chat-messages"] [class*="emptyChannelIcon_"] {
+    background: rgb(var(--hxh-ink) / .06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(.06 * var(--hxh-sheen-k)));
+}
+[data-list-id="chat-messages"] .container_w6h4R2 > h3 {
+    font-size: 28px !important;
+    line-height: 36px !important;
+    font-weight: 600 !important;
+    letter-spacing: -.01em;
+}
+[data-list-id="chat-messages"] .container_w6h4R2 > [class*="description_"] { color: var(--text-muted) !important; }
+[data-list-id="chat-messages"] [class*="channelSettingButtons_"] button {
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: rgb(var(--hxh-ink) / .06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    transition: background-color .15s ease;
+}
+[data-list-id="chat-messages"] [class*="channelSettingButtons_"] button:hover { background: rgb(var(--hxh-ink) / .1) !important; }
+[data-list-id="chat-messages"] [class*="members_88IrSD"] [class*="role_88IrSD"] { background: transparent !important; padding: 0 !important; }
+[data-list-id="chat-messages"] [class*="members_88IrSD"] [class*="role_88IrSD"] > [class*="role_"] {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+}
+[data-list-id="chat-messages"] [class*="members_88IrSD"] [class*="role_88IrSD"]:hover > [class*="role_"] { background: rgb(var(--hxh-ink) / .06) !important; }
+
+/* date dividers (tray-date.json): no line, the date is a small hairline glass pill on the card (it was a base-coloured chip,
+   a dark patch on the lighter card). The red NEW divider keeps its own style */
+[data-list-id="chat-messages"] [class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) { border-top-color: transparent !important; }
+[data-list-id="chat-messages"] [class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) > [class*="content_"] {
+    background: rgb(var(--hxh-ink) / .06) !important;
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    border-radius: 999px !important;
+    padding: 3px 10px !important;
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* "Follow to get this channel's updates" bar (folder-follow.json: wrapper_ST_Y69 in the form): the message box's glass pill,
+   Follow = accent pill */
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 {
+    border: 0 !important;
+    border-radius: 22px !important;
+    background: rgb(var(--hxh-pane) / 0.62) !important;
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+    padding-inline: 20px 12px !important;
+}
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 { background: rgb(var(--hxh-pane) / 0.72) !important; }
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 button {
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--hxh-accent) !important;
+    color: var(--hxh-accent-ink) !important;
+}
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
+    background: color-mix(in srgb, var(--hxh-accent) 86%, white) !important;
+}
+/* Add a Server / Discover: plain white glyphs on the bar, no grey disc (concept). Add draws a clean plus (the menu icon set);
+   Discover keeps Discord's compass, just white. Hover = soft round glass, selected keeps the accent */
+[data-list-item-id="guildsnav___create-join-button"],
+[data-list-item-id="guildsnav___guild-discover-button"] { color: var(--interactive-active) !important; }
+[data-list-item-id="guildsnav___create-join-button"] svg { opacity: 0; }
+[data-list-item-id="guildsnav___create-join-button"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 22px;
+    height: 22px;
+    background-color: currentColor;
+    -webkit-mask: var(--hxh-mi-plus) center / contain no-repeat;
+    mask: var(--hxh-mi-plus) center / contain no-repeat;
+    pointer-events: none;
+}
+:is([data-list-item-id="guildsnav___create-join-button"], [data-list-item-id="guildsnav___guild-discover-button"]):hover:not([class*="selected_"]) {
+    background-color: rgb(var(--hxh-ink) / .1) !important;
+    color: var(--interactive-active) !important;
+}
+:is([data-list-item-id="guildsnav___create-join-button"], [data-list-item-id="guildsnav___guild-discover-button"]):hover:not([class*="selected_"]) svg {
+    color: var(--interactive-active) !important;
+}
+
+/* member group labels ("ADMIN — 1"): crisper small caps, even-width numbers, a touch more air (macOS sidebar style) */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) h2[class*="membersGroup_"] {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    letter-spacing: .07em !important;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* message box in three bubbles (concept): a round + on the left, the message pill, and one pill for gift / GIF / sticker /
+   emoji / apps. The pill glass now spans only the text (anchored to it); the two side groups get their own glass. While a
+   reply bar or an attached file is showing, the box goes back to one full-width glass, since those span the whole width
+   (upload.json: channelAttachmentArea_ sits above the text row) */
+@container style(--hxh-composer-glass: on) {
+    main[class*="chatContent_"] > form [class*="channelTextArea_"] [class*="textArea_"] { anchor-name: --hxh-ta; margin-inline: 14px 28px !important; }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::before {
+        left: calc(anchor(--hxh-ta left) - 14px);
+        right: calc(anchor(--hxh-ta right) - 8px);
+    }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) :is([class*="attachWrapper_"], [class*="buttons_"]) { position: relative; }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="attachWrapper_"]::before,
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        background-color: rgb(var(--hxh-pane) / 0.62);
+        backdrop-filter: blur(20px) saturate(1.6);
+        box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
+        pointer-events: none;
+    }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="attachWrapper_"]::before {
+        width: 56px;
+        height: 56px;
+        left: -16px; /* centred on the + button, which sits 4px left of its wrapper (extras.json) */
+        top: 50%;
+        translate: 0 -50%;
+        border-radius: 50%;
+    }
+    /* the buttons' pill lives on the box's ::after: Discord's box clips its contents (overflow + scrollbar gutter), which
+       shaved the pill's right end flat. Anchored to the buttons, so it follows when buttons are hidden or added */
+    main[class*="chatContent_"] > form [class*="channelTextArea_"] [class*="buttons_"] { anchor-name: --hxh-btns; }
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::after {
+        top: anchor(--hxh-btns top);
+        bottom: anchor(--hxh-btns bottom);
+        left: calc(anchor(--hxh-btns left) - 12px);
+        right: calc(anchor(--hxh-btns right) - 12px);
+        border-radius: 28px;
+    }
+    /* typing line starts over the message pill, not over the + */
+    main[class*="chatContent_"] > form > .typing_U9Tvvz { padding-left: 64px !important; }
+}
+@container style(--hxh-composer-glass: on) {
+    .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="attachWrapper_"]::before,
+    .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::after {
+        background-color: rgb(var(--hxh-pane) / 0.72);
+    }
+}
+
+/* ==== macOS pass (2026-12-08): message toolbar and tooltips read like macOS. Compact rows with regular-weight 13px text,
+   the selected row filled with the accent (macOS highlights with the accent colour), 10px panels with a crisp dark outer edge
+   plus a faint top highlight, tight 5-6px inner corners. Danger rows keep their soft red. Sizes change only on these floating
+   layers (not measured or virtualized) ==== */
+/* menus: tried a macOS menu (compact 13px rows, accent-filled highlight) on 2026-12-08; the user found it too noisy and
+   preferred the hxh menu, so menus are left as they were */
+
+/* message toolbar: a compact macOS toolbar instead of a pill. 10px capsule corners, 3px inner padding, rounded-square 6px
+   buttons (not circles), the same crisp edge as the menus */
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
+    border-radius: 10px !important;
+    padding: 3px !important;
+    border: 0 !important;
+    box-shadow: 0 0 0 .5px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(var(--hxh-ink) / .08), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(.06 * var(--hxh-sheen-k))),
+        0 8px 24px rgb(var(--hxh-shade) / calc(.4 * var(--hxh-shade-k))) !important;
+}
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] [class*="hoverBarButton_"] { border-radius: 6px !important; }
+
+/* tooltips: the macOS hint. Discord pads the tooltip itself, so the padding goes there (the earlier padding on its child
+   doubled it); regular weight, 6px corners, crisp dark edge */
+[class*="tooltip_"][role="tooltip"] {
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 0 0 .5px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(var(--hxh-ink) / .1), 0 4px 12px rgb(var(--hxh-shade) / calc(.3 * var(--hxh-shade-k))) !important;
+}
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) > :not([class*="caret_"]) { padding: 0 !important; }
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)),
+[class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) > :not([class*="caret_"]) { font-weight: 400 !important; }
+
+/* ==== chat card, round 2 (2026-12-08) ====
+   The card runs to the window bottom with round bottom corners too, and a soft shadow. Messages run under the header glass above the
+   card, so at the card's four round corners they used to show through the cut-outs (a hovered message's highlight poked past
+   the top corners): chatContent::after paints the base colour into those cut-outs and the strip under the card, above the
+   messages; the message box (form) sits above it */
+/* the card ends 8px above the window bottom with round corners (picked from trials, 2026-12-08: edge / gap / float). gap = space under
+   the card, side = space beside it, rb = bottom corner radius */
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] { --hxh-card-gap: 8px; --hxh-card-side: 0px; --hxh-card-rb: 12px; }
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"]::before {
+    left: var(--hxh-card-side) !important;
+    right: var(--hxh-card-side) !important;
+    bottom: var(--hxh-card-gap) !important;
+    border-radius: 12px 12px var(--hxh-card-rb) var(--hxh-card-rb) !important;
+    box-shadow: 0 6px 24px rgb(var(--hxh-shade) / calc(.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(.04 * var(--hxh-sheen-k)));
+}
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"]::after {
+    --c: rgb(var(--hxh-base));
+    content: "";
+    position: absolute;
+    inset: calc(var(--hxh-header-top) + var(--app-info-bar-height)) 0 0 0;
+    z-index: 1;
+    pointer-events: none;
+    --s: var(--hxh-card-side);
+    --g: var(--hxh-card-gap);
+    --r: var(--hxh-card-rb);
+    background:
+        radial-gradient(circle at 100% 100%, transparent 11.5px, var(--c) 12px) left var(--s) top 0 / 12px 12px no-repeat,
+        radial-gradient(circle at 0 100%, transparent 11.5px, var(--c) 12px) right var(--s) top 0 / 12px 12px no-repeat,
+        radial-gradient(circle at 100% 0, transparent calc(var(--r) - .5px), var(--c) var(--r)) left var(--s) bottom var(--g) / var(--r) var(--r) no-repeat,
+        radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), var(--c) var(--r)) right var(--s) bottom var(--g) / var(--r) var(--r) no-repeat,
+        linear-gradient(var(--c), var(--c)) left bottom / 100% var(--g) no-repeat,
+        linear-gradient(var(--c), var(--c)) left top / var(--s) 100% no-repeat,
+        linear-gradient(var(--c), var(--c)) right top / var(--s) 100% no-repeat;
+}
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] > form { z-index: 2; }
+/* the bottom fade under the message box ends where the card ends, not at the window edge */
+/* it's card-coloured and sits above the corner caps, so it painted the bottom corners square again: round it the same way */
+main[class*="chatContent_"] > form[class*="form_"]::after { bottom: var(--hxh-card-gap) !important; left: var(--hxh-card-side, 0px) !important; right: var(--hxh-card-side, 0px) !important; border-radius: 0 0 var(--hxh-card-rb, 0px) var(--hxh-card-rb, 0px); }
+
+/* message toolbar: the card's colour (a step lighter so it lifts off the card) instead of the darker floating glass */
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
+    background: color-mix(in srgb, rgb(var(--hxh-card)) 90%, rgb(var(--hxh-ink))) !important;
+    backdrop-filter: none !important;
+}
+
+
+/* message box buttons: gift and apps/activities hidden unless switched on (--hxh-gift-button, --hxh-apps-button) */
+@container style(--hxh-gift-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .container_ejC3ZL { display: none !important; } }
+@container style(--hxh-apps-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .app-launcher-entrypoint { display: none !important; } }
+
 /* ==== light theme: token values when Discord is set to Light ====
    Text on the light glass stays at 4.5:1 or more even with a dark image behind the blur. */
 .theme-light {
@@ -5844,6 +6307,7 @@ html, body { background: transparent !important; }
     --hxh-sheen-k: 12;              /* .05 sheen -> .6: cards become white glass tiles on the light surfaces */
     --hxh-tint: 246 246 248;
     --hxh-base: 242 243 245;
+    --hxh-card: 255 255 255;
     --hxh-pane: 250 250 252;
     --hxh-voice-green: #137a43;
     --hxh-glass: rgba(248, 248, 250, 0.82);
