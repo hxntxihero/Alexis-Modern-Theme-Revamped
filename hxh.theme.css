@@ -5949,6 +5949,17 @@ html, body { background: transparent !important; }
     pointer-events: none;
 }
 
+/* Light surfaces: keep the Mac server strip and channel header solid like the channel list.
+   Their shared desktop/title-bar backdrop otherwise shows through the transparent strip and frosted header. */
+.theme-light #app-mount nav:is([class^="guilds_"], [class*=" guilds_"]) {
+    background: rgb(var(--hxh-base)) !important;
+}
+.theme-light :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
+    background: rgb(var(--hxh-base)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
 /* ==== chat card (item 18b, card.json): one flat base colour for the bar, channel list, header row and member list; the chat
    is a lighter card with round top corners that starts under the header row. No divider lines. ==== */
 /* over the channel list the bar is the flat base, so the server name is never blurred */
@@ -6479,10 +6490,8 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
     --hxh-shade-k: .3;
     --hxh-sheen: 255 255 255;
     --hxh-sheen-k: 12;              /* .05 sheen -> .6: cards become white glass tiles on the light surfaces */
-    --hxh-tint: 242 243 245;
+    --hxh-tint: 246 246 248;
     --hxh-base: 242 243 245;
-    --hxh-topglass-bg: rgb(var(--hxh-base));
-    --hxh-barglass-bg: rgb(var(--hxh-base));
     --hxh-card: 255 255 255;
     --hxh-bubble: 238 238 242;
     --hxh-pane: 250 250 252;
