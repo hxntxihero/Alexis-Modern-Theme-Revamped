@@ -5949,15 +5949,11 @@ html, body { background: transparent !important; }
     pointer-events: none;
 }
 
-/* Light surfaces: keep the Mac server strip and channel header solid like the channel list.
-   Their shared desktop/title-bar backdrop otherwise shows through the transparent strip and frosted header. */
-.theme-light #app-mount nav:is([class^="guilds_"], [class*=" guilds_"]) {
+/* Light theme: match the server name and channel list column to the channel header's solid base. */
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]),
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]),
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > :is(header:first-child, div:first-child:not([class*="scroller"])) {
     background: rgb(var(--hxh-base)) !important;
-}
-.theme-light :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
-    background: rgb(var(--hxh-base)) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
 }
 
 /* ==== chat card (item 18b, card.json): one flat base colour for the bar, channel list, header row and member list; the chat
