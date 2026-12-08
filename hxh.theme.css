@@ -2175,6 +2175,23 @@ li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][ari
     background: rgb(var(--hxh-ink) / 0.1);
     pointer-events: none;
 }
+/* when the quick-react emoji are there, Discord draws its own divider right before React (toolbar2.json): keep only that one */
+/* one divider of our own instead (2026-12-08): the hairline above sat 3px inside the button before React, so a hovered
+   Bookmark looked boxed in with it, and Discord's own separator doubled it next to the emoji. Discord's is hidden; React's
+   slot gets an 8px gap on its left and the line sits in the middle of that gap, so no hover square ever touches it */
+li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"][aria-label="Add Reaction"]::before { content: none; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] .separator_DpHsW6 { display: none !important; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] > span:has(> [aria-label="Add Reaction"]) { position: relative; margin-left: 8px; }
+li[id^="chat-messages-"] [class*="buttonsInner_"] > span:has(> [aria-label="Add Reaction"])::before {
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: rgb(var(--hxh-ink) / 0.07);
+    pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) { li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"]::after { transition: none; } }
 /* icons: no 1.1x bounce (Discord's .4s overshoot); quiet at rest, full white only on the pointed button */
 li[id^="chat-messages-"] [class*="buttonsInner_"] [class*="hoverBarButton_"] [class*="icon_"] { transform: none !important; transition: none !important; }
@@ -6118,18 +6135,95 @@ form [class*="channelTextArea_"] .upload_JyxBSo .wrapper_Z0MHyc {
    Follow = accent pill */
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 {
     border: 0 !important;
-    border-radius: 22px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 0 0 64px !important; /* 56px icon bubble + 8px gap */
+    position: relative;
+    /* same box as the message box (boxes.json): 12px in from the form on each side, 12px above the card's bottom edge, 59px tall */
+    margin: 0 4px 12px !important;
+    min-height: 59px;
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: stretch;
+    gap: 0; /* Discord keeps hidden zero-width children in here and each one added a gap: the text pill sat 26px off the bubble */
+}
+/* three bubbles like the message box: a round 56px megaphone bubble (the + bubble), the text pill, and a pill around Follow
+   (the GIF / sticker / emoji pill). Each carries the message box's glass */
+main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69),
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 {
     background: rgb(var(--hxh-pane) / 0.62) !important;
     backdrop-filter: blur(20px) saturate(1.6);
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
-    padding-inline: 20px 12px !important;
 }
-.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 { background: rgb(var(--hxh-pane) / 0.72) !important; }
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :is(*) { background: rgb(var(--hxh-pane) / 0.72) !important; }
+main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
+main[class*="chatContent_"] > form > .wrapper_ST_Y69::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    translate: 0 -50%;
+    pointer-events: none;
+}
+main[class*="chatContent_"] > form > .wrapper_ST_Y69::before { border-radius: 50%; }
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69) {
+    flex: 1;
+    min-width: 0;
+    display: flex !important;
+    align-items: center;
+    padding: 0 14px !important; /* text starts 14px into the pill, like the message box placeholder */
+    margin: 0 !important; /* Discord's own left margin (~16px) kept the pill 26px off the bubble; the message pill sits 8px off */
+    border-radius: 22px; /* the message pill's corners */
+    /* Discord gives the text box its own one-line height; stretch it to the bar's 59px so the pill isn't a thin strip */
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 59px;
+    box-sizing: border-box;
+}
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 {
+    align-self: center;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px !important;
+    margin-left: 8px !important;
+    border-radius: 28px;
+    box-sizing: border-box;
+}
+/* Discord indents the button inside its box (12px on the left only), which pushed Follow off-centre in the pill */
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 > * { margin: 0 !important; padding: 0 !important; }
+main[class*="chatContent_"] > form > .wrapper_ST_Y69::after {
+    background-color: var(--interactive-normal);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 11 18-5v12L3 14v-3z'/%3E%3Cpath d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/%3E%3C/svg%3E") center / 17px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 11 18-5v12L3 14v-3z'/%3E%3Cpath d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/%3E%3C/svg%3E") center / 17px no-repeat;
+}
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69) {
+    font-size: 14px !important;
+    line-height: 20px !important; /* 18px cut the "g" descender */
+    font-weight: 500 !important;
+    color: var(--text-default) !important;
+}
+/* the text inside has its own fixed one-line box that clips, which still shaved the "g": let it size to the 20px line */
+main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69) * {
+    line-height: 20px !important;
+    height: auto !important;
+    overflow: visible !important;
+}
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 button {
     border: 0 !important;
     border-radius: 999px !important;
     background: var(--hxh-accent) !important;
     color: var(--hxh-accent-ink) !important;
+    min-height: 32px;
+    padding-inline: 6px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: background-color .12s ease;
 }
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
     background: color-mix(in srgb, var(--hxh-accent) 86%, white) !important;
@@ -6201,6 +6295,10 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
     /* the buttons' pill lives on the box's ::after: Discord's box clips its contents (overflow + scrollbar gutter), which
        shaved the pill's right end flat. Anchored to the buttons, so it follows when buttons are hidden or added */
     main[class*="chatContent_"] > form [class*="channelTextArea_"] [class*="buttons_"] { anchor-name: --hxh-btns; }
+    /* no buttons (e.g. "You do not have permission to send messages"): no anchor, so the pill fell back to a thin sliver */
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(.buttons_2x8-Qn > *))::after { content: none !important; } /* the buttons box can be there but empty */
+    /* and with no buttons (no permission to send) there are no side bubbles, so the glass spans the whole box like the Follow bar */
+    main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(.buttons_2x8-Qn > *))::before { left: 0 !important; right: 0 !important; }
     main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl))::after {
         top: anchor(--hxh-btns top);
         bottom: anchor(--hxh-btns bottom);
@@ -6231,8 +6329,9 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
     border-radius: 10px !important;
     padding: 3px !important;
     border: 0 !important;
-    box-shadow: 0 0 0 .5px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(var(--hxh-ink) / .08), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(.06 * var(--hxh-sheen-k))),
-        0 8px 24px rgb(var(--hxh-shade) / calc(.4 * var(--hxh-shade-k))) !important;
+    /* calmer (2026-12-08): no hard black edge, a soft two-step shadow (close contact + wide haze) */
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / .07), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(.05 * var(--hxh-sheen-k))),
+        0 1px 2px rgb(var(--hxh-shade) / calc(.18 * var(--hxh-shade-k))), 0 6px 18px rgb(var(--hxh-shade) / calc(.2 * var(--hxh-shade-k))) !important;
 }
 li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] [class*="hoverBarButton_"] { border-radius: 6px !important; }
 
@@ -6241,7 +6340,9 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] [c
 [class*="tooltip_"][role="tooltip"] {
     padding: 4px 8px !important;
     border-radius: 6px !important;
-    box-shadow: 0 0 0 .5px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(var(--hxh-ink) / .1), 0 4px 12px rgb(var(--hxh-shade) / calc(.3 * var(--hxh-shade-k))) !important;
+    /* same colour and calm shadow as the message toolbar it labels */
+    background: color-mix(in srgb, rgb(var(--hxh-card)) 90%, rgb(var(--hxh-ink))) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / .07), 0 1px 2px rgb(var(--hxh-shade) / calc(.18 * var(--hxh-shade-k))), 0 6px 18px rgb(var(--hxh-shade) / calc(.2 * var(--hxh-shade-k))) !important;
 }
 [class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)) > :not([class*="caret_"]) { padding: 0 !important; }
 [class*="tooltip_"][role="tooltip"]:not(:has(.guildTooltipWrapper__-eZlF)),
@@ -6281,10 +6382,11 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] [c
         linear-gradient(var(--c), var(--c)) left top / var(--s) 100% no-repeat,
         linear-gradient(var(--c), var(--c)) right top / var(--s) 100% no-repeat;
 }
-:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] > form { z-index: 2; }
-/* the bottom fade under the message box ends where the card ends, not at the window edge */
-/* it's card-coloured and sits above the corner caps, so it painted the bottom corners square again: round it the same way */
-main[class*="chatContent_"] > form[class*="form_"]::after { bottom: var(--hxh-card-gap) !important; left: var(--hxh-card-side, 0px) !important; right: var(--hxh-card-side, 0px) !important; border-radius: 0 0 var(--hxh-card-rb, 0px) var(--hxh-card-rb, 0px); }
+/* the form ends where the card ends (margin = the gap under the card), so the message box / Follow bar keep their safe-zone
+   room inside the card instead of sitting 4px off its bottom edge */
+:is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] > form { z-index: 2; margin-bottom: var(--hxh-card-gap) !important; }
+/* the bottom fade under the message box: card-coloured and above the corner caps, so it's rounded like the card's corners */
+main[class*="chatContent_"] > form[class*="form_"]::after { bottom: 0 !important; left: var(--hxh-card-side, 0px) !important; right: var(--hxh-card-side, 0px) !important; border-radius: 0 0 var(--hxh-card-rb, 0px) var(--hxh-card-rb, 0px); }
 
 /* message toolbar: the card's colour (a step lighter so it lifts off the card) instead of the darker floating glass */
 li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
