@@ -2030,18 +2030,16 @@ li[id^="chat-messages-"] > [role="article"]:is([class*="mentioned_"])::after {
 }
 /* @mention / #channel chips: edgeless accent pills (radius and colour only: they are inline text) */
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive {
-    --hxh-mention: #5865f2; /* concept: blue chip, light blue text (2026-12-08) */
     border-radius: 999px !important;
-    --hxh-chip: color-mix(in srgb, var(--hxh-mention) 38%, transparent);
+    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 16%, transparent);
     background: var(--hxh-chip) !important;
     /* breathing room drawn with shadows, not padding: inline padding would re-wrap the measured text */
     box-shadow: 0 0 0 2px var(--hxh-chip);
-    color: color-mix(in srgb, var(--hxh-mention) 22%, white) !important;
+    color: color-mix(in srgb, var(--hxh-accent) 70%, white) !important;
     transition: background-color .12s ease, box-shadow .12s ease !important;
 }
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:is(:hover, [aria-expanded="true"]) {
-    --hxh-mention: #5865f2;
-    --hxh-chip: color-mix(in srgb, var(--hxh-mention) 55%, transparent);
+    --hxh-chip: color-mix(in srgb, var(--hxh-accent) 28%, transparent);
     text-decoration: none !important;
 }
 li[id^="chat-messages-"] :is(.mention, .channelMention).interactive:focus-visible { outline: 2px solid var(--hxh-accent); outline-offset: 1px; }
@@ -3859,7 +3857,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     inset: -1px;
     z-index: -1;
     border-radius: inherit;
-    background: rgb(var(--hxh-pane) / 0.66);
+    background: rgb(var(--hxh-card) / 0.9); /* the chat card's grey (2026-12-08), was the darker floating pane */
     backdrop-filter: blur(24px) saturate(1.5);
     border: 1px solid rgb(var(--hxh-ink) / 0.08);
     box-shadow: 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k)));
@@ -4721,21 +4719,25 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    Rotated list: "bottom" = screen right, "top" = screen left */
 @property --hxh-bar-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes hxh-bar-l { to { --hxh-bar-l: 24px; } }
+/* the right end mirrors the left (user, 2026-12-08): a plain 24px fade that shrinks to nothing over the last 24px of scrolling, so at the very end the last icon is crisp and there's no
+   faded empty strip after it (2026-12-08, macbar.json: 60px padding + the 72px fade left ~75 screen px of nothing) */
+@property --hxh-bar-r { syntax: "<length>"; inherits: false; initial-value: 24px; }
+@keyframes hxh-bar-r { to { --hxh-bar-r: 0px; } }
 [data-list-id="guildsnav"] {
     timeline-scope: --hxh-bar;
-    --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px, #000 calc(68px + var(--hxh-bar-l)), #000 calc(100% - 72px), rgba(0, 0, 0, 0.75) calc(100% - 48px), rgba(0, 0, 0, 0.3) calc(100% - 22px), transparent 100%);
+    --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px, #000 calc(68px + var(--hxh-bar-l)), #000 calc(100% - var(--hxh-bar-r)), transparent 100%);
     -webkit-mask: var(--hxh-bar-mask);
     mask: var(--hxh-bar-mask);
-    animation: hxh-bar-l linear both;
-    animation-timeline: --hxh-bar;
-    animation-range: 0px 24px;
+    animation: hxh-bar-l linear both, hxh-bar-r linear both;
+    animation-timeline: --hxh-bar, --hxh-bar;
+    animation-range: 0px 24px, calc(100% - 24px) 100%;
 }
 [data-list-id="guildsnav"] > [class*="scroller_"] { scroll-timeline: --hxh-bar block; }
 [data-list-id="guildsnav"] > [class*="scroller_"] {
     position: static !important;
     margin-top: 68px !important;
     padding-top: 0 !important;
-    padding-bottom: 60px !important; /* room at the right end so the last servers scroll clear of the NEW pill (serverbar2.json) */
+    padding-bottom: 12px !important; /* was 60px to clear the NEW pill; at the very end nothing is below, so the pill is gone there */
 }
 [data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"]) {
     position: absolute !important;
@@ -6438,6 +6440,10 @@ form [class*="channelTextArea_"] :is([class*="buttons_"], [class*="attachWrapper
 .popout_R0WNX5 .hero_R0WNX5 { background: rgb(var(--hxh-bubble)) !important; border-radius: 12px !important; }
 .popout_R0WNX5 .hero_R0WNX5 button { border-radius: 10px !important; }
 
+/* Mac: Inbox + help sat on the bar's centre line, 10px above the account pill and the icons (which drop by --hxh-mac-room under
+   the traffic lights; macbar.json): lower them by the same half-room so all three line up */
+.platform-osx :is([class^="base_"], [class*=" base_"]) > [class*="bar_"] [class*="trailing_"] { translate: 0 calc(var(--hxh-mac-room) / 2 - 1px); }
+
 /* the + bubble: Discord's box clips its contents, which shaved the circle's left edge. Like the right pill, it's drawn outside
    that box now: on the form's ::before, centred on the + button by anchor */
 form [class*="channelTextArea_"] [class*="attachButton_"] { anchor-name: --hxh-plus; }
@@ -6464,8 +6470,6 @@ main[class*="chatContent_"] > form[class*="form_"]::after { z-index: -2; }
 :is([class^="chat_"], [class*=" chat_"]) main[class*="chatContent_"] > form { margin-right: 10px !important; }
 /* message box text + placeholder a touch bigger (16 -> 17px; the concept's box text reads larger) */
 form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_"]) { font-size: 17px !important; }
-/* light: the near-white mention text would vanish on the pale chip; a deep blue keeps 4.5:1 */
-.theme-light li[id^="chat-messages-"] :is(.mention, .channelMention).interactive { color: #2f3aa8 !important; --hxh-chip: color-mix(in srgb, #5865f2 18%, transparent); }
 
 /* ==== light theme: token values when Discord is set to Light ====
    Text on the light glass stays at 4.5:1 or more even with a dark image behind the blur. */
