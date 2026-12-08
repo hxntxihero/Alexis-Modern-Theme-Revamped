@@ -5949,11 +5949,17 @@ html, body { background: transparent !important; }
     pointer-events: none;
 }
 
-/* Light theme: match the server name and channel list column to the channel header's solid base. */
+/* Light theme: match the full channel sidebar (server name, channel categories and rows) to the channel header. */
 .theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]),
 .theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]),
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav,
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > :is([class*="scrollerBase_"], [class*="scroller_"]),
 .theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > :is(header:first-child, div:first-child:not([class*="scroller"])) {
     background: rgb(var(--hxh-base)) !important;
+}
+.theme-light :is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header_"]:not([class*="hasBanner_"]) {
+    border-top: 0 !important;
+    box-shadow: none !important;
 }
 
 /* ==== chat card (item 18b, card.json): one flat base colour for the bar, channel list, header row and member list; the chat
