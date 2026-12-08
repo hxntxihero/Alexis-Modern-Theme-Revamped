@@ -5957,6 +5957,9 @@ html, body { background: transparent !important; }
 .theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > :is(header:first-child, div:first-child:not([class*="scroller"])) {
     background: rgb(var(--hxh-base)) !important;
 }
+.theme-light :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"]) > :is([class^="sidebarList_"], [class*=" sidebarList_"]) {
+    border-top: 0 !important;
+}
 .theme-light :is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header_"]:not([class*="hasBanner_"]) {
     border-top: 0 !important;
     box-shadow: none !important;
