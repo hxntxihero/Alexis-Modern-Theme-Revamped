@@ -43,6 +43,7 @@
     /* dock (bottom left) */
     --hxh-dock-stack: joined;       /* in-call stack (activity card, voice panel, Spotify player). joined = corners tighten where they meet, one island; separate = each its own rounded card (joined) */
     --hxh-safe-zone: 12px;          /* breathing room: gap under and beside the message box (chat + threads), dock lift, DM list side gutters (12px) */
+    --hxh-account-status: off;      /* account pill in the top bar. on = status / activity under your name, off = name only (off) */
 
     /* chat and members */
     --hxh-typing-dots: discord;     /* typing indicator. discord = stock bounce, alexis = the original theme's small white dots breathing together (discord) */
@@ -1085,8 +1086,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* ==== 2026 layout fixes (verified against a live DOM dump, Discord stable 1.0.9271, Visual Refresh) ==== */
 :root {
-    /* width of Discord's own title-bar icons (inbox, help) + window buttons, kept clear on the right */
-    --hxh-topbar-trailing: 236px;
+    /* width of Discord's own title-bar icons (inbox; help and the divider are hidden) + window buttons, kept clear on the right */
+    --hxh-topbar-trailing: 191px;
     --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + (var(--username-button-padding) * 2));
     --hxh-blur: blur(20px) saturate(1.3);
     /* .app-focused no longer exists on modern Discord, so the original blur vars never switched on */
@@ -1144,9 +1145,9 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 
 /* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
-   The right side holds only inbox + help (60px, 12px from the edge), no window buttons. */
+   The right side holds only inbox (help is hidden; 24px, 12px from the edge), no window buttons. */
 :root.platform-osx {
-    --hxh-topbar-trailing: 72px;
+    --hxh-topbar-trailing: 36px;
     --hxh-mac-room: 22px;
 }
 :root.platform-osx {
@@ -1250,7 +1251,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* ==== polish pass ==== */
 :root {
     --hxh-user-button-height: 38px;
-    --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + 3px + 14px);
+    --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + 3px + 14px + 22px); /* + caret and its gap */
 }
 
 /* glass top bar (server list row). Blur is visible wherever content sits behind it, e.g. Nitro app gradients */
@@ -1288,6 +1289,73 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     justify-content: center;
     line-height: 1.15;
 }
+
+/* item 18d (pill.json): caret at the pill's end, like the concept */
+:is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"])::after {
+    content: "";
+    position: static;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    border: 0;
+    background: rgb(var(--hxh-ink) / 0.6);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color .15s ease;
+}
+:is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]):hover::after { background: rgb(var(--hxh-ink) / 0.9); }
+
+@container style(--hxh-account-status: off) {
+    :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]) [class*="panelSubtextContainer_"] { display: none !important; }
+}
+
+/* Help (?) in the top bar hidden: rarely used, the concept has only the pill + bell (trailing.json; matched by its link, so any language) */
+[class*="trailing_"] > a[href="https://support.discord.com"] { display: none !important; }
+
+/* window buttons (winbtn.json): no divider (Discord's ::before border), hover = a soft rounded well instead of a square block.
+   Instant in, fades out (DM row recipe); close keeps Discord's red. Glyphs and the 45px hit areas stay */
+[class*="trailing_"] > [class*="winButtons_"]::before { content: none !important; }
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButton_"] { position: relative; isolation: isolate; background: transparent !important; }
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButton_"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 4px;
+    z-index: -1;
+    border-radius: 10px;
+    background: rgb(var(--hxh-ink) / 0.08);
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButton_"]:is(:hover, :focus-visible)::before { opacity: 1; transition-duration: 0s; }
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButton_"]:active::before { background: rgb(var(--hxh-ink) / 0.13); }
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButtonClose_"]::before { background: rgb(210, 45, 57); }
+[class*="trailing_"] > [class*="winButtons_"] > [class*="winButtonClose_"]:active::before { background: rgb(180, 36, 47); }
+@media (prefers-reduced-motion: reduce) {
+    [class*="trailing_"] > [class*="winButtons_"] > [class*="winButton_"]::before { transition: none; }
+}
+
+/* Inbox = round glass bell, same height and glass as the pill. The glass sits on ::before so the bar's layout doesn't move.
+   shortcut: matched by its English label, re-check if another language is used */
+[class*="trailing_"] [aria-label="Inbox"] { isolation: isolate; background: transparent !important; }
+[class*="trailing_"] [aria-label="Inbox"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: var(--hxh-user-button-height);
+    height: var(--hxh-user-button-height);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: rgb(var(--hxh-ink) / 0.05);
+    border: 1px solid var(--hxh-glass-border);
+    box-sizing: border-box;
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
+    transition: background-color .15s ease;
+}
+[class*="trailing_"] [aria-label="Inbox"]:hover::before { background: rgb(var(--hxh-ink) / 0.09); }
 
 /* channel list: breathing room on the left so unread dots aren't cut off */
 #channels {
