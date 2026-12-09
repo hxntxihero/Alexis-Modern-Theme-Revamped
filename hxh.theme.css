@@ -1936,39 +1936,56 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     display: none !important;
 }
 
-/* one 32px pill above the icon, sized by scaleX only (GPU, no layout): unread 8px, hover 20px, current 32px.
-   It grows with a small spring and shrinks a bit faster. No glow, so it stays sharp inside the rotated list */
+/* one rounded dash under the icons (like the concept; above them it ran into the Mac title area). 3px tall, 9px down, so in an
+   open folder it sits just past the tray's edge on the same line as the others (servermark.json: icons 12-62, tray 7-67, bar 74).
+   Length is a clip-path inset, not scaleX: scaling squashed the round ends into a square block. Unread 10px, hover 16px,
+   current 24px in the accent; it grows with a small spring and shrinks a bit faster */
 [data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq)::before {
     content: "";
     position: absolute;
-    top: -8px;
+    bottom: -9px;
     left: 0;
     right: 0;
-    width: 32px;
-    height: 4px;
+    width: 24px;
+    height: 3px;
     margin: 0 auto;
-    border-radius: 0 0 4px 4px;
-    background: rgb(var(--hxh-ink));
-    transform: scaleX(0);
+    border-radius: 1.5px;
+    background: rgb(var(--hxh-ink) / 0.9);
+    clip-path: inset(0 12px round 1.5px);
     opacity: 0;
-    transition: transform .2s cubic-bezier(.4, 0, .2, 1), opacity .16s ease;
+    transition: clip-path .2s cubic-bezier(.4, 0, .2, 1), opacity .16s ease, background-color .2s ease;
     pointer-events: none;
     z-index: 2;
 }
 [data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq > .visible__o8_Xq)::before {
-    transform: scaleX(.25);
+    clip-path: inset(0 7px round 1.5px);
     opacity: 1;
-    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease;
+    transition: clip-path .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease, background-color .2s ease;
 }
 [data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq):hover::before {
-    transform: scaleX(.625);
+    clip-path: inset(0 4px round 1.5px);
     opacity: 1;
-    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease;
+    transition: clip-path .34s cubic-bezier(.34, 1.56, .64, 1), opacity .16s ease, background-color .2s ease;
 }
 [data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq > .selected__o8_Xq)::before {
-    transform: none;
+    clip-path: inset(0 0 round 1.5px);
     opacity: 1;
+    background: var(--hxh-accent); /* current server/DMs in the accent, unread and hover stay ink */
 }
+@media (prefers-reduced-motion: reduce) {
+    [data-list-id="guildsnav"] :is([class^="listItem_"], [class*=" listItem_"]):has(> .overlay__o8_Xq)::before { transition: none !important; }
+}
+/* Home (DMs) button: Discord fills it with brand blurple (rgb 88 101 242) on hover and while DMs are open (home.json);
+   the accent instead, with the accent's ink so the logo stays readable on a near-white accent */
+[data-list-id="guildsnav"] [class*="listItem_"]:has([data-list-item-id="guildsnav___home"]):hover [class*="childWrapper_"],
+[data-list-id="guildsnav"] [class*="listItem_"]:has([data-list-item-id="guildsnav___home"]):has(> .overlay__o8_Xq > .selected__o8_Xq) [class*="childWrapper_"] {
+    background-color: var(--hxh-accent) !important;
+    color: var(--hxh-accent-ink) !important;
+}
+/* the box lives inside an SVG foreignObject with Discord's shape mask, so every frame of a colour fade repaints the whole
+   masked icon on the CPU and stutters. The fill switches at once instead; Discord's small scale bounce stays */
+[data-list-id="guildsnav"] [class*="listItem_"]:has([data-list-item-id="guildsnav___home"]) [class*="childWrapper_"] { transition: scale .15s ease-out !important; }
+[data-list-id="guildsnav"] [class*="listItem_"]:has([data-list-item-id="guildsnav___home"]) .wrapper_JJ-hgR { transition: none !important; }
 
 /* ==== chat part 3 (chat.json + chat2.json): embeds, inline code, code blocks, quotes, spoilers.
    The list is measured: colour, radius, shadow and opacity only; every border keeps Discord's width ==== */
@@ -6646,6 +6663,11 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 }
 .theme-light .statusPopover_yDAPhH { background-color: rgb(var(--hxh-pane) / 0.92) !important; }
 .theme-light [class*="menu_"][role="menu"]::before { background: rgb(var(--hxh-pane) / 0.86); }
+/* message toolbar = the same glass as the menu it opens (it was the card grey + ink, a darker grey than the white menu) */
+.theme-light li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
+    background: rgb(var(--hxh-pane) / 0.86) !important;
+    backdrop-filter: blur(24px) saturate(1.5) !important;
+}
 .theme-light [class*="tooltip_"][role="tooltip"] { background: rgb(var(--hxh-pane) / 0.96) !important; }
 .theme-light [class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"]:not([class*="focused_"]),
 .theme-light [class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"]:not([class*="focused_"]) > * { color: var(--text-normal) !important; }
