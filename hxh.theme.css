@@ -1775,6 +1775,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* skeleton previews in the panel and the preview's pill-shaped selects */
 .editingPanel_s3DB6Y [class*="profilePreviewContainer_"] { background: rgb(var(--hxh-ink) / 0.06) !important; border-radius: 8px !important; box-shadow: none !important; }
 .user-profile-modal-v2 .selectButtonPill_C3qxaU { border-radius: 999px !important; }
+/* section titles (edit-titles.json): h3.labelHeading_ and a body-xs subtitle inside label_; the card-title recipe (semibold, ink, no caps) */
+.editingPanel_s3DB6Y .labelHeading_Z5MOb { font-size: 14px; font-weight: 600; letter-spacing: .1px; color: rgb(var(--hxh-ink) / 0.92) !important; margin-bottom: 2px; }
+.editingPanel_s3DB6Y .label_Z5MObs > [class*="body-xs"] { color: rgb(var(--hxh-ink) / 0.55) !important; }
+.editingPanel_s3DB6Y .selectButtonLabel_VrghH6 { font-weight: 600; }
 .user-profile-modal-v2 .container_y4ZEM5 { flex: 1 1 auto; min-width: 0; }
 
 /* 2. cards: the Active Now card recipe (one tinted surface, one hairline, the dock's shadow, a top highlight).
