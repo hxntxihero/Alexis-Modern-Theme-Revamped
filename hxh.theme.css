@@ -1597,6 +1597,11 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* less dead space at the sides: tighter window padding, the right column takes the freed width */
 .user-profile-modal-v2 [class*="profileContentInner_"] { padding-left: 24px !important; padding-right: 12px !important; }
 .user-profile-modal-v2 [class*="profileContentColumns_"] { flex: 1 1 auto; min-width: 0; }
+/* short windows (13" Mac, 720px tall, profile-mac-new.json): Discord's "fullscreen" mode stretches the full profile from the
+   window's top to its bottom and pads the content 144px down, an empty band. Keep it a floating window like on tall screens
+   (Discord's -24px margin cancelled, so the layer's 24px gaps show) with a normal top inset */
+[class*="fullscreenOnM"]:has(.user-profile-modal-v2) { margin: 0 !important; }
+[class*="fullscreenOnM"] .user-profile-modal-v2 [class*="profileContentInner_"] { padding-top: 40px !important; }
 .user-profile-modal-v2 .container_y4ZEM5 { flex: 1 1 auto; min-width: 0; }
 
 /* 2. cards: the Active Now card recipe (one tinted surface, one hairline, the dock's shadow, a top highlight).
@@ -6091,6 +6096,8 @@ form [class*="channelTextArea_"] .upload_JyxBSo .wrapper_Z0MHyc {
 }
 /* Discord's 16px fade at the bottom of the message list ends in the base colour, a dark stripe on the card (shade2.json) */
 :is([class^="chat_"], [class*=" chat_"]) [class*="chatGradient_"] { background: linear-gradient(transparent, rgb(var(--hxh-card))) !important; }
+/* and the one under the message box (typing-fade.json): it ended in the base colour, a dark band behind the bubbles */
+:is([class^="chat_"], [class*=" chat_"]) [class*="chatTypingGradient"] { background: none !important; opacity: 0 !important; } /* AtBottom_ and NotAtBottom_ (scrolled up while someone types, scroll-fade.json) */ /* our chatGradient_ recolour above never reached it */
 /* divider lines: header row, channel-list header, member list edge */
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section,
 :is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header_"],
