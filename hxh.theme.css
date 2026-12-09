@@ -1573,14 +1573,16 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* ---- full profile window (profile-full.json): the settings-screen glass, light card wells, accent tabs ---- */
 /* 1. glass window; the left column is a faint lighter area instead of a solid slab */
 .user-profile-modal-v2 {
-    background: rgba(14, 14, 16, 0.6) !important;
-    backdrop-filter: blur(24px) saturate(1.5) !important;
+    anchor-name: --hxh-fp;
+    background: rgb(var(--hxh-base) / 0.86) !important; /* the window base grey (2026-12-09); dense enough that a 16px blur reads the same as 24px */
+    backdrop-filter: blur(16px) !important;
+    border-radius: 20px !important;
     border-color: rgb(var(--hxh-ink) / 0.09) !important;
     box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))) !important;
 }
 .user-profile-modal-v2 > [class*="inner_"] { background: transparent !important; }
 .user-profile-modal-v2 main[class*="profile_"] {
-    background: rgb(var(--hxh-ink) / 0.03) !important;
+    background: rgb(var(--hxh-card) / 0.7) !important;
     box-shadow: inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
 }
 
@@ -1601,7 +1603,13 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
    window's top to its bottom and pads the content 144px down, an empty band. Keep it a floating window like on tall screens
    (Discord's -24px margin cancelled, so the layer's 24px gaps show) with a normal top inset */
 [class*="fullscreenOnM"]:has(.user-profile-modal-v2) { margin: 0 !important; }
-[class*="fullscreenOnM"] .user-profile-modal-v2 [class*="profileContentInner_"] { padding-top: 40px !important; }
+[class*="fullscreenOnM"] .user-profile-modal-v2 [class*="profileContentInner_"] { padding-top: 24px !important; }
+/* Discord sizes the window to the full screen height (720) inside a 672px slot, so it ran off the bottom: fit it to the slot
+   (layer has 24px padding top and bottom), round it like the tall-screen window, and put the close button in its corner */
+[class*="fullscreenOnM"] .layoutContainer_s3DB6Y { height: calc(100vh - 48px) !important; }
+[class*="fullscreenOnM"] .user-profile-modal-v2 { height: 100% !important; min-height: 0 !important; overflow: hidden; }
+/* the button lives outside the window, so pin it to the window's corner (anchor) instead of guessing offsets */
+.layoutContainer_s3DB6Y .modalHeaderButtons_ZhNJfE { position-anchor: --hxh-fp; top: calc(anchor(--hxh-fp-tabs center) - 25px) !important; /* level with the tab pills (scroller padding is symmetric) */ right: calc(anchor(right) + 16px) !important; bottom: auto !important; left: auto !important; }
 .user-profile-modal-v2 .container_y4ZEM5 { flex: 1 1 auto; min-width: 0; }
 
 /* 2. cards: the Active Now card recipe (one tinted surface, one hairline, the dock's shadow, a top highlight).
@@ -1611,7 +1619,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))), rgb(var(--hxh-sheen) / calc(0.025 * var(--hxh-sheen-k)))) !important;
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.04 * var(--hxh-sheen-k))), transparent), rgb(var(--hxh-card) / 0.7) !important;
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 16px !important;
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -1628,15 +1636,15 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     opacity: 0;
     transition: opacity .25s ease;
 }
-.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after { z-index: -1; box-shadow: 0 14px 30px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))); }
-.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before { z-index: 2; box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.13); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::after { z-index: -1; box-shadow: 0 8px 14px -8px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))); }
+.user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed)::before { z-index: 2; box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1); }
 .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::before,
 .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed):hover::after { opacity: 1; }
 .user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):hover { translate: 0 round(-2px, var(--hxh-dpx)); }
 .user-profile-modal-v2 :is(.card_Bu4Al8, .card_K8U7Ed):active { translate: 0 0; }
 
 /* 3. tabs: the Friends page pills; the open tab is an accent pill whose fill pops in under the text (text never scales) */
-.user-profile-modal-v2 [class*="tabListScroller_"] { /* room for the pills: padding grows, margin shrinks by the same amount */
+.user-profile-modal-v2 [class*="tabListScroller_"] { anchor-name: --hxh-fp-tabs; /* room for the pills: padding grows, margin shrinks by the same amount */
     padding-top: 8px !important;
     padding-bottom: 8px !important;
     padding-left: 14px !important;
@@ -1685,6 +1693,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 :is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:hover { background: rgb(var(--hxh-ink) / 0.11) !important; }
 :is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"]:active { background: rgb(var(--hxh-ink) / 0.15) !important; }
+/* the window's close button: the settings close motion (red + quarter turn on hover) */
+[class*="modalHeaderButtons_"] button[class*="secondary_"] { transition: background-color .15s ease, color .15s ease, transform .2s ease; }
+[class*="modalHeaderButtons_"] button[class*="secondary_"]:hover { background-color: rgba(237, 66, 69, 0.9) !important; color: #fff !important; transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { [class*="modalHeaderButtons_"] button[class*="secondary_"]:hover { transform: none; } }
 .user-profile-modal-v2 [class*="profileButtons_"] button > *,
 :is(.user-profile-modal-v2, [class*="modalHeaderButtons_"]) button[class*="secondary_"] > * { border-radius: inherit !important; }
 .user-profile-modal-v2 button:is([class*="primary_"], [class*="secondary_"]):focus-visible,
