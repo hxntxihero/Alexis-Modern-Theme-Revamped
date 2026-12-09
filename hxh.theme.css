@@ -6329,6 +6329,20 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
     }
     /* typing line starts over the message pill, not over the + */
     main[class*="chatContent_"] > form > .typing_U9Tvvz { padding-left: 64px !important; }
+    /* in three-bubble mode the typing line spans only the message pill (it ran from the form edge, so the dots poked out of
+       the pill's left end) and starts where the text starts; the grown pill keeps the side bubbles' 28px corners */
+    main[class*="chatContent_"] > form:has(.buttons_2x8-Qn > *):not(:has(.stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) > .typing_U9Tvvz {
+        left: calc(anchor(--hxh-ta left) - 14px) !important;
+        right: calc(anchor(--hxh-ta right) - 8px) !important;
+        padding-inline: 14px !important;
+        top: -24px !important; /* 4px lower than the 28px band, so it sits centred between the pill top and the text */
+    }
+    main[class*="chatContent_"] > form:has(> .typing_U9Tvvz .text_U9Tvvz):has(.buttons_2x8-Qn > *):not(:has(.stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="channelTextArea_"]::before { border-radius: 28px; }
+    /* Discord's 24px gap between dots and text (typing-gap.json) read as the avatar drifting away */
+    main[class*="chatContent_"] > form > .typing_U9Tvvz .text_U9Tvvz { margin-left: 10px !important; }
+    /* quieter text, name a step brighter */
+    main[class*="chatContent_"] > form > .typing_U9Tvvz .text_U9Tvvz { font-size: 12px !important; color: rgb(var(--hxh-ink) / .55) !important; }
+    main[class*="chatContent_"] > form > .typing_U9Tvvz .text_U9Tvvz strong { color: rgb(var(--hxh-ink) / .85) !important; font-weight: 600 !important; }
 }
 @container style(--hxh-composer-glass: on) {
     .theme-light main[class*="chatContent_"] > form [class*="channelTextArea_"]:not(:has(> .stackedBars_2x8-Qn, .channelAttachmentArea_iH8bsl)) [class*="attachWrapper_"]::before,
@@ -6561,7 +6575,7 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
    whatever is left in the gap under the pill. Only margins/padding at the ends, nothing animates. */
 @container style(--hxh-composer-glass: on) {
     main[class*="chatContent_"] > form[class*="form_"] { margin-top: calc(-1 * (var(--hxh-safe-zone) + 60px)) !important; }
-    main[class*="chatContent_"] [data-list-id="chat-messages"] { padding-bottom: calc(var(--hxh-safe-zone) + 44px) !important; }
+    main[class*="chatContent_"] [data-list-id="chat-messages"] { padding-bottom: calc(var(--hxh-safe-zone) + 60px) !important; } /* +16px so the last message clears the pill when it grows for the typing line */
     main[class*="chatContent_"] > form[class*="form_"]::before { content: none !important; }
     /* Jump To Present sits on the list's bottom edge (28px, jumpbar.json): lift it by the same room so it clears the box */
     main[class*="chatContent_"] [class*="jumpToPresentBar_"] { bottom: calc(28px + var(--hxh-safe-zone) + 44px) !important; }
