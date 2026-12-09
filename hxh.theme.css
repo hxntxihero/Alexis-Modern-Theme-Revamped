@@ -2554,7 +2554,18 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     text-transform: uppercase;
     color: var(--text-muted) !important;
 }
-:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="membersGroupHeader_"] > span:last-of-type { opacity: .55; }
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="membersGroupHeader_"] > span:last-of-type { opacity: 1; font-weight: 700; } /* the count matches its label's colour, a step bolder */
+
+/* item 18f (members.json): names a step bigger and semibold, like the concept. Colour and size only: the row is a fixed 42px
+   in a virtual list and the name box keeps its 20px line, so nothing is re-measured */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="nameAndDecorators_"] > [class*="name_"] {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+}
+/* offline names stay one step lighter so online ones lead */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"][class*="offline_"] [class*="nameAndDecorators_"] > [class*="name_"] { font-weight: 500; }
 
 /* server tags and APP badges: small hairline glass chips instead of grey / blurple blocks */
 :is([class^="membersWrap_"], [class*=" membersWrap_"]) [class*="member_"][role="listitem"] [class*="clanTag_"] {
@@ -6380,10 +6391,10 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
 
 /* member group labels ("ADMIN — 1"): crisper small caps, even-width numbers, a touch more air (macOS sidebar style) */
 :is([class^="membersWrap_"], [class*=" membersWrap_"]) h2[class*="membersGroup_"] {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+    font-family: var(--font-primary) !important; /* the names' own font (a different stack made the label and its number look foreign) */
     font-size: 11px !important;
-    font-weight: 650 !important;
-    letter-spacing: .07em !important;
+    font-weight: 700 !important; /* label and count share one weight; the colour and size keep them quieter than the names */
+    letter-spacing: .08em !important;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
 }
