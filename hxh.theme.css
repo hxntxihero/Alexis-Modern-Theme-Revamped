@@ -7027,3 +7027,9 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 }
 .guildTooltipWrapper__-eZlF .row__-eZlF:has(> .activityIcon__-eZlF) { margin-top: 7px; align-items: center; }
 .guildTooltipWrapper__-eZlF .activityIcon__-eZlF { width: 16px; height: 16px; margin-right: 8px; }
+
+/* dock voice panel: the morphed-in buttons kept Discord's dark icon colour on hover (dark on the lighter circle). Ink at rest, full ink on hover */
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] :is(button, button svg) { color: rgb(var(--hxh-ink) / 0.85) !important; }
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover :is(svg, svg path) { color: rgb(var(--hxh-ink)) !important; }
+/* signal icon on the left of the voice panel: no dark square behind it (Discord's own hover/focus fill) */
+section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="clickablePing_"] { background: none !important; box-shadow: none !important; }
