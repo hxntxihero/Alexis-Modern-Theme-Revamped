@@ -2438,7 +2438,7 @@ li[id^="chat-messages-"] [class*="operations_"] a { color: var(--hxh-accent) !im
 [class*="channelTextArea_"] [class*="autocomplete_"] [class*="divider_"]::after { background-color: var(--hxh-glass-border) !important; }
 /* slash commands: the app rail and sticky category headers lose their solid slabs */
 [class*="channelTextArea_"] [class*="autocomplete_"] [class*="rail_"] { background: rgb(var(--hxh-ink) / 0.025) !important; box-shadow: inset -1px 0 0 var(--hxh-glass-border); }
-[class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"] { background: rgba(20, 20, 22, 0.82) !important; backdrop-filter: blur(12px); }
+[class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"], [class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"]::after { background: rgba(20, 20, 22, 0.3) !important; backdrop-filter: none !important; } /* the menu is a backdrop root: a blur on the header only sees the menu rows, never the page, so it read as a solid slab */
 [class*="channelTextArea_"] [class*="autocomplete_"] [class*="rail_"] [class*="selectable_"] { border-radius: 10px !important; }
 @media (prefers-reduced-motion: reduce) { [class*="channelTextArea_"] [class*="autocomplete_"] { transition: none; } }
 
@@ -6706,7 +6706,7 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 }
 
 /* chat (light): hover/press tints of the jump bars, code copy button, slash-menu headers, muted bar text */
-.theme-light [class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"] { background: rgb(var(--hxh-pane) / 0.86) !important; }
+.theme-light [class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"], .theme-light [class*="channelTextArea_"] [class*="autocomplete_"] [class*="categoryHeader_"]::after { background: rgb(var(--hxh-pane) / 0.3) !important; }
 .theme-light li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]) { background: rgb(var(--hxh-pane) / 0.8) !important; }
 .theme-light li[id^="chat-messages-"] [class*="codeActions_"] :is(button, [role="button"]):hover { background: rgb(236 236 240 / 0.92) !important; }
 .theme-light :is([class*="newMessagesBar_"], [class*="jumpToPresentBar_"]):is(:hover, :focus-within)::before { background-color: rgb(238 238 242 / 0.9) !important; }
