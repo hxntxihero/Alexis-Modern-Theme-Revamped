@@ -33,7 +33,7 @@ Change a value, save, then Ctrl+R.
 | `--server-outer-margin` | length | `14px` | space around the server icons |
 | `--server-spacing` | length | `10px` | space between server icons |
 | `--username-button-width` | length | `128px` | width of the account button; fit it to your name |
-| `--hxh-banner` | `native` / `ambient` | `native` | server banner style |
+| `--hxh-banner` | `card` / `native` / `ambient` | `card` | server banner style: a rounded card under the server name, Discord's own banner, or a blurred colour wash |
 | `--hxh-banner-fade` | length | `48px` | fade at the bottom of the banner |
 | `--hxh-category-align` | `left` / `center` | `left` | channel category labels |
 | `--hxh-voice-hover` | `icon` / `mark` / `both` / `stock` | `both` | hover hint on voice channels |

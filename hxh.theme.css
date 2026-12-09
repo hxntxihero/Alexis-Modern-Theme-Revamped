@@ -34,7 +34,7 @@
     --username-button-right-margin: 12px; /* gap between the button and the window controls (12px) */
 
     /* channel list */
-    --hxh-banner: native;           /* server banner. native = Discord's banner, polished; ambient = blurred colour wash behind the server name (native) */
+    --hxh-banner: card;             /* server banner. card = a rounded card under the server name, native = Discord's banner, polished; ambient = blurred colour wash behind the server name (card) */
     --hxh-banner-fade: 48px;        /* native banner: height of the fade at its bottom (48px) */
     --hxh-category-align: left;     /* category labels. left | center (left) */
     --hxh-voice-hover: both;        /* hovering a voice channel. icon = speaker turns into a green join icon, mark = thin green bar on the left, both = icon + mark, stock = nothing extra (both) */
@@ -3157,6 +3157,53 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     pointer-events: none;
 }
 
+/* ---- card (item 18e, banner-settings2.json): the server name sits on the base in the header row, the banner is a rounded card
+   under it. Discord's box is absolute at the header's top (360 x 130, 49px header), so margins + height carve the card out of
+   it: 57px down (clear of the header + 8), 12px in from each side, 104px tall like the concept (the list is pushed down to match). Position stays
+   Discord's (its scroll collapse moves it by transform), only the look changes ---- */
+@container style(--hxh-banner: card) {
+    [class*="animatedContainer_"] {
+        margin: 57px 12px 0;
+        width: calc(100% - 24px);
+        height: 140px !important;
+        border-radius: 16px;
+        -webkit-mask-image: none;
+        mask-image: none;
+        box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k)));
+    }
+    /* a hairline edge and a soft shade at the bottom replace the old top shade behind the name */
+    [class*="animatedContainer_"]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        height: auto;
+        border-radius: inherit;
+        background: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.22));
+        box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.1);
+        pointer-events: none;
+    }
+    /* the name and invite button are plain header items again, not chips over the image */
+    [class*="hasBanner_"] [class*="guildDropdown_"],
+    [class*="hasBanner_"] [class*="inviteButton_"] {
+        background: transparent !important;
+        backdrop-filter: none;
+        border-color: transparent;
+    }
+    [class*="hasBanner_"] [class*="guildDropdown_"]:hover,
+    [class*="hasBanner_"] [class*="inviteButton_"]:hover { background: rgb(var(--hxh-ink) / 0.08) !important; }
+    /* Discord forces the name white over a banner (bannercard.json); on the base it needs the normal text colour */
+    [class*="hasBanner_"] [class*="headerContent_"][class*="primaryInfo_"],
+    [class*="hasBanner_"] [class*="headerContent_"][class*="primaryInfo_"] [class*="name_"] { color: rgb(var(--hxh-ink)) !important; text-shadow: none; }
+    /* Discord reserves only 81px under the header for the banner; the card is 140px, so the list starts 74px lower
+       (padding on the scroller, outside the list's own rows) */
+    .container_H5ozaj:has(> .hasBanner_XH4OpX) > [class*="scroller_"] { padding-top: 74px; }
+    /* Discord collapses the banner when the list is scrolled (it drops bannerVisible_); the card fades away with it */
+    [class*="hasBanner_"]:not([class*="bannerVisible_"]) [class*="animatedContainer_"] { opacity: 0; }
+    [class*="animatedContainer_"] { transition: opacity .2s ease; }
+    /* the channel list's scroller paints later and (in light) opaque, so it covered the card: lift the card above it */
+    [class*="animatedContainer_"] { z-index: 3; }
+}
+
 /* ---- ambient: the banner becomes a soft blurred colour wash behind the server name ---- */
 @container style(--hxh-banner: ambient) {
     [class*="animatedContainer_"] {
@@ -3580,8 +3627,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ==== settings screen ====
    perf: one blur layer (the window), no :has() on body, animations on transform/opacity only */
 [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) {
-    background: rgba(14, 14, 16, 0.6) !important;
-    backdrop-filter: blur(24px) saturate(1.5) !important;
+    background: rgb(var(--hxh-base) / 0.86) !important; /* the window base grey, as in the full profile (2026-12-09) */
+    backdrop-filter: blur(16px) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.09);
     border-radius: 20px !important;
     box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))) !important;
@@ -3597,7 +3644,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ---- sidebar: darker slab ---- */
 [class*="modal_"] aside[class*="sidebar_"] {
-    background: rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))) !important;
+    background: transparent !important; /* flat on the window base; the content side is the card */
     border-right: 1px solid rgb(var(--hxh-ink) / 0.06);
 }
 /* profile card */
@@ -3671,6 +3718,18 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 [class*="modal_"] [class*="contentHeader_"] {
     border-bottom: 1px solid rgb(var(--hxh-ink) / 0.06);
+}
+/* the content side is the card grey on the base (like the full profile's main column) */
+[class*="modal_"] [class*="content_"]:has(> :is(.contentHeader_3Rvb29, .contentHeader_GfO64Z)) {
+    background: rgb(var(--hxh-card) / 0.7) !important;
+    box-shadow: inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
+}
+/* Discord's 40px white-to-clear fade under the search ("withShadow", banner-settings2.json) was a hard white band on the glass:
+   gone; the list fades out under the search with a mask on its own scroller instead */
+[class*="modal_"] aside[class*="sidebar_"] [class*="fixedContent_"]::after { content: none !important; }
+[class*="modal_"] aside[class*="sidebar_"] nav [class*="navScroller_"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px);
+    mask-image: linear-gradient(to bottom, transparent, #000 14px);
 }
 /* big page title, soft white-to-grey */
 [class*="modal_"] [class*="contentHeader_"] [class*="breadcrumb_"][aria-current="page"] [class*="breadcrumbText_"] {
@@ -6326,7 +6385,7 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 {
     display: flex !important;
     align-items: center;
     justify-content: center;
-    padding: 0 12px !important;
+    padding: 0 6px !important; /* narrower ends around Follow */
     margin-left: 8px !important;
     border-radius: 28px;
     box-sizing: border-box;
@@ -6364,6 +6423,15 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button {
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
     background: color-mix(in srgb, var(--hxh-accent) 86%, white) !important;
 }
+/* Follow = pure white in dark (light keeps the accent) */
+:is(.theme-dark, .theme-light) main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 { background: #fff !important; box-shadow: none; backdrop-filter: none; transition: background-color .12s ease; }
+:is(.theme-dark, .theme-light) main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69:hover { background: #ececec !important; }
+:is(.theme-dark, .theme-light) main[class*="chatContent_"] > form > .wrapper_ST_Y69 button,
+:is(.theme-dark, .theme-light) main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover { background: transparent !important; color: #1a1a1a !important; }
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 { background: #1f1f1f !important; box-shadow: none; }
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69:hover { background: #333 !important; }
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 button,
+.theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover { color: #fff !important; }
 /* Add a Server / Discover: plain white glyphs on the bar, no grey disc (concept). Add draws a clean plus (the menu icon set);
    Discover keeps Discord's compass, just white. Hover = soft round glass, selected keeps the accent */
 [data-list-item-id="guildsnav___create-join-button"],
@@ -6808,7 +6876,6 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 }
 
 /* settings (light): light glass window, a soft dimmer behind it, readable red on the outlined danger buttons */
-.theme-light [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) { background: rgb(var(--hxh-pane) / 0.8) !important; }
 .theme-light [class*="layerContainer_"]:has(> * * nav.nav_cR4ic2) > [class*="scrim_"] { background: rgb(var(--hxh-shade) / 0.2) !important; }
 .theme-light [class*="modal_"] [class*="categories_"] button[class*="critical-secondary_"] { color: #c42b2f !important; }
 
