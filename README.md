@@ -1,62 +1,154 @@
-# hxh
+<!--
+  Screenshot assets live in /assets. The hero switches with GitHub's light or dark appearance.
+-->
 
-A clean, minimal glass theme for Discord's Desktop Visual Refresh, made for [Vencord](https://vencord.dev).
-Horizontal server bar, one-piece glass top bar, a floating glass dock, calm menus and popouts. No noise.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.webp">
+    <img src="assets/hero-dark.webp" alt="Alexis Modern – Revamped: Discord in frosted glass, dark and light" width="100%">
+  </picture>
+</p>
 
-hxh is a rebuild of the archived **Alexis Modern / ModernX** theme (see [Credits](#credits)).
+<h1 align="center">Alexis Modern – Revamped</h1>
+
+<p align="center">
+  A quiet glass revamp of Alexis Modern for Discord.<br>
+  <sub>Vencord &nbsp;·&nbsp; Windows and macOS &nbsp;·&nbsp; Light and dark</sub>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#settings">Settings</a> &nbsp;·&nbsp; <a href="#credits">Credits</a>
+</p>
+
+## Features
+
+- Light and dark themes that follow Discord's appearance.
+- A horizontal server bar and a shared glass top bar.
+- A floating dock for voice controls and Spotify.
+- A frosted message box, profile tints and menu icons.
+
+## Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/light-dark-still.webp">
+    <img src="assets/light-dark.webp" alt="The same channel switching between light and dark mode" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="assets/top-bar.webp" alt="Server bar, account button and channel header" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/dock.webp" alt="Voice controls and Spotify in the dock" width="42%">
+  &nbsp;
+  <img src="assets/menus.webp" alt="Right-click menu with outline icons" width="49%">
+</p>
+
+<p align="center">
+  <img src="assets/profiles.webp" alt="Profile popout and full profile" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/settings.webp" alt="Discord settings in frosted glass" width="100%">
+</p>
 
 ## Install
 
-1. Download [`hxh.theme.css`](hxh.theme.css).
-2. Put it in your Vencord themes folder. Open it from Vencord Settings → Themes → Open Themes Folder (on Windows it's `%APPDATA%\Vencord\themes`).
-3. Turn on **hxh** in Vencord Settings → Themes, then reload Discord with Ctrl+R.
+### Local theme file
 
-Optional:
-- **Rounded window corners:** turn on Vencord Settings → Enable window transparency.
-- **Spotify player in the dock:** turn on Vencord's SpotifyControls plugin. hxh styles it to match the dock.
+**Windows**
+
+1. Install [Vencord](https://vencord.dev).
+2. Download `hxh.theme.css` from this repository.
+3. In Discord, open **User Settings → Vencord → Themes → Open Themes Folder**. The folder is `%APPDATA%\Vencord\themes`.
+4. Put `hxh.theme.css` in that folder, then enable **hxh** in the Themes tab.
+
+**macOS**
+
+1. Install [Vencord](https://vencord.dev).
+2. Download `hxh.theme.css` from this repository.
+3. In Discord, open **User Settings → Vencord → Themes → Open Themes Folder**. The folder is `~/Library/Application Support/Vencord/themes`.
+4. Put `hxh.theme.css` in that folder, then enable **hxh** in the Themes tab.
+
+### Online Themes
+
+Online Themes can load the raw theme file directly, so you don't need to copy it into the themes folder. In Vencord, open **User Settings → Vencord → Themes → Online Themes** and add:
+
+`https://raw.githubusercontent.com/hxntxihero/hxh/master/hxh.theme.css`
+
+This repository is private, so Discord cannot fetch that link yet. Use the local theme file while it stays private.
+
+Optional: enable **window transparency** in Vencord and restart Discord for rounded window corners. Enable Vencord's **SpotifyControls** plugin to show Spotify in the dock.
 
 ## Settings
 
-Every option sits at the top of `hxh.theme.css`, with what it does, its values and its default written beside it.
-Change a value, save, then Ctrl+R.
+Every option is at the top of `hxh.theme.css`. Change a value, save, and reload Discord (Ctrl+R on Windows, ⌘R on macOS).
 
 | Setting | Values | Default | What it changes |
 |---|---|---|---|
-| `--hxh-accent` | any colour | `#ececf1` | switches, tabs, progress bars, marks |
-| `--hxh-accent-ink` | any colour | `#141416` | colour drawn on top of the accent |
+| `--hxh-accent` | any colour | `#ececf1` | switches, tabs, buttons, marks (dark) |
+| `--hxh-accent-light` | any colour | `#1c1c21` | the same, when Discord is set to Light |
+| `--hxh-composer-glass` | `on` / `off` | `on` | frosted message box; `off` on slower machines |
+| `--hxh-menu` | `full` / `essentials` / `minimal` | `essentials` | how many right-click menu items show |
+| `--hxh-window-radius` | length | `10px` | rounded window corners |
+
+<details>
+<summary><b>All settings</b></summary>
+<br>
+
+| Setting | Values | Default | What it changes |
+|---|---|---|---|
+| `--hxh-accent` | any colour | `#ececf1` | switches, tabs, buttons, marks (dark) |
+| `--hxh-accent-ink` | any colour | `#141416` | colour drawn on top of the accent (dark) |
+| `--hxh-accent-light` | any colour | `#1c1c21` | the accent when Discord is set to Light |
+| `--hxh-accent-ink-light` | any colour | `#f5f5f7` | colour on top of the light accent |
 | `--hxh-profile-tint` | `on` / `off` | `on` | faint wash of someone's profile colours in their popout |
 | `--hxh-window-radius` | length | `10px` | rounded window corners (needs window transparency) |
 | `--hxh-bar-glass` | `0`–`1` | `.78` | how solid the top server bar is |
-| `--hxh-header-gap` | length | `6px` | gap between the server icons and the end of the top bar |
+| `--hxh-header-gap` | length | `12px` | gap between the server icons and the end of the top bar |
 | `--hxh-seamless-header` | `0` / `1` | `0` | channel list header uses the bar's glass |
-| `--server-icon-size` | length | `40px` | must match Discord's icon size |
-| `--server-outer-margin` | length | `14px` | space around the server icons |
+| `--hxh-icon-scale` | number | `1.25` | server icon size: 1 = Discord's 40px, 1.25 = 50px |
+| `--server-outer-margin` | length | `12px` | space around the server icons |
 | `--server-spacing` | length | `10px` | space between server icons |
 | `--username-button-width` | length | `128px` | width of the account button; fit it to your name |
 | `--hxh-banner` | `card` / `native` / `ambient` | `card` | server banner style: a rounded card under the server name, Discord's own banner, or a blurred colour wash |
 | `--hxh-banner-fade` | length | `48px` | fade at the bottom of the banner |
 | `--hxh-category-align` | `left` / `center` | `left` | channel category labels |
 | `--hxh-voice-hover` | `icon` / `mark` / `both` / `stock` | `both` | hover hint on voice channels |
-| `--hxh-dock-stack` | `joined` / `separate` | `joined` | in-call activity card, voice panel and Spotify player as one island or separate cards |
+| `--hxh-dock-stack` | `joined` / `separate` | `joined` | in-call cards as one island or separate cards |
 | `--hxh-safe-zone` | length | `12px` | breathing room around the message box and dock |
 | `--hxh-account-status` | `on` / `off` | `off` | status line under your name in the top-bar account pill |
-| `--hxh-composer-glass` | `on` / `off` | `on` | message box: frosted glass with messages scrolling on under it, softly blurred; `off` = Discord's solid box |
+| `--hxh-composer-glass` | `on` / `off` | `on` | frosted message box with messages scrolling under it |
+| `--hxh-gift-button` | `on` / `off` | `off` | gift (Nitro) button in the message box |
+| `--hxh-apps-button` | `on` / `off` | `off` | apps / activities button at the right end of the message box |
 | `--hxh-typing-dots` | `discord` / `alexis` | `discord` | typing indicator style |
-| `--hxh-sticker-corners` | `round` / `square` | `round` | sticker picker tiles: one shape at rest and on hover |
+| `--hxh-sticker-corners` | `round` / `square` | `round` | sticker picker tiles |
 | `--hxh-memberlist-anim` | time | `.2s` | member list toggle animation |
 | `--hxh-menu` | `full` / `essentials` / `minimal` | `essentials` | how many right-click menu items show |
 | `--hxh-menu-icons` | `on` / `off` | `on` | outline icons in right-click menus |
 
-A few more spacing options (account button padding and margin, info bar height) are in the file. Variables listed there as internal are set by the theme itself; leave them alone.
+A few more spacing options are in the file. Variables marked internal are set by the theme itself; leave them alone.
+
+</details>
 
 ## Known issues
 
-- Dragging servers to reorder them is a little less smooth than stock Discord. The theme's many class-matching selectors make each full-window restyle cost more. Hover and focus are unaffected.
-- Some features match Discord's exact class names. After a Discord update one of them may stop styling until its class name is updated in the theme.
+- On macOS, swipe up or down to scroll the server bar. The strip is rotated, and CSS can't change the scroll direction.
+- Glass blur can slow older machines. Set `--hxh-composer-glass: off` to reduce it.
+- Reordering servers by dragging can feel less smooth than in stock Discord.
+- Discord updates can change class names that the theme uses; a detail may need a fix after an update.
 
 ## Credits
 
-hxh is built on:
+**Alexis Modern** was created by [AlexisJonsson](https://github.com/AlexisJonsson). The look, the idea and the name are theirs. Revamped is a rebuild of it for Discord's Desktop Visual Refresh by [hxntxihero](https://github.com/hxntxihero), made with Alexis's permission. It is a revamp of Alexis Modern, not a separate theme, and takes no credit for the original.
+
 - [AlexisJonsson](https://github.com/AlexisJonsson): the [original Alexis Modern theme](https://github.com/AlexisJonsson/AlexisJonsson.github.io/tree/master/BetterDiscordAddons/Themes) ([source](https://alexisjonsson.github.io/BetterDiscordAddons/Themes/modern-discord.theme.source.css))
 - [OlavWolfiken](https://github.com/OlavWolfiken): the ModernX fork
 - [OnkoFonko](https://github.com/onkofonko): [theme fixes](https://github.com/OlavWolfiken/onkofonko.github.io/blob/main/theme/) ([source](https://onkofonko.github.io/theme/fixedsource.css))
+
+<p align="center"><sub>Made by <a href="https://github.com/hxntxihero">hxntxihero</a></sub></p>
+
+<!-- Licence: the original has none. Plan: no licence file; the credits above say Alexis Modern belongs to Alexis. Ask Alexis to read them before going public. -->
