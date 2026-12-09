@@ -6641,7 +6641,10 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 
 
 /* full profile (light): the settings-screen glass in light; cards, tabs and rows follow the tokens */
-.theme-light .user-profile-modal-v2 { background: rgb(var(--hxh-pane) / 0.8) !important; }
+.theme-light .user-profile-modal-v2 { background: rgb(var(--hxh-pane) / 0.92) !important; }
+/* light glass let dark windows and images show through the column and cards: denser white */
+.theme-light .user-profile-modal-v2 main[class*="profile_"] { background: rgb(var(--hxh-card) / 0.85) !important; }
+.theme-light .user-profile-modal-v2 :is(.container_FNEkcu, .card_Bu4Al8, .card_K8U7Ed) { background: rgb(var(--hxh-card) / 0.85) !important; }
 @container style(--hxh-profile-tint: on) {
     .theme-light .user-profile-modal-v2.custom-theme-background { background: linear-gradient(to bottom, color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent), color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 40%, transparent 70%), rgb(var(--hxh-pane) / 0.8) !important; }
 }
