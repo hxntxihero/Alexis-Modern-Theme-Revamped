@@ -159,11 +159,11 @@
     --deprecated-text-input-prefix: #dedede;
     --channeltextarea-background: #282828;
     --deprecated-quickswitcher-input-background: rgba(120, 120, 120, 0.15);
-    --scrollbar-thin-thumb: rgba(255, 255, 255, 0.14); /* glass scrollbars: only colours change, widths stay Discord's */
+    --scrollbar-thin-thumb: rgba(255, 255, 255, 0.1); /* glass scrollbars: only colours change, widths stay Discord's */
     --scrollbar-thin-track: transparent;
-    --scrollbar-auto-thumb: rgba(255, 255, 255, 0.14);
+    --scrollbar-auto-thumb: rgba(255, 255, 255, 0.1);
     --scrollbar-auto-track: transparent;
-    --scrollbar-auto-scrollbar-color-thumb: rgba(255, 255, 255, 0.14);
+    --scrollbar-auto-scrollbar-color-thumb: rgba(255, 255, 255, 0.1);
     --scrollbar-auto-scrollbar-color-track: transparent;
     --elevation-stroke: 0 0 0 1px rgba(4, 4, 5, 0.15);
     --elevation-low: 0 1px 0 rgba(4, 4, 5, 0.2), 0 1.5px 0 rgba(6, 6, 7, 0.05), 0 2px 0 rgba(4, 4, 5, 0.05);
@@ -245,7 +245,7 @@
 
 :is([class^="auto_"],[class*=" auto_"])::-webkit-scrollbar-thumb,
 :is([class^="auto_"],[class*=" auto_"])::-webkit-scrollbar-track {
-    border: 5px solid transparent;
+    border: 6px solid transparent; /* 4px pill inside Discord’s 16px gutter (gutter width unchanged) */
     background-clip: padding-box;
     border-radius: 8px
 }
