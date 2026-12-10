@@ -75,9 +75,17 @@
 
 ### Online Themes
 
-Online Themes can load the raw theme file directly, so you don't need to copy it into the themes folder. In Vencord, open **User Settings → Vencord → Themes → Online Themes** and add:
+The quickest way: Vencord loads the theme from a link, so you don't download or copy anything.
 
-`https://raw.githubusercontent.com/hxntxihero/Alexis-Modern-Theme-Revamped/master/hxh.theme.css`
+1. Install [Vencord](https://vencord.dev).
+2. In Discord, open **User Settings → Vencord → Themes** and find the **Online Themes** box.
+3. Paste this link, the raw one (not the page address of this repository):
+
+   `https://raw.githubusercontent.com/hxntxihero/Alexis-Modern-Theme-Revamped/master/hxh.theme.css`
+
+4. Click outside the box to save, then enable **hxh** in the list.
+
+Online themes cannot be edited. To change a setting, use the local theme file above instead.
 
 Optional: enable **window transparency** in Vencord and restart Discord for rounded window corners. Enable Vencord's **SpotifyControls** plugin to show Spotify in the dock.
 
