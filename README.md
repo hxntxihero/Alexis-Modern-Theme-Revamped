@@ -146,6 +146,7 @@ A few more spacing options are in the file. Variables marked internal are set by
 
 - On macOS, swipe up or down to scroll the server bar. The strip is rotated, and CSS can't change the scroll direction.
 - Glass blur can slow older machines. Set `--hxh-composer-glass: off` to reduce it.
+- General performance is questionable right now: the theme can feel heavier than stock Discord, and what costs the most has not been found yet. Help is welcome: if you can spot the performance eater (a DevTools Performance recording with the theme on and off helps), please [open an issue](https://github.com/hxntxihero/Alexis-Modern-Theme-Revamped/issues).
 - Reordering servers by dragging can feel less smooth than in stock Discord.
 - Discord updates can change class names that the theme uses; a detail may need a fix after an update.
 
