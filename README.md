@@ -155,6 +155,8 @@ A few more spacing options are in the file. Variables marked internal are set by
 - [OlavWolfiken](https://github.com/OlavWolfiken): the ModernX fork
 - [OnkoFonko](https://github.com/onkofonko): [theme fixes](https://github.com/OlavWolfiken/onkofonko.github.io/blob/main/theme/) ([source](https://onkofonko.github.io/theme/fixedsource.css))
 
+The `original/` folder holds the unchanged Alexis Modern files, for reference.
+
 <p align="center"><sub>Made by <a href="https://github.com/hxntxihero">hxntxihero</a></sub></p>
 
 <!-- Licence: the original has none. Plan: no licence file; the credits above say Alexis Modern belongs to Alexis. Ask Alexis to read them before going public. -->
