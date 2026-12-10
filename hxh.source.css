@@ -2598,7 +2598,9 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     background: transparent !important;
     box-shadow: inset 1px 0 0 var(--hxh-glass-border);
 }
-[data-list-id^="members"] {
+[data-list-id^="members"],
+/* forum posts: the same scroller has no data-list-id, so the rule above skipped it and the first rows sat under the glass header (issue #1) */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) > [class*="members_"][class*="scrollerBase_"]:not([data-list-id]) {
     padding-top: calc(var(--hxh-header-top) + var(--app-info-bar-height)) !important;
     box-sizing: border-box;
 }
