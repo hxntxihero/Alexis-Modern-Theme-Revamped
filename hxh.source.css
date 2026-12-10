@@ -4911,6 +4911,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    hover in/out of a scroller restyle its whole content, ~150 ms per flip, and that was the server-drag lag */
 [class*="scrollerBase_"]:hover::-webkit-scrollbar-thumb { background-color: rgb(var(--hxh-ink) / 0.26); }
 [class*="scrollerBase_"]::-webkit-scrollbar-thumb { border-radius: 8px; }
+/* chat: the track starts under the channel header and stops above the message box, so the thumb only runs beside the messages */
+[class*="messagesWrapper_"] > [class*="scroller_"]::-webkit-scrollbar-track { margin-top: calc(var(--hxh-header-top) + 56px); margin-bottom: 84px; }
 
 /* ==== server folders (from folders.json) ====
    Discord draws folders at 48px while server icons are 40px; scaling the drawing (not the box) lines them up without
