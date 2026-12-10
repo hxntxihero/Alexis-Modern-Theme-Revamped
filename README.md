@@ -95,6 +95,8 @@ Optional: enable **window transparency** in Vencord and restart Discord for roun
 
 Every option is at the top of `hxh.theme.css`. Change a value, save, and reload Discord (Ctrl+R on Windows, ⌘R on macOS).
 
+Prefer to see it first? [Revamped Studio](https://hxntxihero.github.io/Alexis-Modern-Theme-Revamped/studio/) shows every setting on a live preview and gives you the block to paste.
+
 | Setting | Values | Default | What it changes |
 |---|---|---|---|
 | `--hxh-accent` | any colour | `#ececf1` | switches, tabs, buttons, marks (dark) |

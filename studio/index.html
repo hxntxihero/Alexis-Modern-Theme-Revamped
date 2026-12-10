@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revamped Studio</title>
+<meta name="description" content="Tune Alexis Modern - Revamped on a live Discord preview, then copy one settings block into hxh.theme.css.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --bg: #f5f5f7; --surface: #fff; --ink: #1d1d1f; --ink-2: #424245; --ink-3: #6e6e73;
+  --line: rgb(0 0 0 / .09); --fill: rgb(0 0 0 / .05); --fill-2: rgb(0 0 0 / .1); --seg-on: #fff;
+  --glass: rgb(251 251 253 / .72); --focus: #0071e3; --err: #c0262d;
+  --wall: radial-gradient(120% 90% at 10% 0%, #d9d7f5 0%, transparent 55%), radial-gradient(90% 80% at 100% 100%, #f6dccd 0%, transparent 60%), #ecebf3;
+  --ui-accent: #1c1c21; --ui-accent-ink: #f5f5f7;
+  --ease: cubic-bezier(.25, .1, .25, 1); --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000; --surface: #1c1c1e; --ink: #f5f5f7; --ink-2: #d1d1d6; --ink-3: #a1a1a6;
+    --line: rgb(255 255 255 / .1); --fill: rgb(255 255 255 / .07); --fill-2: rgb(255 255 255 / .14); --seg-on: #636366;
+    --glass: rgb(29 29 31 / .72); --focus: #2997ff; --err: #ff6961;
+    --wall: radial-gradient(120% 90% at 8% 0%, #2a2948 0%, transparent 55%), radial-gradient(90% 80% at 100% 100%, #3a2630 0%, transparent 60%), #121216;
+    --ui-accent: #ececf1; --ui-accent-ink: #141416;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.47 var(--font); letter-spacing: -.022em; -webkit-font-smoothing: antialiased; }
+/* scrollbars: the theme’s own, a 4px pill in a 16px gutter, quiet at rest and brighter while pointed at */
+::-webkit-scrollbar { width: 16px; height: 16px; background: transparent; }
+::-webkit-scrollbar-thumb { border: 6px solid transparent; background-clip: padding-box; border-radius: 8px; background-color: color-mix(in srgb, var(--ink) 10%, transparent); min-height: 40px; }
+:hover::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--ink) 26%, transparent); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+code { font-family: var(--mono); letter-spacing: 0; }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 50; padding: 8px 14px; border-radius: 980px; background: var(--surface); color: var(--ink); }
+.skip:focus { top: 8px; }
+
+/* top bar */
+.nav { position: sticky; top: 0; z-index: 30; height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 max(22px, calc(50% - 760px)); background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid var(--line); }
+.brand { font: 600 17px/1 var(--font-display); letter-spacing: -.02em; }
+.brand span { color: var(--ink-3); font-weight: 400; }
+.nav a { margin-left: auto; color: var(--ink-2); font-size: 14px; text-decoration: none; padding: 8px 4px; }
+.nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { max-width: 1520px; margin: 0 auto; padding: 56px 22px 28px; }
+.eyebrow { margin: 0 0 8px; font: 600 17px/1.2 var(--font-display); color: var(--ink-3); letter-spacing: -.02em; }
+h1 { margin: 0; font: 600 clamp(40px, 5.4vw, 72px)/1.04 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.lead { margin: 16px 0 0; max-width: 40ch; font: 400 clamp(19px, 1.7vw, 24px)/1.36 var(--font-display); color: var(--ink-2); letter-spacing: -.02em; text-wrap: pretty; }
+
+/* studio: preview left, settings right */
+.studio { max-width: 1520px; margin: 0 auto; padding: 0 22px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: start; }
+.stage { position: sticky; top: 68px; display: flex; flex-direction: column; min-height: calc(100dvh - 68px - 92px); } /* 92px: room for the floating bar */
+.stage-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 12px; font-size: 14px; color: var(--ink-2); }
+.stage-bar .hint { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+.widthctl { display: flex; align-items: center; gap: 10px; }
+.widthctl input { width: 140px; }
+.frame { position: relative; aspect-ratio: 1376 / 880; border-radius: 22px; overflow: hidden; background: var(--wall); box-shadow: inset 0 0 0 1px var(--line); }
+.frame iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; background: transparent; box-shadow: 0 40px 90px rgb(0 0 0 / .38), 0 8px 24px rgb(0 0 0 / .2); color-scheme: normal; opacity: 0; transition: opacity .4s var(--ease); }
+.frame.ready iframe { opacity: 1; }
+.spot { position: absolute; left: 0; top: 0; border-radius: 12px; pointer-events: none; opacity: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / .92), 0 0 0 5px rgb(0 0 0 / .25), 0 0 0 200vmax rgb(0 0 0 / .26); transition: opacity .16s var(--ease); }
+.spot.on { opacity: 1; transition-duration: .22s; }
+.caption { margin: 12px 2px 0; font-size: 13px; color: var(--ink-3); }
+/* "your changes": fills the space under the preview with what you've set, Wallet-pass style chips */
+/* two tiles under the preview, like a row of iOS widgets: what you changed, and how to install */
+.below { flex: 1; margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.tile { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px 20px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.install { display: flex; flex-direction: column; }
+.install h2 { margin: 0 0 12px; font: 600 17px/1.2 var(--font-display); letter-spacing: -.02em; }
+.steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.steps li { display: flex; gap: 10px; align-items: baseline; }
+.steps .n { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--fill-2); color: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; transform: translateY(-1px); }
+.steps a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.steps a:hover { text-decoration-color: currentColor; }
+.install .btn { margin-top: auto; align-self: flex-start; }
+.barctl { display: flex; align-items: center; gap: 10px; }
+.changes-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.changes h2 { margin: 0; font: 600 17px/1.2 var(--font-display); letter-spacing: -.02em; }
+.changes-head .sub { color: var(--ink-3); font-size: 13px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; flex: 1; align-content: flex-start; max-height: 220px; overflow: auto; }
+.chip { display: flex; align-items: center; height: 34px; border-radius: 980px; background: var(--fill); animation: chip-in .22s var(--ease-out); }
+.chip-go { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 4px 0 14px; border: 0; border-radius: 980px 0 0 980px; background: none; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.chip-go b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chip .sw { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.chip-x { width: 30px; height: 100%; display: grid; place-items: center; padding: 0 4px 0 0; border: 0; border-radius: 0 980px 980px 0; background: none; color: var(--ink-3); }
+.chip:hover { background: var(--fill-2); }
+.chip-x:hover { color: var(--ink); }
+.chips[hidden] { display: none; }
+.chips[hidden] { display: none; }
+.changes .empty { margin: 0; font-size: 14px; color: var(--ink-3); }
+.try { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.try .chip-go { padding: 0 14px; border-radius: 980px; }
+@keyframes chip-in { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+@media (max-height: 760px) { .below { display: none; } } /* keep the sticky preview inside the window */
+@media (pointer: coarse) { .chip { height: 44px; } .chip-x { width: 44px; } }
+
+/* settings column */
+.panel { min-width: 0; }
+.panel:focus { outline: none; }
+.jump { position: sticky; top: 52px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 12px 0; margin-bottom: 8px; background: linear-gradient(var(--bg) 70%, transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.jump button { flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: 980px; background: var(--fill); color: var(--ink-2); font-size: 13px; font-weight: 500; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.jump button:hover { background: var(--fill-2); color: var(--ink); }
+.jump button[aria-current="true"] { background: var(--ink); color: var(--bg); }
+.group { margin: 0 0 28px; }
+.group h2 { margin: 0 0 10px 4px; font: 600 21px/1.2 var(--font-display); letter-spacing: -.02em; }
+.card { background: var(--surface); border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "meta ctl side" "help help help" "err err err"; gap: 6px 8px; align-items: center; padding: 14px 12px 14px 16px; position: relative; }
+.row.stack { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta side" "ctl ctl" "help help" "err err"; }
+.meta { grid-area: meta; min-width: 0; } .ctl { grid-area: ctl; } .side { grid-area: side; display: flex; align-items: center; gap: 4px; }
+.row.stack .ctl { padding: 2px 4px 2px 0; }
+.row.stack input[type=range] { width: 100%; }
+.row.stack .seg { display: flex; width: 100%; } .row.stack .seg label { flex: 1; }
+.row + .row::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; border-top: 1px solid var(--line); }
+.name { font-size: 15px; font-weight: 500; letter-spacing: -.012em; }
+.var { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+.help { grid-area: help; margin: 0; font-size: 13px; line-height: 1.38; color: var(--ink-3); letter-spacing: -.005em; }
+.tag { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 980px; background: var(--fill); color: var(--ink-3); font-size: 11px; line-height: 18px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.ctl { display: flex; align-items: center; gap: 8px; }
+.undo { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .15s var(--ease), transform .2s var(--ease-out), background-color .15s; }
+.row.changed .undo { opacity: 1; transform: none; pointer-events: auto; }
+.undo:hover { background: var(--fill); color: var(--ink); }
+.row.changed .name { font-weight: 600; }
+output { min-width: 40px; text-align: right; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* range: macOS-like thin track, round knob */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 150px; height: 28px; margin: 0; background: transparent; cursor: pointer; --pct: 50%; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--ui-accent) var(--pct), var(--fill-2) var(--pct)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 1px 4px rgb(0 0 0 / .3); transition: transform .15s var(--ease-out); }
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.1); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--fill-2); }
+input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ui-accent); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 1px 4px rgb(0 0 0 / .3); }
+
+/* segmented control */
+.seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--fill); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; min-width: 52px; padding: 5px 11px; border-radius: 7px; text-align: center; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease); }
+.seg input:hover + span { color: var(--ink); }
+.seg input:checked + span { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12), 0 0 0 .5px rgb(0 0 0 / .06); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* colour */
+.swatch { position: relative; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 1px var(--line); }
+.swatch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.swatch:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hex { width: 86px; height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--fill); color: var(--ink); font: 13px var(--mono); letter-spacing: 0; text-transform: lowercase; }
+.hex[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--err); }
+.err { grid-area: err; margin: 0; font-size: 13px; color: var(--err); }
+
+/* presets */
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 28px; }
+.presets button { padding: 12px 10px 11px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); text-align: left; transition: box-shadow .2s var(--ease), transform .15s var(--ease-out); }
+.presets button:hover { box-shadow: 0 0 0 1px var(--fill-2), 0 4px 14px rgb(0 0 0 / .08); }
+.presets button:active { transform: scale(.97); }
+.presets button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.presets b { display: block; font-size: 14px; font-weight: 600; }
+.presets small { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-3); line-height: 1.3; }
+
+/* floating summary bar */
+.dock { position: fixed; left: 50%; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 980px; transform: translateX(-50%); background: var(--glass); -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); box-shadow: 0 0 0 1px var(--line), 0 12px 40px rgb(0 0 0 / .18); white-space: nowrap; }
+.dock .count { margin-right: 10px; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.btn { height: 40px; padding: 0 18px; border: 0; border-radius: 980px; font-size: 15px; font-weight: 500; transition: transform .15s var(--ease-out), background-color .2s var(--ease), opacity .2s; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--ui-accent); color: var(--ui-accent-ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.quiet { background: var(--fill); }
+.btn.quiet:hover { background: var(--fill-2); }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
+
+/* code sheet */
+dialog { width: min(640px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 32px)); padding: 0; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgb(0 0 0 / .35); }
+dialog::backdrop { background: rgb(0 0 0 / .4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog[open] { animation: sheet-in .32s var(--ease-out); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.sheet { display: flex; flex-direction: column; gap: 14px; padding: 24px; max-height: inherit; }
+.sheet h2 { margin: 0; font: 600 24px/1.2 var(--font-display); letter-spacing: -.025em; }
+.sheet ol { margin: 0; padding-left: 20px; font-size: 15px; color: var(--ink-2); }
+.sheet li + li { margin-top: 4px; }
+.sheet pre { margin: 0; flex: 1 1 auto; min-height: 120px; overflow: auto; padding: 16px; border-radius: 14px; background: var(--bg); font: 13px/1.55 var(--mono); letter-spacing: 0; color: var(--ink); white-space: pre; }
+.sheet .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sheet .acts .grow { flex: 1; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
+.status { min-height: 20px; margin: 0; font-size: 13px; color: var(--ink-3); }
+.close { position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--fill); display: grid; place-items: center; }
+.close:hover { background: var(--fill-2); }
+
+footer { max-width: 1520px; margin: 0 auto; padding: 0 22px 104px; text-align: center; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+footer p { margin: 0 auto; max-width: 80ch; text-wrap: balance; }
+
+@media (max-width: 1100px) {
+  .studio { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .stage { position: static; }
+}
+@media (max-width: 560px) {
+  .brand span { display: none; }
+  .nav a { white-space: nowrap; }
+  .presets { grid-template-columns: repeat(2, 1fr); }
+  .stage-bar .hint { display: none; }
+  input[type=range] { width: 120px; }
+  .dock { left: 16px; right: 16px; transform: none; padding-left: 16px; }
+  .dock .count { margin-right: auto; }
+}
+@media (pointer: coarse) { .seg span { padding: 9px 12px; } .undo { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#settings">Skip to settings</a>
+<header class="nav">
+  <span class="brand">Revamped Studio <span>for Alexis Modern</span></span>
+  <a href="https://github.com/hxntxihero/Alexis-Modern-Theme-Revamped">Get the theme</a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Alexis Modern - Revamped</p>
+    <h1>Make it yours.</h1>
+    <p class="lead">Every setting of the theme, tried on Discord's real layout. Change what you like, then copy one block into hxh.theme.css.</p>
+  </section>
+
+  <div class="studio">
+    <section class="stage" aria-label="Live preview">
+      <div class="stage-bar">
+        <span class="seg" role="radiogroup" aria-label="Discord appearance">
+          <label><input type="radio" name="mode" value="dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+        </span>
+        <span class="barctl" id="spotifyCtl">Spotify player
+          <span class="seg" role="radiogroup" aria-label="Spotify player in the preview">
+            <label><input type="radio" name="spotify" value="on" checked><span>On</span></label>
+            <label><input type="radio" name="spotify" value="off"><span>Off</span></label>
+          </span>
+        </span>
+        <label class="widthctl">Channel list <input type="range" id="sideW" min="264" max="432" step="4" value="432" aria-describedby="sideHint"></label>
+        <span class="hint" id="sideHint">Or drag the channel list's right edge.</span>
+      </div>
+      <div class="frame" id="frame">
+        <iframe id="pv" src="preview.html" title="Discord preview with the theme applied" scrolling="no"></iframe>
+        <div class="spot" id="spot" aria-hidden="true"></div>
+      </div>
+      <p class="caption">A copy of Discord's real layout wearing the real theme. Point at a setting to see where it lives.</p>
+      <div class="below">
+        <div class="changes tile" aria-labelledby="changesTitle">
+          <div class="changes-head"><h2 id="changesTitle">Your changes</h2><span class="sub" id="changesSub"></span></div>
+          <ul class="chips" id="chips"></ul>
+          <div id="chipsEmpty"><p class="empty">Nothing yet: this is the theme as it ships. Most people start with one of these:</p><ul class="try" id="try" aria-label="Good places to start"></ul></div>
+        </div>
+        <div class="install tile" aria-labelledby="installTitle">
+          <h2 id="installTitle">Install in three steps</h2>
+          <ol class="steps">
+            <li><span class="n" aria-hidden="true">1</span><span>Get <a href="https://vencord.dev" target="_blank" rel="noopener">Vencord</a> and open Settings, Themes.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span>Put <a href="https://github.com/hxntxihero/Alexis-Modern-Theme-Revamped" target="_blank" rel="noopener">hxh.theme.css</a> in your themes folder and tick it.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span>Paste your settings over its <code>:root</code> block.</span></li>
+          </ol>
+          <button class="btn primary sm" id="getCode2" type="button" aria-haspopup="dialog">Get the code</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="settings" aria-label="Settings" tabindex="-1">
+      <nav class="jump" id="jump" aria-label="Setting groups"></nav>
+      <div class="presets" id="presets" role="group" aria-label="Start from a preset"></div>
+      <div id="groups"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Alexis Modern by AlexisJonsson, forked by OlavWolfiken, fixes by OnkoFonko. Revamped by hxntxihero. The preview is Discord's own layout with text and images replaced; it isn't affiliated with Discord.</p>
+</footer>
+
+<div class="dock" role="region" aria-label="Your settings">
+  <span class="count" id="count">Defaults</span>
+  <button class="btn quiet" id="resetAll" type="button" disabled>Reset</button>
+  <button class="btn primary" id="getCode" type="button" aria-haspopup="dialog">Get the code</button>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle">Your settings block</h2>
+    <ol>
+      <li>Open <code>hxh.theme.css</code> in your Vencord themes folder.</li>
+      <li>Replace its <code>:root { … }</code> block with this one and save.</li>
+    </ol>
+    <pre><code id="out"></code></pre>
+    <div class="acts">
+      <label class="toggle"><input type="checkbox" id="onlyChanged">Only what I changed</label>
+      <span class="grow"></span>
+      <button class="btn quiet" id="copyLink" type="button">Copy link</button>
+      <button class="btn primary" id="copy" type="button">Copy</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+  <button class="close" id="closeSheet" type="button" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</dialog>
+
+<script>
+// spot: where the setting lives in the preview. hover: element shown hovered. mode: preview appearance it needs. off: not in this preview. show: a hidden layer (the right-click menu) to open.
+var SERVERBAR = 'nav[class*="guilds_"]', PILL = '[class*="accountPopoutButtonWrapper_"]', FORM = 'main[class*="chatContent_"] > form';
+var GROUPS = [
+ ["Colour", [
+  {k:"accent", kind:"color", def:"#ececf1", name:"Accent", mode:"dark", help:"Switches, tabs, progress bars and marks. Try #5865f2 for Discord blurple."},
+  {k:"accent-ink", kind:"color", def:"#141416", name:"Text on accent", mode:"dark", help:"Drawn on top of the accent (switch knob, radio dot). Keep it readable."},
+  {k:"accent-light", kind:"color", def:"#1c1c21", name:"Accent in Light mode", mode:"light", help:"The dark-mode accent is near-white and would vanish on Light."},
+  {k:"accent-ink-light", kind:"color", def:"#f5f5f7", name:"Text on accent, Light", mode:"light", help:"Colour on top of the Light accent."},
+  {k:"profile-tint", kind:"choice", opts:["on","off"], def:"on", name:"Profile tint", show:"#pv-profile", spot:"#pv-profile .user-profile-popout", help:"A faint wash of a person's profile colours at the top of their popout."}
+ ]],
+ ["Window and top bar", [
+  {k:"window-radius", kind:"range", min:0, max:20, step:1, unit:"px", def:10, name:"Window corners", help:"Needs Vencord's window transparency. 0 is square."},
+  {k:"bar-glass", kind:"range", min:0, max:1, step:.01, unit:"", def:.78, name:"Server bar tint", spot:SERVERBAR, help:"High is one frosted strip, low is more see-through."},
+  {k:"header-gap", kind:"range", min:4, max:24, step:1, unit:"px", def:12, name:"Gap under the server icons", spot:SERVERBAR, help:"Keep 4px or more so the account button fits."},
+  {k:"seamless-header", kind:"choice", opts:["0","1"], labels:["Own","Bar glass"], def:"0", name:"Channel list header", spot:'[class*="sidebarList_"] header', help:"Bar glass uses the same glass as the bar, Own gives it its own surface."}
+ ]],
+ ["Server bar", [
+  {k:"icon-scale", kind:"range", min:1, max:1.5, step:.05, unit:"", def:1.25, name:"Server icon size", spot:SERVERBAR, help:"1 is 40px, 1.25 is 50px."},
+  {k:"server-outer-margin", kind:"range", min:4, max:24, step:1, unit:"px", def:12, name:"Edge space", spot:SERVERBAR, help:"Space between the bar's edge and the icons."},
+  {k:"server-spacing", kind:"range", min:4, max:20, step:1, unit:"px", def:10, name:"Icon spacing", spot:SERVERBAR, help:"Space between server icons."}
+ ]],
+ ["Account button", [
+  {k:"username-button-width", kind:"range", min:80, max:220, step:2, unit:"px", def:128, name:"Name width", spot:PILL, help:"Fit it to your username length."},
+  {k:"username-button-padding", kind:"range", min:2, max:16, step:1, unit:"px", def:6, name:"Inner padding", spot:PILL, help:""},
+  {k:"username-button-right-margin", kind:"range", min:4, max:24, step:1, unit:"px", def:12, name:"Gap to window controls", spot:PILL, help:""},
+  {k:"account-status", kind:"choice", opts:["on","off"], def:"off", name:"Status under name", spot:PILL, help:"On shows status or activity, off shows the name only."}
+ ]],
+ ["Channel list", [
+  {k:"banner", kind:"choice", opts:["card","native","ambient"], def:"card", name:"Server banner", spot:"[class*=\"container_XH4OpX\"]", help:"Card is a rounded card, native is Discord's banner, ambient is a blurred colour wash."},
+  {k:"banner-fade", kind:"range", min:0, max:96, step:4, unit:"px", def:48, name:"Native banner fade", spot:"[class*=\"container_XH4OpX\"]", help:"Height of the fade at the bottom of the native banner."},
+  {k:"category-align", kind:"choice", opts:["left","center"], def:"left", name:"Category labels", spot:'[class*="sidebarList_"] [class*="scroller_"]', help:""},
+  {k:"voice-hover", kind:"choice", opts:["both","icon","mark","stock"], def:"both", name:"Hovering a voice channel", spot:'a[aria-label*="(voice channel)"]', hover:'a[aria-label*="(voice channel)"]', help:"Icon turns green to join, mark adds a thin green bar, stock adds nothing."},
+  {k:"app-info-bar-height", kind:"range", min:36, max:64, step:2, unit:"px", def:48, name:"Header strip height", spot:'section[class*="title_"]', help:"The strip with the server name and search."}
+ ]],
+ ["Dock", [
+  {k:"dock-stack", kind:"choice", opts:["joined","separate"], def:"joined", name:"In-call stack", spot:'section[class*="panels_"]', help:"Joined tightens corners where cards meet, separate gives each its own rounded card."},
+  {k:"safe-zone", kind:"range", min:4, max:24, step:1, unit:"px", def:12, name:"Breathing room", spot:FORM, help:"Gap under and beside the message box, dock lift, DM list gutters."}
+ ]],
+ ["Chat and members", [
+  {k:"typing-dots", kind:"choice", opts:["discord","alexis"], def:"discord", name:"Typing indicator", show:"#pv-typing", spot:FORM, help:"Discord's bounce or the original theme's breathing dots."},
+  {k:"composer-glass", kind:"choice", opts:["on","off"], def:"on", name:"Message box glass", spot:FORM, help:"On is frosted glass over scrolling messages, off is Discord's solid box."},
+  {k:"gift-button", kind:"choice", opts:["off","on"], def:"off", name:"Gift button", spot:FORM, help:"Nitro gift button in the message box."},
+  {k:"apps-button", kind:"choice", opts:["off","on"], def:"off", name:"Apps button", spot:FORM, help:"Apps and activities button at the right end of the message box."},
+  {k:"sticker-corners", kind:"choice", opts:["round","square"], def:"round", name:"Sticker tiles", off:1, help:""},
+  {k:"memberlist-anim", kind:"range", min:0, max:.6, step:.05, unit:"s", def:.2, name:"Member list animation", spot:'[class*="membersWrap_"]', help:"Icon flip and slide-in time. 0 is instant."}
+ ]],
+ ["Right-click menus", [
+  {k:"menu", kind:"choice", opts:["essentials","full","minimal"], def:"essentials", name:"Menu items", show:"#pv-menu", spot:"#pv-menu [role=menu]", help:"Full is stock, essentials hides rarely used items, minimal keeps the everyday handful."},
+  {k:"menu-icons", kind:"choice", opts:["on","off"], def:"on", name:"Menu icons", show:"#pv-menu", spot:"#pv-menu [role=menu]", help:"An outline icon beside each item."}
+ ]]
+];
+var PRESETS = [
+  ["default", "Default", "As shipped", {}],
+  ["compact", "Compact", "Smaller, tighter", {"icon-scale":1, "server-spacing":6, "server-outer-margin":8, "header-gap":8, "app-info-bar-height":40, "safe-zone":8, "username-button-width":108}],
+  ["airy", "Airy", "Bigger, roomier", {"icon-scale":1.4, "server-spacing":14, "safe-zone":18, "header-gap":16, "bar-glass":.6, "window-radius":14, "app-info-bar-height":56}],
+  ["blurple", "Blurple", "Discord's accent", {"accent":"#5865f2", "accent-ink":"#ffffff", "accent-light":"#5865f2", "accent-ink-light":"#ffffff"}]
+];
+var UNPREFIXED = {"server-outer-margin":1, "server-spacing":1, "username-button-width":1, "username-button-padding":1, "username-button-right-margin":1, "app-info-bar-height":1};
+var HEX = /^#[0-9a-f]{6}$/i;
+var all = [], byKey = {}, state = {};
+GROUPS.forEach(function(g){ g[1].forEach(function(s){ all.push(s); byKey[s.k] = s; state[s.k] = s.def; }); });
+
+function $(id){ return document.getElementById(id); }
+function varName(s){ return (UNPREFIXED[s.k] ? "--" : "--hxh-") + s.k; }
+function fmt(s, v){ return s.kind === "range" ? (s.unit === "s" ? (+v).toFixed(2).replace(/0$/, "") : String(+(+v).toFixed(2))) + s.unit : String(v); }
+function isChanged(s){ return String(state[s.k]) !== String(s.def); }
+function clean(s, v){ // values from the URL are untrusted: only accept what the control itself could produce
+  if (v == null) return undefined;
+  if (s.kind === "range") { v = +v; return isFinite(v) && v >= s.min && v <= s.max ? v : undefined; }
+  if (s.kind === "color") return HEX.test(v) ? v.toLowerCase() : undefined;
+  return s.opts.indexOf(v) > -1 ? v : undefined;
+}
+function label(s, i){ return s.labels ? s.labels[i] : s.opts[i].charAt(0).toUpperCase() + s.opts[i].slice(1); }
+var UNDO_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h6a3.5 3.5 0 0 1 0 7H6"/><path d="M6 3.5l-3 3 3 3"/></svg>';
+
+/* ---------- build the settings ---------- */
+GROUPS.forEach(function(g, gi){
+  var sec = document.createElement("section"); sec.className = "group"; sec.id = "g" + gi; sec.setAttribute("aria-labelledby", "gt" + gi);
+  var html = '<h2 id="gt' + gi + '">' + g[0] + '</h2><div class="card">';
+  g[1].forEach(function(s){
+    var id = "c-" + s.k, ctl;
+    if (s.kind === "range") ctl = '<input type="range" id="' + id + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" aria-labelledby="n-' + s.k + '"' + (s.help ? ' aria-describedby="h-' + s.k + '"' : '') + '>';
+    else if (s.kind === "color") ctl = '<span class="swatch" id="w-' + s.k + '"><input type="color" id="' + id + '" aria-label="' + s.name + ', colour picker"></span><input class="hex" id="x-' + s.k + '" maxlength="7" spellcheck="false" autocomplete="off" aria-label="' + s.name + ', hex value" aria-describedby="e-' + s.k + '">';
+    else ctl = '<span class="seg" role="radiogroup" aria-labelledby="n-' + s.k + '">' + s.opts.map(function(o, i){ return '<label><input type="radio" name="' + id + '" value="' + o + '"><span>' + label(s, i) + '</span></label>'; }).join("") + '</span>';
+    var nameEl = s.kind === "range" ? '<label class="name" id="n-' + s.k + '" for="' + id + '">' + s.name + '</label>' : '<span class="name" id="n-' + s.k + '">' + s.name + '</span>';
+    var help = s.help || s.off ? '<p class="help" id="h-' + s.k + '">' + (s.help || '') + (s.off ? ' <span class="tag">Not in the preview</span>' : '') + '</p>' : '';
+    var stack = s.kind === "range" || (s.opts && s.opts.length > 2);
+    html += '<div class="row' + (stack ? ' stack' : '') + '" id="row-' + s.k + '" data-k="' + s.k + '"><div class="meta">' + nameEl + '<code class="var">' + varName(s) + '</code></div><div class="ctl">' + ctl + '</div><div class="side">' +
+      (s.kind === "range" ? '<output id="v-' + s.k + '" for="' + id + '"></output>' : '') + '<button class="undo" type="button" data-undo="' + s.k + '" aria-label="Reset ' + s.name + ' to ' + fmt(s, s.def) + '">' + UNDO_SVG + '</button></div>' + help +
+      (s.kind === "color" ? '<p class="err" id="e-' + s.k + '" hidden>Use a hex colour like #5865f2.</p>' : '') + '</div>';
+  });
+  sec.innerHTML = html + '</div>';
+  $("groups").appendChild(sec);
+  var b = document.createElement("button"); b.type = "button"; b.textContent = g[0]; b.dataset.go = "g" + gi; $("jump").appendChild(b);
+});
+PRESETS.forEach(function(p){
+  var b = document.createElement("button"); b.type = "button"; b.dataset.preset = p[0]; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<b>' + p[1] + '</b><small>' + p[2] + '</small>'; $("presets").appendChild(b);
+});
+
+/* ---------- state -> controls, output, URL ---------- */
+function setRow(s){
+  var v = state[s.k], row = $("row-" + s.k);
+  row.classList.toggle("changed", isChanged(s));
+  if (s.kind === "range") { var r = $("c-" + s.k); r.value = v; r.style.setProperty("--pct", ((v - s.min) / (s.max - s.min) * 100) + "%"); $("v-" + s.k).textContent = fmt(s, v); }
+  else if (s.kind === "color") { $("c-" + s.k).value = v; $("w-" + s.k).style.background = v; var x = $("x-" + s.k); if (document.activeElement !== x) { x.value = v; x.removeAttribute("aria-invalid"); $("e-" + s.k).hidden = true; } }
+  else row.querySelectorAll("input[type=radio]").forEach(function(r){ r.checked = r.value === String(v); });
+}
+function outText(){
+  var only = $("onlyChanged").checked, lines = [];
+  GROUPS.forEach(function(g){
+    var part = g[1].filter(function(s){ return !only || isChanged(s); });
+    if (!part.length) return;
+    if (!only) lines.push("    /* " + g[0].toLowerCase() + " */");
+    part.forEach(function(s){ lines.push("    " + varName(s) + ": " + fmt(s, state[s.k]) + ";"); });
+    if (!only) lines.push("");
+  });
+  if (!lines.length) return ":root {\n    /* nothing changed: the defaults apply */\n}";
+  while (lines[lines.length - 1] === "") lines.pop();
+  return ":root {\n" + lines.join("\n") + "\n}";
+}
+function changedQuery(){ var q = new URLSearchParams(); all.forEach(function(s){ if (isChanged(s)) q.set(s.k, state[s.k]); }); return q.toString(); }
+var hashTimer;
+function writeHash(){ // browsers rate-limit replaceState, so let a slider drag settle first
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(function(){ var h = changedQuery(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); }, 300);
+}
+function readHash(){
+  var q = new URLSearchParams(location.hash.slice(1));
+  all.forEach(function(s){ var v = clean(s, q.get(s.k)); if (v !== undefined) state[s.k] = v; });
+}
+var darkPage = matchMedia("(prefers-color-scheme: dark)");
+function render(){
+  all.forEach(setRow);
+  var n = all.filter(isChanged).length;
+  $("count").textContent = n ? n + (n === 1 ? " change" : " changes") : "Defaults";
+  $("resetAll").disabled = !n;
+  PRESETS.forEach(function(p){
+    var match = all.every(function(s){ return String(state[s.k]) === String(s.k in p[3] ? p[3][s.k] : s.def); });
+    document.querySelector('[data-preset="' + p[0] + '"]').setAttribute("aria-pressed", String(match));
+  });
+  // the page's own buttons and sliders wear the accent you pick
+  var de = document.documentElement.style, dk = darkPage.matches;
+  de.setProperty("--ui-accent", dk ? state["accent"] : state["accent-light"]);
+  de.setProperty("--ui-accent-ink", dk ? state["accent-ink"] : state["accent-ink-light"]);
+  $("out").textContent = outText();
+  renderChips(n);
+  applySettings(); writeHash();
+}
+darkPage.addEventListener("change", render);
+var X_ICON = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function renderChips(n){
+  var list = all.filter(isChanged), ul = $("chips"), have = {};
+  ul.querySelectorAll("li").forEach(function(li){ have[li.dataset.k] = li; });
+  // keep existing chips (so only new ones animate in), drop reverted ones, update values
+  Object.keys(have).forEach(function(k){ if (!isChanged(byKey[k])) have[k].remove(); });
+  list.forEach(function(s){
+    var li = have[s.k];
+    if (!li) {
+      li = document.createElement("li"); li.className = "chip"; li.dataset.k = s.k;
+      li.innerHTML = '<button type="button" class="chip-go">' + (s.kind === "color" ? '<span class="sw"></span>' : "") + esc(s.name) + ' <b></b></button>' +
+        '<button type="button" class="chip-x" aria-label="Undo ' + esc(s.name) + '">' + X_ICON + '</button>';
+    }
+    ul.appendChild(li); // settings order
+    li.querySelector("b").textContent = fmt(s, state[s.k]);
+    var sw = li.querySelector(".sw"); if (sw) sw.style.background = state[s.k];
+  });
+  $("chipsEmpty").hidden = !!n; ul.hidden = !n;
+  $("changesSub").textContent = n ? n + " of " + all.length + " settings" : "";
+}
+var chipsEl = $("chips");
+function chipSetting(t){ var li = t && t.closest && t.closest(".chip"); return li ? byKey[li.dataset.k] : null; }
+chipsEl.addEventListener("pointerover", function(e){ focusSetting(chipSetting(e.target)); });
+chipsEl.addEventListener("pointerleave", function(){ focusSetting(null); });
+chipsEl.addEventListener("click", function(e){
+  var s = chipSetting(e.target); if (!s) return;
+  if (e.target.closest(".chip-x")) {
+    var next = e.target.closest(".chip").nextElementSibling || e.target.closest(".chip").previousElementSibling;
+    state[s.k] = s.def; render();
+    (next && next.isConnected ? next.querySelector(".chip-x") : $("getCode")).focus(); // the chip is gone: keep focus nearby
+    return;
+  }
+  jumpTo(s);
+});
+function jumpTo(s){
+  var row = $("row-" + s.k);
+  row.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  var inp = row.querySelector("input:checked, input"); if (inp) inp.focus({ preventScroll: true });
+}
+var tryEl = $("try");
+["accent", "icon-scale", "window-radius", "menu", "banner"].forEach(function(k){
+  var s = byKey[k]; if (!s) return;
+  var li = document.createElement("li"); li.className = "chip"; li.dataset.k = k;
+  li.innerHTML = '<button type="button" class="chip-go">' + esc(s.name) + "</button>"; tryEl.appendChild(li);
+});
+tryEl.addEventListener("pointerover", function(e){ focusSetting(chipSetting(e.target)); });
+tryEl.addEventListener("pointerleave", function(){ focusSetting(null); });
+tryEl.addEventListener("click", function(e){ var s = chipSetting(e.target); if (s) jumpTo(s); });
+
+/* ---------- the preview ---------- */
+var pv = $("pv"), frame = $("frame"), spotEl = $("spot"), D = null, themed = [], light = false, handle = null, current = null;
+var VW = 1376, WX = 48, WY = 40; // a little desk around the 1280x800 window
+function scale(){ return frame.clientWidth / VW; }
+function fit(){ var k = scale(); pv.style.transform = "translate(" + (WX * k) + "px," + (WY * k) + "px) scale(" + k + ")"; if (current) showSpot(current); }
+new ResizeObserver(fit).observe(frame);
+
+function applySettings(){ // same as the real stub: a :root block after the theme's source
+  if (!D) return;
+  D.getElementById("hxh-settings").textContent = ":root{" + all.map(function(s){ return varName(s) + ":" + fmt(s, state[s.k]); }).join(";") + "}";
+  pv.style.borderRadius = state["window-radius"] + "px";
+}
+function applyMode(){
+  themed.forEach(function(e){ var c = e.classList;
+    c.toggle("theme-dark", !light); c.toggle("theme-darker", !light); c.toggle("images-dark", !light);
+    c.toggle("theme-light", light); c.toggle("images-light", light); });
+  document.querySelector('input[name=mode][value="' + (light ? "light" : "dark") + '"]').checked = true;
+}
+function setMode(l){ if (light !== l) { light = l; applyMode(); if (current) requestAnimationFrame(function(){ showSpot(current); }); } }
+
+// forced states: every :hover rule is copied as a .pv-hover rule, so a row can look hovered while you work in the panel
+function cloneHover(rules){
+  var out = "";
+  for (var i = 0; i < rules.length; i++) {
+    var r = rules[i];
+    if (r.selectorText !== undefined) { if (r.selectorText.indexOf(":hover") > -1) out += r.selectorText.replace(/:hover/g, ".pv-hover") + "{" + r.style.cssText + "}\n"; }
+    else if (r.cssRules) { var inner = cloneHover(r.cssRules); if (inner) out += r.cssText.slice(0, r.cssText.indexOf("{")) + "{" + inner + "}\n"; }
+  }
+  return out;
+}
+function addStates(){
+  [].slice.call(D.querySelectorAll("link[rel=stylesheet]")).forEach(function(l){
+    var st = D.createElement("style");
+    try { st.textContent = cloneHover(l.sheet.cssRules); } catch (e) { return; }
+    l.after(st); // right after its own sheet, so the cascade order matches real hovering
+  });
+}
+function hoverOn(sel){ for (var el = sel && D && D.querySelector(sel); el && el.nodeType === 1; el = el.parentNode) el.classList.add("pv-hover"); }
+function hoverOff(){ if (D) [].slice.call(D.querySelectorAll(".pv-temp")).forEach(function(e){ e.remove(); }); if (D) [].slice.call(D.querySelectorAll(".pv-show")).forEach(function(e){ e.classList.remove("pv-show"); }); if (D) [].slice.call(D.querySelectorAll(".pv-hover")).forEach(function(e){ e.classList.remove("pv-hover"); }); }
+
+// channel list width: Discord keeps it in --custom-guild-sidebar-width; its own resize handle carries the limits
+var side = { min: 264, max: 432, now: 432 };
+function setSide(w){
+  w = Math.round(Math.min(side.max, Math.max(side.min, w))); side.now = w;
+  if (D) D.documentElement.style.setProperty("--custom-guild-sidebar-width", w + "px");
+  if (handle) handle.setAttribute("aria-valuenow", w);
+  $("sideW").value = w; $("sideW").style.setProperty("--pct", ((w - side.min) / (side.max - side.min) * 100) + "%");
+  if (current) showSpot(current);
+}
+function wireHandle(){
+  handle = D.querySelector('[class*="sidebarResizeHandle_"]'); if (!handle) return;
+  side.min = +handle.getAttribute("aria-valuemin") || side.min; side.max = +handle.getAttribute("aria-valuemax") || side.max; side.now = +handle.getAttribute("aria-valuenow") || side.now;
+  $("sideW").min = side.min; $("sideW").max = side.max;
+  handle.setAttribute("aria-label", "Resize the channel list");
+  handle.addEventListener("pointerdown", function(e){
+    e.preventDefault(); handle.setPointerCapture(e.pointerId);
+    var x0 = e.clientX, w0 = side.now;
+    function move(ev){ setSide(w0 + ev.clientX - x0); }
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", function(){ handle.removeEventListener("pointermove", move); }, { once: true });
+  });
+  handle.addEventListener("keydown", function(e){
+    var d = e.key === "ArrowLeft" ? -8 : e.key === "ArrowRight" ? 8 : 0;
+    if (d) { e.preventDefault(); setSide(side.now + d); }
+  });
+  setSide(side.now);
+}
+function initPreview(){
+  var d = pv.contentDocument; if (D || !d || !d.getElementById("hxh-settings")) return;
+  D = d;
+  themed = [D.documentElement].concat([].slice.call(D.querySelectorAll(".theme-dark")));
+  addStates(); wireHandle(); wireProfiles(); applySettings(); applyMode(); applySpotify(); fit();
+  frame.classList.add("ready");
+}
+/* click a person (avatar or name, in chat or the member list) to open their profile popout, like Discord */
+var PERSON = 'img[class*="avatar_"], img[class*="replyAvatar_"], [class*="username_"], [class*="member_"]';
+function wireProfiles(){
+  var pop = D.getElementById("pv-profile"); if (!pop) return;
+  var st = D.createElement("style"); st.textContent = PERSON.split(", ").map(function(s){ return "main " + s + ", aside " + s; }).join(",") + "{cursor:pointer}"; D.head.appendChild(st);
+  function close(){ pop.classList.remove("pv-show"); }
+  D.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest('#pv-profile [id^="popout_"]')) return; // inside the card itself; the full-window click trap around it counts as outside
+    var t = e.target.closest && e.target.closest(PERSON);
+    if (!t || !t.closest("main, aside")) { close(); return; }
+    var r = t.getBoundingClientRect(), w = 310, h = 360;
+    var x = r.right + 8 + w > 1280 ? r.left - w - 8 : r.right + 8; // beside the person, flipping left near the edge like Discord
+    var y = Math.max(8, Math.min(r.top - 20, 800 - h - 8));
+    pop.style.setProperty("--pv-profile-x", Math.round(x) + "px"); pop.style.setProperty("--pv-profile-y", Math.round(y) + "px");
+    pop.classList.add("pv-show");
+  });
+  D.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  document.addEventListener("pointerdown", close); // anywhere on the page outside the preview (clicks inside it are handled above)
+}
+pv.addEventListener("load", initPreview);
+if (pv.contentDocument && pv.contentDocument.readyState === "complete") initPreview(); // a cached preview can finish loading before this script runs
+$("sideW").addEventListener("input", function(e){ setSide(+e.target.value); });
+/* Spotify player (SpotifyControls plugin) is preview-only: many people do not use the plugin */
+var spotifyOn = true;
+function applySpotify(){ var p = D && D.getElementById("vc-spotify-player"); if (p) p.style.display = spotifyOn ? "" : "none"; }
+document.querySelectorAll("input[name=spotify]").forEach(function(r){ r.addEventListener("change", function(){ spotifyOn = r.value === "on"; applySpotify(); }); });
+$("getCode2").addEventListener("click", function(){ $("getCode").click(); });
+document.querySelectorAll("input[name=mode]").forEach(function(r){ r.addEventListener("change", function(){ setMode(r.value === "light"); }); });
+
+/* spotlight: show where the setting under the pointer or keyboard lives */
+var spotTimer;
+function showSpot(s){
+  var el = s && s.spot && D && D.querySelector(s.spot);
+  if (!el) { spotEl.classList.remove("on"); return; }
+  var r = el.getBoundingClientRect(), k = scale(), pad = 4;
+  var x = Math.max(0, r.left - pad), y = Math.max(0, r.top - pad), x2 = Math.min(1280, r.right + pad), y2 = Math.min(800, r.bottom + pad);
+  spotEl.style.width = (x2 - x) * k + "px"; spotEl.style.height = (y2 - y) * k + "px";
+  spotEl.style.transform = "translate(" + (WX + x) * k + "px," + (WY + y) * k + "px)";
+  spotEl.classList.add("on");
+}
+function focusSetting(s){
+  if (current === s) return;
+  clearTimeout(spotTimer); hoverOff(); current = s;
+  if (!s) { spotEl.classList.remove("on"); return; }
+  spotTimer = setTimeout(function(){ if (s.hover) hoverOn(s.hover); var sh = s.show && D && D.querySelector(s.show); if (sh && sh.content) { var c = sh.content.firstElementChild.cloneNode(true); c.classList.add("pv-temp"); sh.before(c); } else if (sh) sh.classList.add("pv-show"); showSpot(s); }, 90); // a short wait, so sweeping past rows doesn't flash
+}
+var groupsEl = $("groups");
+function rowSetting(t){ var row = t && t.closest && t.closest(".row"); return row ? byKey[row.dataset.k] : null; }
+groupsEl.addEventListener("pointerover", function(e){ focusSetting(rowSetting(e.target)); });
+groupsEl.addEventListener("pointerleave", function(){ if (!groupsEl.contains(document.activeElement)) focusSetting(null); });
+groupsEl.addEventListener("focusin", function(e){ focusSetting(rowSetting(e.target)); });
+groupsEl.addEventListener("focusout", function(e){ if (!groupsEl.contains(e.relatedTarget)) focusSetting(null); });
+
+/* ---------- input ---------- */
+groupsEl.addEventListener("input", function(e){
+  var t = e.target, s = rowSetting(t); if (!s || t.classList.contains("hex")) return; // typed hex applies on change
+  state[s.k] = s.kind === "range" ? +t.value : t.value;
+  if (s.mode) setMode(s.mode === "light");
+  render();
+});
+groupsEl.addEventListener("change", function(e){
+  var t = e.target, s = rowSetting(t); if (!s || !t.classList.contains("hex")) return;
+  var v = t.value.trim(); if (v && v[0] !== "#") v = "#" + v;
+  var ok = HEX.test(v); t.setAttribute("aria-invalid", String(!ok)); $("e-" + s.k).hidden = ok;
+  if (ok) { state[s.k] = v.toLowerCase(); if (s.mode) setMode(s.mode === "light"); render(); }
+});
+groupsEl.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.classList.contains("hex")) e.target.dispatchEvent(new Event("change", { bubbles: true })); });
+groupsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-undo]"); if (!b) return;
+  var s = byKey[b.dataset.undo]; state[s.k] = s.def; render();
+  var first = $("row-" + s.k).querySelector("input"); if (first) first.focus(); // the reset button hides itself: keep focus in the row
+});
+$("presets").addEventListener("click", function(e){
+  var b = e.target.closest("[data-preset]"); if (!b) return;
+  var p = PRESETS.filter(function(x){ return x[0] === b.dataset.preset; })[0];
+  all.forEach(function(s){ state[s.k] = s.k in p[3] ? p[3][s.k] : s.def; }); render();
+});
+$("resetAll").addEventListener("click", function(){ all.forEach(function(s){ state[s.k] = s.def; }); render(); $("getCode").focus(); });
+
+/* group chips: jump, and mark the group you're in */
+var smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = {};
+$("jump").addEventListener("click", function(e){
+  var b = e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+});
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(en){ seen[en.target.id] = en.isIntersecting; });
+  var first = GROUPS.map(function(g, i){ return "g" + i; }).filter(function(id){ return seen[id]; })[0];
+  document.querySelectorAll("#jump button").forEach(function(b){ b.setAttribute("aria-current", String(b.dataset.go === first)); });
+}, { rootMargin: "-120px 0px -55% 0px" });
+GROUPS.forEach(function(g, i){ io.observe($("g" + i)); });
+
+/* ---------- code sheet ---------- */
+var sheet = $("sheet");
+$("getCode").addEventListener("click", function(){ $("status").textContent = ""; sheet.showModal(); $("copy").focus(); });
+$("closeSheet").addEventListener("click", function(){ sheet.close(); });
+sheet.addEventListener("click", function(e){ if (e.target === sheet) sheet.close(); });
+$("onlyChanged").addEventListener("change", function(){ $("out").textContent = outText(); });
+function copyText(txt, done){
+  var st = $("status"), fail = function(){
+    var r = document.createRange(); r.selectNodeContents($("out")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    st.textContent = "Selected. Press Ctrl+C (Cmd+C on a Mac) to copy.";
+  };
+  try { navigator.clipboard.writeText(txt).then(function(){ st.textContent = done; }, fail); } catch (e) { fail(); }
+}
+$("copy").addEventListener("click", function(){ copyText($("out").textContent, "Copied. Paste it into hxh.theme.css and save."); });
+$("copyLink").addEventListener("click", function(){
+  var h = changedQuery();
+  copyText(location.href.split("#")[0] + (h ? "#" + h : ""), "Link copied. It opens the Studio with these settings.");
+});
+
+readHash(); render();
+</script>
+</body>
+</html>
