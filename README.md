@@ -21,6 +21,8 @@
   <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#settings">Settings</a> &nbsp;·&nbsp; <a href="#credits">Credits</a>
 </p>
 
+Alexis Modern – Revamped is a Discord theme for Vencord, built on Alexis Modern. It gives Discord a horizontal server list, frosted glass panels, a floating voice dock and light and dark modes, on Windows and macOS.
+
 ## Features
 
 - Light and dark themes that follow Discord's appearance.
