@@ -1088,6 +1088,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 :root {
     /* width of Discord's own title-bar icons (inbox; help and the divider are hidden) + window buttons, kept clear on the right */
     --hxh-topbar-trailing: 191px;
+    --hxh-trailing-extra: 0px;
     --hxh-user-button: calc(var(--user-avatar-size) + var(--username-button-width) + (var(--username-button-padding) * 2));
     --hxh-blur: blur(20px) saturate(1.3);
     /* .app-focused no longer exists on modern Discord, so the original blur vars never switched on */
@@ -1125,7 +1126,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     position: fixed !important;
     top: var(--server-container) !important;
     left: 0 !important;
-    height: calc(100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - 16px) !important;
+    height: calc(100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) !important;
     background: transparent !important;
     z-index: 100 !important;
 }
@@ -1141,7 +1142,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     --server-container: calc(var(--server-size) + 2 * var(--server-outer-margin));
     top: calc(var(--server-container) + var(--hxh-mac-room) / var(--hxh-bar-zoom)) !important;
     /* zoom multiplies vw too, so divide the whole length */
-    height: calc((100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - 16px) / var(--hxh-bar-zoom)) !important;
+    height: calc((100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) / var(--hxh-bar-zoom)) !important;
 }
 
 /* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
@@ -1171,7 +1172,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]) {
     position: fixed !important;
     top: var(--server-outer-margin) !important;
-    right: calc(var(--hxh-topbar-trailing) + 8px) !important;
+    right: calc(var(--hxh-topbar-trailing) + var(--hxh-trailing-extra) + 8px) !important;
     width: var(--hxh-user-button) !important;
     height: 32px !important;
     min-width: 0 !important;
@@ -1337,8 +1338,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* Inbox = round glass bell, same height and glass as the pill. The glass sits on ::before so the bar's layout doesn't move.
    shortcut: matched by its English label, re-check if another language is used */
-[class*="trailing_"] [aria-label="Inbox"] { isolation: isolate; background: transparent !important; }
-[class*="trailing_"] [aria-label="Inbox"]::before {
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"]) { isolation: isolate; background: transparent !important; }
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"])::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1355,7 +1356,16 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: background-color .15s ease;
 }
-[class*="trailing_"] [aria-label="Inbox"]:hover::before { background: rgb(var(--hxh-ink) / 0.09); }
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"]):hover::before { background: rgb(var(--hxh-ink) / 0.09); }
+
+/* Discord's green "Update Ready!" button (only present while an update waits) gets the Inbox glass; 4px more room so the two 38px wells keep a visible gap.
+   Its arrow keeps Discord's own green. shortcut: matched by its English label */
+[class*="trailing_"] [aria-label="Update Ready!"] { margin-left: 10px; }
+
+/* Discord's update button adds ~46px (24 + margin + gap) to the right-hand icons. The pill and the server strip both reserve
+   --hxh-topbar-trailing, so they also reserve --hxh-trailing-extra, which is set only while the button is there.
+   Exact class (trailing_3zSH5d): update it if Discord renames it. */
+#app-mount:has(.trailing_3zSH5d [aria-label="Update Ready!"]) { --hxh-trailing-extra: 46px; }
 
 /* channel list: breathing room on the left so unread dots aren't cut off */
 #channels {
