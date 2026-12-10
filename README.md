@@ -79,8 +79,6 @@ Online Themes can load the raw theme file directly, so you don't need to copy it
 
 `https://raw.githubusercontent.com/hxntxihero/hxh/master/hxh.theme.css`
 
-This repository is private, so Discord cannot fetch that link yet. Use the local theme file while it stays private.
-
 Optional: enable **window transparency** in Vencord and restart Discord for rounded window corners. Enable Vencord's **SpotifyControls** plugin to show Spotify in the dock.
 
 ## Settings
