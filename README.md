@@ -101,6 +101,7 @@ Prefer to see it first? [Revamped Studio](https://hxntxihero.github.io/Alexis-Mo
 |---|---|---|---|
 | `--hxh-accent` | any colour | `#ececf1` | switches, tabs, buttons, marks (dark) |
 | `--hxh-accent-light` | any colour | `#1c1c21` | the same, when Discord is set to Light |
+| `--hxh-blur-mode` | `full` / `essential` / `off` | `full` | `full` = all glass; `essential` = blur only on floating overlays (menus, popouts, tooltips), top bar, message box and dock are solid; `off` = no blur, everything solid. Use `essential` or `off` on slower machines or if blur doesn't render for you |
 | `--hxh-composer-glass` | `on` / `off` | `on` | frosted message box; `off` on slower machines |
 | `--hxh-menu` | `full` / `essentials` / `minimal` | `essentials` | how many right-click menu items show |
 | `--hxh-window-radius` | length | `10px` | rounded window corners |
@@ -118,6 +119,7 @@ Prefer to see it first? [Revamped Studio](https://hxntxihero.github.io/Alexis-Mo
 | `--hxh-profile-tint` | `on` / `off` | `on` | faint wash of someone's profile colours in their popout |
 | `--hxh-window-radius` | length | `10px` | rounded window corners (needs window transparency) |
 | `--hxh-bar-glass` | `0`–`1` | `.78` | how solid the top server bar is |
+| `--hxh-blur-mode` | `full` / `essential` / `off` | `full` | glass blur: `full`, `essential` (overlays only) or `off` (all solid) |
 | `--hxh-header-gap` | length | `12px` | gap between the server icons and the end of the top bar |
 | `--hxh-seamless-header` | `0` / `1` | `0` | channel list header uses the bar's glass |
 | `--hxh-icon-scale` | number | `1.25` | server icon size: 1 = Discord's 40px, 1.25 = 50px |
@@ -147,7 +149,7 @@ A few more spacing options are in the file. Variables marked internal are set by
 ## Known issues
 
 - On macOS, swipe up or down to scroll the server bar. The strip is rotated, and CSS can't change the scroll direction.
-- Glass blur can slow older machines. Set `--hxh-composer-glass: off` to reduce it.
+- Glass blur costs performance on slower machines: set `--hxh-blur-mode` to `essential` or `off`.
 - General performance is questionable right now: the theme can feel heavier than stock Discord, and what costs the most has not been found yet. Help is welcome: if you can spot the performance eater (a DevTools Performance recording with the theme on and off helps), please [open an issue](https://github.com/hxntxihero/Alexis-Modern-Theme-Revamped/issues).
 - Reordering servers by dragging can feel less smooth than in stock Discord.
 - Discord updates can change class names that the theme uses; a detail may need a fix after an update.

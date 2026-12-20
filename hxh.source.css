@@ -19,6 +19,7 @@
 
     /* window and top bar */
     --hxh-window-radius: 10px;      /* rounded window corners; needs Vencord Settings > Enable window transparency. 0px = square (10px) */
+    --hxh-blur-mode: full;          /* glass blur. full = all glass; essential = blur only on floating overlays (menus, popouts, tooltips, pickers), top bar, message box and dock become solid; off = no blur at all, everything solid (full) */
     --hxh-bar-glass: .78;           /* server bar tint, 0-1. high = one frosted strip over channel list and chat, low = more see-through, shows the seam (.78) */
     --hxh-header-gap: 12px;         /* space between the server icons and where the top bar ends; keep 4px or more so the account button fits (12px) */
     --hxh-seamless-header: 0;       /* channel list header (under the bar, left). 1 = same glass as the bar, 0 = its own surface; the chat header always matches the bar (0) */
@@ -797,7 +798,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     margin-left: 8px;
     margin-bottom: 8px;
     background-color: var(--background-transparent-header) !important;
-    backdrop-filter: var(--button-blur);
+    backdrop-filter: var(--hxh-bf-live, var(--button-blur));
     box-shadow: var(--elevation-low);
     transition: color .15s ease;
     opacity: 1;
@@ -1217,8 +1218,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section {
-    background: rgba(17, 17, 17, 0.6) !important;
-    backdrop-filter: var(--hxh-blur);
+    background: rgba(17, 17, 17, max(0.6, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-blur));
 }
 
 [data-list-id="chat-messages"],
@@ -1231,7 +1232,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-popout,
 :is([class^="userPopoutOuter_"], [class*=" userPopoutOuter_"]) {
     background: var(--hxh-glass) !important;
-    backdrop-filter: var(--hxh-blur) !important;
+    backdrop-filter: var(--hxh-bf-pop, var(--hxh-blur)) !important;
 }
 
 .user-profile-popout > :is([class^="inner_"], [class*=" inner_"]),
@@ -1240,7 +1241,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 
 :is([class^="layerContainer_"], [class*=" layerContainer_"]) > :is([class^="backdrop_"], [class*=" backdrop_"]) {
-    backdrop-filter: blur(6px);
+    backdrop-filter: var(--hxh-bf-live, blur(6px));
 }
 
 /* backup for the server bar: if a transformed ancestor makes position:fixed act like absolute, don't clip it */
@@ -1264,8 +1265,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* glass top bar (server list row). Blur is visible wherever content sits behind it, e.g. Nitro app gradients */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
-    background: rgba(40, 40, 40, 0.55) !important;
-    backdrop-filter: blur(24px) saturate(1.4) !important;
+    background: rgba(40, 40, 40, max(0.55, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(24px) saturate(1.4)) !important;
     border-bottom: 1px solid var(--hxh-glass-border);
     box-sizing: border-box;
 }
@@ -1279,7 +1280,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     border-radius: calc(var(--hxh-user-button-height) / 2) !important;
     background: rgb(var(--hxh-ink) / 0.05) !important;
     border: 1px solid var(--hxh-glass-border);
-    backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: var(--hxh-bf-pop, blur(16px) saturate(1.4));
     box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
     cursor: pointer;
@@ -1359,7 +1360,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     background: rgb(var(--hxh-ink) / 0.05);
     border: 1px solid var(--hxh-glass-border);
     box-sizing: border-box;
-    backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: var(--hxh-bf-pop, blur(16px) saturate(1.4));
     box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: background-color .15s ease;
 }
@@ -1402,8 +1403,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* ---- account / profile popout: glass panel ---- */
 .user-profile-popout {
-    background: rgba(22, 22, 22, 0.42) !important;
-    backdrop-filter: blur(28px) saturate(1.5) !important;
+    background: rgba(22, 22, 22, max(0.42, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.5)) !important;
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 16px !important;
     box-shadow: 0 16px 48px rgb(var(--hxh-shade) / calc(0.5 * var(--hxh-shade-k))) !important;
@@ -1458,14 +1459,14 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     background-color: rgba(34, 34, 38, 0.78) !important;
     border-color: var(--hxh-glass-border) !important;
 }
-:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_ { backdrop-filter: blur(16px) saturate(1.4); }
+:is(.user-profile-popout, .user-profile-modal-v2) .outer_rmCN9_ { backdrop-filter: var(--hxh-bf-pop, blur(16px) saturate(1.4)); }
 :is(.user-profile-popout, .user-profile-modal-v2) .inner_rmCN9_ { background: transparent !important; }
 /* the react/reply (or edit/delete) chip that shows when you hover a status: glass pill, soft hover wells, rises in */
 .statusPopover_yDAPhH {
-    background-color: rgba(26, 26, 30, 0.62) !important;
+    background-color: rgba(26, 26, 30, max(0.62, var(--hxh-fl-pop, 0))) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.09) !important;
     box-shadow: 0 6px 16px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
-    backdrop-filter: blur(20px) saturate(1.5) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(20px) saturate(1.5)) !important;
     translate: 0 3px; /* rises into place when shown (a transition, not keyframes: see below) */
     transition: transform .2s cubic-bezier(.2, .8, .3, 1), translate .2s cubic-bezier(.2, .9, .3, 1), box-shadow .2s ease !important;
 }
@@ -1494,7 +1495,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-popout [class*="bannerButton_"] {
     background-color: rgba(0, 0, 0, 0.38) !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: var(--hxh-bf-pop, blur(12px) saturate(1.4));
     transition: background-color .12s ease;
 }
 .user-profile-popout [class*="bannerButton_"]:hover { background-color: rgba(0, 0, 0, 0.55) !important; }
@@ -1535,7 +1536,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
                 color-mix(in srgb, var(--profile-gradient-primary-color, transparent) 22%, transparent),
                 color-mix(in srgb, var(--profile-gradient-secondary-color, transparent) 10%, transparent) 45%,
                 transparent 75%),
-            rgba(22, 22, 22, 0.42) !important;
+            rgba(22, 22, 22, max(0.42, var(--hxh-fl-pop, 0))) !important;
     }
 }
 
@@ -1588,7 +1589,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .user-profile-sidebar [class*="bannerButton_"] {
     background-color: rgba(0, 0, 0, 0.38) !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: var(--hxh-bf-pop, blur(12px) saturate(1.4));
     transition: background-color .12s ease;
 }
 .user-profile-sidebar [class*="bannerButton_"]:hover { background-color: rgba(0, 0, 0, 0.55) !important; }
@@ -1659,8 +1660,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* 1. glass window; the left column is a faint lighter area instead of a solid slab */
 .user-profile-modal-v2 {
     anchor-name: --hxh-fp;
-    background: rgb(var(--hxh-base) / 0.86) !important; /* the window base grey (2026-12-09); dense enough that a 16px blur reads the same as 24px */
-    backdrop-filter: blur(16px) !important;
+    background: rgb(var(--hxh-base) / max(0.86, var(--hxh-fl-pop, 0))) !important; /* the window base grey (2026-12-09); dense enough that a 16px blur reads the same as 24px */
+    backdrop-filter: var(--hxh-bf-pop, blur(16px)) !important;
     border-radius: 20px !important;
     border-color: rgb(var(--hxh-ink) / 0.09) !important;
     box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))) !important;
@@ -1758,8 +1759,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 .layoutContainer_s3DB6Y.editingPanelEnabled_s3DB6Y > .editingPanel_s3DB6Y {
     height: calc(100% - 81px) !important;
     max-height: none !important;
-    background: rgb(var(--hxh-base) / 0.86) !important;
-    backdrop-filter: blur(16px);
+    background: rgb(var(--hxh-base) / max(0.86, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(16px));
     border-radius: 20px 0 0 20px !important;
     box-shadow: inset -1px 0 0 rgb(var(--hxh-ink) / 0.09), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k)));
 }
@@ -2191,13 +2192,13 @@ li[id^="chat-messages-"] [class*="spoilerContent_"]:focus-visible { outline: 2px
 
 /* stronger glass so the blur actually reads */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
-    background: rgba(18, 18, 18, 0.35) !important;
-    backdrop-filter: blur(30px) saturate(1.7) !important;
+    background: rgba(18, 18, 18, max(0.35, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(30px) saturate(1.7)) !important;
 }
 
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section {
-    background: rgba(17, 17, 17, 0.4) !important;
-    backdrop-filter: blur(24px) saturate(1.6) !important;
+    background: rgba(17, 17, 17, max(0.4, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(24px) saturate(1.6)) !important;
     border-bottom: 1px solid var(--hxh-glass-border);
 }
 
@@ -2298,8 +2299,8 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [role="group"] {
 }
 li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
     /* the menus' glass: denser tint so the pill reads as a surface even over empty chat, where blur has nothing to show */
-    background: rgb(var(--hxh-pane) / 0.66) !important;
-    backdrop-filter: blur(24px) saturate(1.5);
+    background: rgb(var(--hxh-pane) / max(0.66, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5));
     border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 999px !important;
     box-shadow: 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -2525,8 +2526,8 @@ li[id^="chat-messages-"] [class*="operations_"] a { color: var(--hxh-accent) !im
 /* ==== chat part 5 (chat3.json): the @ / : / # / slash suggestion popups, voice messages, files, images ==== */
 /* popups: the menus' glass, 16px corners, pops up from the message box. No ancestor fades, so the blur is live at once */
 [class*="channelTextArea_"] [class*="autocomplete_"] {
-    background: rgb(var(--hxh-pane) / 0.72) !important;
-    backdrop-filter: blur(24px) saturate(1.5);
+    background: rgb(var(--hxh-pane) / max(0.72, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(24px) saturate(1.5));
     border-radius: 16px !important;
     box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.08), 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))) !important;
     overflow: hidden;
@@ -2585,8 +2586,8 @@ li[id^="chat-messages-"] [class*="mosaicItemMediaMosaic_"] [class*="imageWrapper
 li[id^="chat-messages-"] [class*="mosaicItemMediaMosaic_"][class*="hideOverflow_"] { box-shadow: 0 4px 14px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))); }
 /* hover buttons on media/files (download, ...): one glass pill of round buttons, like the toolbar */
 li[id^="chat-messages-"] [class*="hoverButtonGroup_"] {
-    background: rgb(var(--hxh-pane) / 0.66) !important;
-    backdrop-filter: blur(24px) saturate(1.5);
+    background: rgb(var(--hxh-pane) / max(0.66, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5));
     border-radius: 999px !important;
     outline: none !important;
     box-shadow: inset 0 0 0 1px rgb(var(--hxh-ink) / 0.08), 0 6px 18px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
@@ -2713,8 +2714,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     border-bottom-color: rgba(255, 255, 255, calc(0.07 * (1 - var(--hxh-seamless-header)))) !important;
 }
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section {
-    background: rgba(18, 18, 18, calc(0.4 - 0.05 * var(--hxh-seamless-header))) !important;
-    backdrop-filter: blur(calc(24px + 6px * var(--hxh-seamless-header))) saturate(calc(1.6 + 0.1 * var(--hxh-seamless-header))) !important;
+    background: rgba(18, 18, 18, max(calc(0.4 - 0.05 * var(--hxh-seamless-header)), var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(calc(24px + 6px * var(--hxh-seamless-header))) saturate(calc(1.6 + 0.1 * var(--hxh-seamless-header)))) !important;
 }
 :is([class^="sidebar_"], [class*=" sidebar_"]) :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > header:first-child,
 :is([class^="sidebar_"], [class*=" sidebar_"]) :is([class^="sidebarList_"], [class*=" sidebarList_"]) > nav > div:first-child:not([class*="scroller"]) {
@@ -2823,8 +2824,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* the Jump To Present chip's dark glass, so the two bars read as one pair; the blur only covers this small box */
 [class*="newMessagesBar_"]::before {
     z-index: -1;
-    background-color: rgb(var(--hxh-pane) / 0.66);
-    backdrop-filter: blur(24px) saturate(1.5);
+    background-color: rgb(var(--hxh-pane) / max(0.66, var(--hxh-fl-pop, 0)));
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5));
     border: 1px solid rgb(var(--hxh-ink) / 0.08);
     box-shadow: 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
     transition: translate .42s cubic-bezier(.34, 1.56, .64, 1), background-color .32s cubic-bezier(.25, .8, .35, 1), border-color .32s cubic-bezier(.25, .8, .35, 1), opacity .2s ease;
@@ -2968,8 +2969,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     z-index: -1 !important;
     border-radius: inherit !important;
     background-image: none !important;
-    background-color: rgb(var(--hxh-pane) / 0.66) !important;
-    backdrop-filter: blur(24px) saturate(1.5) !important;
+    background-color: rgb(var(--hxh-pane) / max(0.66, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5)) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     box-shadow: 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
     pointer-events: none;
@@ -3139,7 +3140,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     right: 0;
     z-index: -1;
     pointer-events: none;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-image: linear-gradient(#000, #000);
@@ -3240,8 +3241,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* server name + invite button as glass chips over the banner */
 [class*="hasBanner_"] [class*="guildDropdown_"],
 [class*="hasBanner_"] [class*="inviteButton_"] {
-    background: rgb(var(--hxh-tint) / 0.35) !important;
-    backdrop-filter: blur(16px) saturate(1.4);
+    background: rgb(var(--hxh-tint) / max(0.35, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(16px) saturate(1.4));
     border: 1px solid var(--hxh-glass-border);
     border-radius: 10px !important;
     box-sizing: border-box;
@@ -3413,7 +3414,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     box-sizing: border-box;
     border-radius: 22px;
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border);
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
@@ -3468,7 +3469,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     padding: 8px 10px !important;
     border-radius: 16px !important;
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border);
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
@@ -3549,8 +3550,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     margin: 0 !important;
     padding: 0 10px !important;
     border-radius: 12px !important;
-    background: rgb(var(--hxh-tint) / 0.75) !important;
-    backdrop-filter: blur(12px);
+    background: rgb(var(--hxh-tint) / max(0.75, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(12px));
     border: 1px solid rgba(35, 165, 90, 0.35);
     color: var(--hxh-voice-green) !important;
     font-size: 12px !important;
@@ -3747,8 +3748,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ==== settings screen ====
    perf: one blur layer (the window), no :has() on body, animations on transform/opacity only */
 [class*="container_"][class*="modal_"]:has(> * nav.nav_cR4ic2) {
-    background: rgb(var(--hxh-base) / 0.86) !important; /* the window base grey, as in the full profile (2026-12-09) */
-    backdrop-filter: blur(16px) !important;
+    background: rgb(var(--hxh-base) / max(0.86, var(--hxh-fl-pop, 0))) !important; /* the window base grey, as in the full profile (2026-12-09) */
+    backdrop-filter: var(--hxh-bf-pop, blur(16px)) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.09);
     border-radius: 20px !important;
     box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.06 * var(--hxh-sheen-k))) !important;
@@ -4149,8 +4150,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     inset: -1px;
     z-index: -1;
     border-radius: inherit;
-    background: rgb(var(--hxh-card) / 0.9); /* the chat card's grey (2026-12-08), was the darker floating pane */
-    backdrop-filter: blur(24px) saturate(1.5);
+    background: rgb(var(--hxh-card) / max(0.9, var(--hxh-fl-pop, 0))); /* the chat card's grey (2026-12-08), was the darker floating pane */
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5));
     border: 1px solid rgb(var(--hxh-ink) / 0.08);
     box-shadow: 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k)));
     pointer-events: none;
@@ -4226,8 +4227,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ---- profile popout while it loads + account popout: same glass, pop in ---- */
 [class*="profilePopout_"] {
-    background: rgba(22, 22, 22, 0.55) !important;
-    backdrop-filter: blur(28px) saturate(1.5);
+    background: rgba(22, 22, 22, max(0.55, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.5));
     border-radius: 16px !important;
 }
 .user-profile-popout,
@@ -4239,8 +4240,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="drawerSizingWrapper_"]::before { content: none !important; }
 [class*="drawerSizingWrapper_"] { border-radius: 16px !important; }
 [class*="drawerSizingWrapper_"] > [class*="contentWrapper_"] {
-    background: rgb(var(--hxh-pane) / 0.7) !important;
-    backdrop-filter: blur(28px) saturate(1.5);
+    background: rgb(var(--hxh-pane) / max(0.7, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.5));
     border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 16px !important;
     box-shadow: 0 20px 50px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -4311,8 +4312,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ---- Pins / Inbox / Threads popouts ---- */
 [class*="messagesPopoutWrap_"] {
-    background: rgb(var(--hxh-pane) / 0.7) !important;
-    backdrop-filter: blur(28px) saturate(1.5);
+    background: rgb(var(--hxh-pane) / max(0.7, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.5));
     border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 16px !important;
     box-shadow: 0 20px 50px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))) !important;
@@ -4794,8 +4795,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 /* ---- Quick Switcher (Ctrl+K): glass window over a lighter dimmer ---- */
 [class*="container_"][class*="modal_"]:has(> .quickswitcher_a1DYes),
 [class*="container_"]:has(> .quickswitcher_a1DYes) {
-    background: rgb(var(--hxh-pane) / 0.62) !important;
-    backdrop-filter: blur(28px) saturate(1.6) !important;
+    background: rgb(var(--hxh-pane) / max(0.62, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.6)) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.09) !important;
     border-radius: 20px !important;
     box-shadow: 0 30px 80px rgb(var(--hxh-shade) / calc(0.5 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.07 * var(--hxh-sheen-k))) !important;
@@ -4849,8 +4850,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ---- search filter dropdown ---- */
 [class*="layer_"] [class*="container_"][role="listbox"]:has(.groupHeader_lm2_KW) {
-    background: rgb(var(--hxh-pane) / 0.7) !important;
-    backdrop-filter: blur(24px) saturate(1.5) !important;
+    background: rgb(var(--hxh-pane) / max(0.7, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5)) !important;
     border: 1px solid rgb(var(--hxh-ink) / 0.08) !important;
     border-radius: 14px !important;
     box-shadow: 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -4891,8 +4892,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 
 /* ---- threads list popout ---- */
 [class*="browser_"][class*="container_"] {
-    background: rgba(16, 16, 18, 0.7) !important;
-    backdrop-filter: blur(28px) saturate(1.5) !important;
+    background: rgba(16, 16, 18, max(0.7, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(28px) saturate(1.5)) !important;
     border-radius: 16px !important;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45) !important;
     animation: hxh-pop .16s cubic-bezier(.2, .9, .3, 1);
@@ -5125,7 +5126,7 @@ section[class*="panels_"] > [class*="activityPanel_"] {
     margin: 0 auto;
     padding: 10px 10px 10px 12px;
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 14px 14px !important;
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
@@ -5197,7 +5198,7 @@ section[class*="panels_"] > #vc-spotify-player {
     margin: 0 auto 2px;
     padding: 12px 12px 8px;
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 14px 14px;
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
@@ -5288,7 +5289,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     box-sizing: border-box;
     padding: 8px 10px !important;
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border) !important;
     border-radius: 22px 22px 18px 18px !important;
     box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -5361,8 +5362,8 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 /* Discord fades the layer around the picker; a see-through ancestor holds the blur back, so the picker animates itself */
 [class*="animatorRight_"]:has(> div > [role="dialog"] > .gridNoticeWrapper_6EKaag) { animation: none !important; opacity: 1 !important; }
 [class*="picker_"][role="dialog"]:has(> .gridNoticeWrapper_6EKaag) {
-    background: rgb(var(--hxh-pane) / 0.82) !important;
-    backdrop-filter: blur(14px);
+    background: rgb(var(--hxh-pane) / max(0.82, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(14px));
     border: 1px solid var(--hxh-glass-border);
     border-radius: 18px !important;
     box-shadow: 0 16px 40px rgb(var(--hxh-shade) / calc(0.45 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
@@ -5429,7 +5430,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 /* Suggested Sounds: same glass as the stack, lower corners tucked toward it */
 [role="dialog"] > [class*="container_"]:has(> .soundList_KljP7l) {
     background: var(--hxh-topglass-bg) !important;
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-pop, var(--hxh-topglass-filter));
     border: 1px solid var(--hxh-glass-border);
     border-radius: 22px 22px 12px 12px !important;
     box-shadow: 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k)));
@@ -5536,7 +5537,7 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(to bottom, var(--hxh-barglass-bg) calc(var(--hxh-header-top) - 14px), var(--hxh-topglass-bg) calc(var(--hxh-header-top) + 10px));
-    backdrop-filter: var(--hxh-topglass-filter);
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter));
 }
 /* open thread: the header floats so messages scroll under it (the list already has bar + header padding) */
 [class*="chatLayerWrapper_"] > [class^="container_"] > section[class*="themed_"] {
@@ -5916,8 +5917,8 @@ html, body { background: transparent !important; }
 [class*="nowPlayingColumn_"] [class*="applicationStreamingPreviewWrapper_"]:hover img { transform: scale(1.035); }
 [class*="nowPlayingColumn_"] [class*="applicationStreamingHoverText_"] {
     z-index: 1;
-    background: rgba(18, 18, 20, 0.5) !important;
-    backdrop-filter: blur(10px) saturate(1.4);
+    background: rgba(18, 18, 20, max(0.5, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(10px) saturate(1.4));
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35);
     transform: translateY(round(4px, var(--hxh-dpx)));
     transition: opacity .18s ease, transform .25s cubic-bezier(.2, .8, .3, 1) !important;
@@ -6033,8 +6034,8 @@ html, body { background: transparent !important; }
 [class*="callContainer_"] [class*="centerControls_"] > [class*="wrapper_"] {
     gap: 8px !important;
     padding: 5px;
-    background: rgba(16, 16, 18, 0.66);
-    backdrop-filter: blur(24px) saturate(1.5);
+    background: rgba(16, 16, 18, max(0.66, var(--hxh-fl-pop, 0)));
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5));
     border-radius: 999px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
@@ -6283,10 +6284,10 @@ html, body { background: transparent !important; }
 :is([class^="chat_"], [class*=" chat_"]) > :is([class^="subtitleContainer_"], [class*=" subtitleContainer_"]) > section::before {
     background: linear-gradient(to right,
         rgb(var(--hxh-base)) 0,
-        rgb(var(--hxh-base) / .55) 120px,
-        rgb(var(--hxh-base) / .55) calc(100% - var(--hxh-hdr-solid) - 120px),
+        rgb(var(--hxh-base) / max(.55, var(--hxh-fl-live, 0))) 120px,
+        rgb(var(--hxh-base) / max(.55, var(--hxh-fl-live, 0))) calc(100% - var(--hxh-hdr-solid) - 120px),
         rgb(var(--hxh-base)) calc(100% - var(--hxh-hdr-solid))) !important;
-    backdrop-filter: var(--hxh-topglass-filter) !important;
+    backdrop-filter: var(--hxh-bf-live, var(--hxh-topglass-filter)) !important;
     -webkit-mask: none !important;
     mask: none !important;
 }
@@ -6386,8 +6387,8 @@ form [class*="channelTextArea_"] .upload_JyxBSo .button_Z0MHyc.dangerous_Z0MHyc:
 }
 form [class*="channelTextArea_"] .upload_JyxBSo .wrapper_Z0MHyc {
     border-radius: 999px !important;
-    background: rgb(var(--hxh-pane) / .72) !important;
-    backdrop-filter: blur(20px) saturate(1.6);
+    background: rgb(var(--hxh-pane) / max(.72, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(20px) saturate(1.6));
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 6px 18px rgb(var(--hxh-shade) / calc(.3 * var(--hxh-shade-k))) !important;
     overflow: hidden;
 }
@@ -6477,8 +6478,8 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 {
 main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 > :not(.buttonContainer_ST_Y69),
 main[class*="chatContent_"] > form > .wrapper_ST_Y69 > .buttonContainer_ST_Y69 {
-    background: rgb(var(--hxh-bubble) / 0.94) !important;
-    backdrop-filter: blur(20px) saturate(1.6);
+    background: rgb(var(--hxh-bubble) / max(0.94, var(--hxh-fl-live, 0))) !important;
+    backdrop-filter: var(--hxh-bf-live, blur(20px) saturate(1.6));
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
 }
 .theme-light main[class*="chatContent_"] > form > .wrapper_ST_Y69::before,
@@ -6613,8 +6614,8 @@ main[class*="chatContent_"] > form > .wrapper_ST_Y69 button:hover {
         content: "";
         position: absolute;
         z-index: -1;
-        background-color: rgb(var(--hxh-bubble) / 0.94);
-        backdrop-filter: blur(20px) saturate(1.6);
+        background-color: rgb(var(--hxh-bubble) / max(0.94, var(--hxh-fl-live, 0)));
+        backdrop-filter: var(--hxh-bf-live, blur(20px) saturate(1.6));
         box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
         pointer-events: none;
     }
@@ -6801,8 +6802,8 @@ form [class*="channelTextArea_"] [class*="attachButton_"] { anchor-name: --hxh-p
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        background: rgb(var(--hxh-bubble) / 0.94);
-        backdrop-filter: blur(20px) saturate(1.6);
+        background: rgb(var(--hxh-bubble) / max(0.94, var(--hxh-fl-live, 0)));
+        backdrop-filter: var(--hxh-bf-live, blur(20px) saturate(1.6));
         box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
         pointer-events: none;
     }
@@ -6865,17 +6866,17 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
 .theme-light [class*="profilePopout_"] { background: rgb(var(--hxh-pane) / 0.7) !important; }
 /* status bubble (light): frosted pill like the message box, a lit top edge and a soft drop */
 .theme-light :is(.user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar) .outer_rmCN9_ {
-    background-color: rgb(255 255 255 / 0.5) !important;
+    background-color: rgb(255 255 255 / max(0.5, var(--hxh-fl-pop, 0))) !important;
     background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0)) !important;
-    backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: var(--hxh-bf-pop, blur(20px) saturate(1.6));
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border), inset 0 1px 0 rgb(255 255 255 / 0.8), 0 4px 14px rgb(var(--hxh-shade) / 0.08);
 }
 .theme-light .statusPopover_yDAPhH { background-color: rgb(var(--hxh-pane) / 0.92) !important; }
 .theme-light [class*="menu_"][role="menu"]::before { background: rgb(var(--hxh-pane) / 0.86); }
 /* message toolbar = the same glass as the menu it opens (it was the card grey + ink, a darker grey than the white menu) */
 .theme-light li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
-    background: rgb(var(--hxh-pane) / 0.86) !important;
-    backdrop-filter: blur(24px) saturate(1.5) !important;
+    background: rgb(var(--hxh-pane) / max(0.86, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.5)) !important;
 }
 .theme-light [class*="tooltip_"][role="tooltip"] { background: rgb(var(--hxh-pane) / 0.96) !important; }
 .theme-light [class*="menu_"][role="menu"] [class*="item_"][class*="colorDanger_"]:not([class*="focused_"]),
@@ -6921,8 +6922,8 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
         inset: 0;
         z-index: -1;
         border-radius: 22px;
-        background-color: rgb(var(--hxh-bubble) / 0.94);
-        backdrop-filter: blur(20px) saturate(1.6);
+        background-color: rgb(var(--hxh-bubble) / max(0.94, var(--hxh-fl-live, 0)));
+        backdrop-filter: var(--hxh-bf-live, blur(20px) saturate(1.6));
         box-shadow: inset 0 0 0 1px var(--hxh-glass-border);
         pointer-events: none;
     }
@@ -6955,8 +6956,8 @@ form [class*="channelTextArea_"] :is([class*="textArea_"], [class*="placeholder_
     padding: 3px;
     border: 0 !important;
     border-radius: 999px !important;
-    background: rgb(var(--hxh-pane) / 0.66) !important;
-    backdrop-filter: blur(24px) saturate(1.6);
+    background: rgb(var(--hxh-pane) / max(0.66, var(--hxh-fl-pop, 0))) !important;
+    backdrop-filter: var(--hxh-bf-pop, blur(24px) saturate(1.6));
     box-shadow: inset 0 0 0 1px var(--hxh-glass-border), 0 10px 28px rgb(var(--hxh-shade) / calc(0.4 * var(--hxh-shade-k))) !important;
     transition: opacity .12s ease-out, translate .14s cubic-bezier(.2, .8, .3, 1) !important;
 }
@@ -7062,3 +7063,38 @@ section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I)
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="actionButtons_"] button:hover :is(svg, svg path) { color: rgb(var(--hxh-ink)) !important; }
 /* signal icon on the left of the voice panel: no dark square behind it (Discord's own hover/focus fill) */
 section[class*="panels_"] > [class*="wrapper_"]:has(.rtcConnectionStatus_4LJE6I) > [class*="container_"] [class*="clickablePing_"] { background: none !important; box-shadow: none !important; }
+
+/* ==== blur modes (--hxh-blur-mode in hxh.theme.css) ====
+   Every backdrop-filter above is var(--hxh-bf-ROLE, <the real blur>) and every glass tint's alpha is
+   max(<alpha>, var(--hxh-fl-ROLE, 0)). Neither variable is set in full mode, so full is the original look. A mode sets a role's
+   filter to none and raises its tints to near-opaque, so text behind a layer never shows through unblurred.
+     live = always-on layers over scrolling content: top bar, chat header, message box, dock (these cost the most while scrolling)
+     pop  = transient overlays: menus, popouts, tooltips, profile, pickers, quick switcher
+   The rules sit on body, not :root: a style query can't match the element that holds the value.
+   When you add a backdrop-filter rule, write it as var(--hxh-bf-live|pop, <blur>) and floor its tint the same way.
+   Shared tints (--hxh-topglass-bg, --hxh-barglass-bg, --hxh-glass) are redefined here because a floor can't reach through them. */
+@container style(--hxh-blur-mode: essential) or style(--hxh-blur-mode: essentials) {
+    body {
+        --hxh-bf-live: none;
+        --hxh-fl-live: .94;
+        --hxh-topglass-bg: rgb(var(--hxh-tint) / .94);
+        --hxh-barglass-bg: rgb(var(--hxh-tint) / max(var(--hxh-bar-glass), .94));
+        --blur-header: none;
+        --blur-sidebar: none;
+        --button-blur: none;
+    }
+}
+@container style(--hxh-blur-mode: off) {
+    body {
+        --hxh-bf-live: none;
+        --hxh-bf-pop: none;
+        --hxh-fl-live: .94;
+        --hxh-fl-pop: .94;
+        --hxh-topglass-bg: rgb(var(--hxh-tint) / .94);
+        --hxh-barglass-bg: rgb(var(--hxh-tint) / max(var(--hxh-bar-glass), .94));
+        --hxh-glass: rgb(var(--hxh-base) / .96);
+        --blur-header: none;
+        --blur-sidebar: none;
+        --button-blur: none;
+    }
+}

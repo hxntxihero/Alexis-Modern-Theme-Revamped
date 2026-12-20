@@ -8,7 +8,7 @@
 **/
 
 
-@import url("https://cdn.jsdelivr.net/gh/hxntxihero/Alexis-Modern-Theme-Revamped@v2026.12.20/hxh.source.css");
+@import url("https://cdn.jsdelivr.net/gh/hxntxihero/Alexis-Modern-Theme-Revamped@v2026.12.20.1/hxh.source.css");
 
 /* ==== SETTINGS ====
    Change a value, save, then Ctrl+R in Discord. Each line: what it does, its values, (default).
@@ -23,6 +23,7 @@
 
     /* window and top bar */
     --hxh-window-radius: 10px;      /* rounded window corners; needs Vencord Settings > Enable window transparency. 0px = square (10px) */
+    --hxh-blur-mode: full;          /* glass blur. full = all glass; essential = blur only on floating overlays (menus, popouts, tooltips), top bar, message box and dock become solid; off = no blur, everything solid. Use essential/off on slower machines or if blur doesn't render for you (full) */
     --hxh-bar-glass: .78;           /* server bar tint, 0-1. high = one frosted strip over channel list and chat, low = more see-through, shows the seam (.78) */
     --hxh-header-gap: 12px;         /* space between the server icons and where the top bar ends; keep 4px or more so the account button fits (12px) */
     --hxh-seamless-header: 0;       /* channel list header (under the bar, left). 1 = same glass as the bar, 0 = its own surface; the chat header always matches the bar (0) */
