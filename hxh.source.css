@@ -1141,8 +1141,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     --server-outer-margin: calc(var(--hxh-bar-margin) / var(--hxh-bar-zoom));
     --server-container: calc(var(--server-size) + 2 * var(--server-outer-margin));
     top: calc(var(--server-container) + var(--hxh-mac-room) / var(--hxh-bar-zoom)) !important;
-    /* zoom multiplies vw too, so divide the whole length */
-    height: calc((100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) / var(--hxh-bar-zoom)) !important;
+    /* zoom multiplies vw too, so divide the whole length. Rounded down to whole icons so the strip ends just after one
+       (Home + divider = 68px, then 40px icon + 8px gap = 48px pitch, header-row-mac.json), never through one.
+       shortcut: assumes Discord's 8px gap; an open folder tray at the end can still be cut */
+    height: calc(60px + round(down, (100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) / var(--hxh-bar-zoom) - 60px, 48px)) !important;
 }
 
 /* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
@@ -1151,7 +1153,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     /* Inbox's 38px circle ends 5px from the edge; Home starts margin x icon scale in (header-row-mac.json: 14.4 at 1.2).
        Pull Inbox (and the pill beside it) in by the difference so both ends of the bar sit the same distance from the edge */
     --hxh-mac-edge: calc(var(--server-outer-margin) * var(--hxh-icon-scale) - 5px);
-    --hxh-topbar-trailing: calc(36px + var(--hxh-mac-edge));
+    /* + 7px circle overhang, so the pill (right: trailing + 8px) keeps an 8px gap from the bell */
+    --hxh-topbar-trailing: calc(36px + 7px + var(--hxh-mac-edge));
     --hxh-mac-room: 22px;
 }
 :root.platform-osx {
@@ -5013,14 +5016,17 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    faded empty strip after it (2026-12-08, macbar.json: 60px padding + the 72px fade left ~75 screen px of nothing) */
 @property --hxh-bar-r { syntax: "<length>"; inherits: false; initial-value: 24px; }
 @keyframes hxh-bar-r { to { --hxh-bar-r: 0px; } }
+/* at rest the strip ends on a whole icon (see the nav height), so the right fade only grows in once scrolled */
+@property --hxh-bar-r0 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes hxh-bar-r0 { to { --hxh-bar-r0: 24px; } }
 [data-list-id="guildsnav"] {
     timeline-scope: --hxh-bar;
-    --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px, #000 calc(68px + var(--hxh-bar-l)), #000 calc(100% - var(--hxh-bar-r)), transparent 100%);
+    --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px, #000 calc(68px + var(--hxh-bar-l)), #000 calc(100% - min(var(--hxh-bar-r), var(--hxh-bar-r0))), transparent 100%);
     -webkit-mask: var(--hxh-bar-mask);
     mask: var(--hxh-bar-mask);
-    animation: hxh-bar-l linear both, hxh-bar-r linear both;
-    animation-timeline: --hxh-bar, --hxh-bar;
-    animation-range: 0px 24px, calc(100% - 24px) 100%;
+    animation: hxh-bar-l linear both, hxh-bar-r linear both, hxh-bar-r0 linear both;
+    animation-timeline: --hxh-bar, --hxh-bar, --hxh-bar;
+    animation-range: 0px 24px, calc(100% - 24px) 100%, 0px 24px;
 }
 [data-list-id="guildsnav"] > [class*="scroller_"] { scroll-timeline: --hxh-bar block; }
 [data-list-id="guildsnav"] > [class*="scroller_"] {
