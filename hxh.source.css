@@ -993,6 +993,82 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 }
 
 
+/* forum channel: Discord starts the New Post / search / tag row at the top of the page, so the glass header covered the New Post button (Nate, 2026-12-20, forum-bugs.json: button at y 29, tags 70-122) */
+div:has(> form > .formContainer_owUmX8) { margin-top: calc(var(--hxh-header-top) + var(--app-info-bar-height) + 7px); }
+/* ==== forum channel (forum-page.json): the search / create-post bar, composer, guidelines and post cards reuse the Active Now card recipe,
+   tags and sort are glass pills. Exact class names (they churn on Discord updates: re-run forum-page-probe.js) ==== */
+/* the bar and the opened composer are one glass card (the element two levels above the search row) */
+div:has(> form > .formContainer_owUmX8) {
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.04 * var(--hxh-sheen-k))), transparent), rgb(var(--hxh-card) / 0.7) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
+}
+.formContainer_owUmX8 { background: transparent !important; }
+/* message field inside the composer: a light well, accent ring when focused */
+.formContainer_owUmX8 .channelTextAreaInner_owUmX8 {
+    background: rgb(var(--hxh-ink) / 0.05) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 16px !important;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.formContainer_owUmX8 .channelTextAreaInner_owUmX8:focus-within { border-color: rgb(var(--hxh-ink) / 0.22) !important; background: rgb(var(--hxh-ink) / 0.07) !important; }
+/* new-post composer, Apple Notes style (user, 2026-12-21): no box around the message, just a title, a hairline and the text on one left edge.
+   Other hxh rules paint the field near-black, so these use a longer selector */
+.formContainer_owUmX8 .channelTextArea_owUmX8 .channelTextAreaInner_owUmX8.themedBackground_2x8-Qn {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.formContainer_owUmX8 .channelTextArea_owUmX8 .inner_2x8-Qn { padding: 8px 0 8px 16px !important; box-sizing: border-box; }
+.formContainer_owUmX8 .title_owUmX8 { font-size: 22px; line-height: 30px; font-weight: 650; letter-spacing: -.2px; padding-left: 17px !important; } /* title text lines up with the message text (well edge + 1px + 16px) */
+.formContainer_owUmX8 .titleContainer_owUmX8 { height: auto; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--hxh-glass-border); }
+/* the larger title made Discord's one-line textarea scroll, which showed the browser's white up/down arrows: fixed height, no scrollbar */
+.formContainer_owUmX8 .title_owUmX8 { height: 36px !important; overflow: hidden !important; resize: none; scrollbar-width: none; }
+.formContainer_owUmX8 .title_owUmX8::-webkit-scrollbar { display: none; }
+/* tags row: the tag icon sits under the close button, tag pills quieter */
+.tagsIcon_owUmX8 { margin-left: 12px; opacity: .6; }
+.tagsContainer_owUmX8 .pill_snX-u4 .body-xs/semibold_RAOoio { font-weight: 500; color: rgb(var(--hxh-ink) / 0.85); }
+/* the add-media tile: a calm glass square with an outline image+ icon instead of Discord's filled glyph */
+/* a round 44px glass button level with the title instead of the big 78px square (its slot keeps Discord's width so the layout does not move) */
+.formContainer_owUmX8 .uploadInput_YeZ5Kj { position: relative; width: 56px !important; height: 56px !important; margin: 0 2px 0 auto; border-radius: 50% !important; }
+.formContainer_owUmX8 .uploadIcon_YeZ5Kj { opacity: 0 !important; }
+.formContainer_owUmX8 .uploadInput_YeZ5Kj::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: rgb(var(--hxh-ink) / 0.7);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M16 5h6M19 2v6M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/><circle cx='9' cy='9' r='2'/></svg>") center / 26px no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M16 5h6M19 2v6M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/><circle cx='9' cy='9' r='2'/></svg>") center / 26px no-repeat;
+    transition: background-color .15s ease;
+}
+.formContainer_owUmX8 .uploadInput_YeZ5Kj:hover::after { background: rgb(var(--hxh-ink) / 0.95); }
+.formContainer_owUmX8 .uploadInput_YeZ5Kj { background: rgb(var(--hxh-ink) / 0.06) !important; border: 1px solid var(--hxh-glass-border) !important; border-radius: 16px !important; transition: background-color .15s ease; }
+.formContainer_owUmX8 .uploadInput_YeZ5Kj:hover { background: rgb(var(--hxh-ink) / 0.1) !important; }
+/* guidelines + post cards */
+:is(.container_hbPaoT, .mainCard_BkGrJJ) {
+    background: linear-gradient(180deg, rgb(var(--hxh-sheen) / calc(0.04 * var(--hxh-sheen-k))), transparent), rgb(var(--hxh-card) / 0.7) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgb(var(--hxh-shade) / calc(0.3 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.05 * var(--hxh-sheen-k))) !important;
+}
+.container_hbPaoT .descriptionContainer_hbPaoT { background: rgb(var(--hxh-ink) / 0.05) !important; border-radius: 12px !important; }
+/* the top "header" card only wraps the search bar (forum-bar.json: it is 180px tall with the bar 129px down inside it): keep it invisible, the bar is the card */
+.mainCard_BkGrJJ.header_BkGrJJ, .mainCard_BkGrJJ.header_BkGrJJ:hover { background: none !important; border: 0 !important; box-shadow: none !important; }
+.mainCard_BkGrJJ { transition: border-color .2s ease, box-shadow .2s ease; }
+.mainCard_BkGrJJ:hover {
+    border-color: rgb(var(--hxh-ink) / 0.16) !important;
+    box-shadow: 0 10px 26px rgb(var(--hxh-shade) / calc(0.38 * var(--hxh-shade-k))), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.07 * var(--hxh-sheen-k))) !important;
+}
+/* sort + tag pills: glass pills with a hover well */
+:is(.sortDropdown_BkGrJJ, .tagsButton_BkGrJJ .button_9OQtot, button.tagsButton_BkGrJJ, .pill_snX-u4.clickable_snX-u4) {
+    background: rgb(var(--hxh-ink) / 0.06) !important;
+    border: 1px solid var(--hxh-glass-border) !important;
+    border-radius: 999px !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+:is(.sortDropdown_BkGrJJ, button.tagsButton_BkGrJJ, .pill_snX-u4.clickable_snX-u4):hover { background: rgb(var(--hxh-ink) / 0.11) !important; border-color: rgb(var(--hxh-ink) / 0.14) !important; }
+.tagsButton_owUmX8 button { border-radius: 999px !important; }
+
+
 /* ---- Desktop Visual Refresh variable bridge ----
    Discord's refreshed UI reads semantic tokens instead of the legacy
    --background-primary/--background-secondary family. Values mirror the
@@ -2278,16 +2354,36 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]:has(> .repliedTextPreview_2i
 li[id^="chat-messages-"] [class*="repliedTextPreview_"] { opacity: .75; transition: opacity .15s ease; }
 li[id^="chat-messages-"] [class*="repliedTextPreview_"]:hover { opacity: 1; }
 
-/* names in the display font, timestamps only on hover */
+/* names in the display font, timestamps only on hover. The hover rule is for the message header time only: a <t:...> timestamp typed in a message lives inside the message text (markup_) and was hidden too (Nate, 2026-12-21) */
 li[id^="chat-messages-"] [class*="username_"] {
     font-family: var(--font-display);
     font-weight: 500;
 }
-li[id^="chat-messages-"] [class*="timestamp_"] {
+li[id^="chat-messages-"] [class*="timestamp_"]:not(:is([class*="markup_"], [class*="messageContent_"]) *) {
     opacity: 0;
     transition: opacity .175s ease;
 }
-li[id^="chat-messages-"]:hover [class*="timestamp_"] { opacity: 1; }
+li[id^="chat-messages-"]:hover [class*="timestamp_"]:not(:is([class*="markup_"], [class*="messageContent_"]) *) { opacity: 1; }
+
+/* <t:...> timestamps written in a message (class timestamp_ inside the message text): a small glass tile with a clock mark.
+   Soft vertical sheen + top highlight (the card recipe, tiny), outline clock drawn on ::before, no outline ring. Room comes from a same-colour
+   spread, not padding (inline text is measured) */
+:is([class*="markup_"], [class*="messageContent_"]) [class*="timestamp_"] {
+    background: linear-gradient(180deg, rgb(var(--hxh-ink) / 0.15), rgb(var(--hxh-ink) / 0.07)) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 0 3px rgb(var(--hxh-ink) / 0.1), inset 0 1px 0 rgb(var(--hxh-sheen) / calc(0.12 * var(--hxh-sheen-k))) !important;
+    margin: 0 5px;
+    font-weight: 500;
+    letter-spacing: -0.1px;
+    color: rgb(var(--hxh-ink) / 0.78) !important;
+    transition: background-color .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+:is([class*="markup_"], [class*="messageContent_"]) [class*="timestamp_"]::before {
+    content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px;
+    background: currentColor; opacity: .7;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>") center / contain no-repeat;
+}
+:is([class*="markup_"], [class*="messageContent_"]) [class*="timestamp_"]:hover { filter: brightness(1.25); }
 
 [data-list-id="chat-messages"] [role="separator"] {
     margin-left: var(--chat-side-margin) !important;
@@ -2919,13 +3015,13 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 }
 
 /* the NEW line: the red hairline fades in from the left instead of starting hard; NEW is a flat red pill (no arrow cap) */
-[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] {
+:is([data-list-id="chat-messages"], [class*="chatContent_"]) [role="separator"][class*="isUnread_"] {
     border-top-color: #f23f43 !important;
     border-image: linear-gradient(90deg, rgba(242, 63, 67, 0), rgba(242, 63, 67, 0.85) 30%) 1 !important;
     opacity: 1 !important;
 }
-[data-list-id="chat-messages"] [role="separator"][class*="isUnread_"] > * { opacity: 1 !important; visibility: visible !important; }
-[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPill_"] {
+:is([data-list-id="chat-messages"], [class*="chatContent_"]) [role="separator"][class*="isUnread_"] > * { opacity: 1 !important; visibility: visible !important; }
+:is([data-list-id="chat-messages"], [class*="chatContent_"]) [class*="isUnread_"] [class*="unreadPill_"] {
     height: 16px !important;
     top: -8px !important;
     padding: 0 7px !important;
@@ -2937,7 +3033,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     letter-spacing: .04em;
     box-shadow: 0 2px 8px rgb(var(--hxh-shade) / calc(0.35 * var(--hxh-shade-k)));
 }
-[data-list-id="chat-messages"] [class*="isUnread_"] [class*="unreadPillCap_"] { display: none !important; }
+:is([data-list-id="chat-messages"], [class*="chatContent_"]) [class*="isUnread_"] [class*="unreadPillCap_"] { display: none !important; }
 
 
 /* "jump to present" (jumpbar.json): Discord's bar is a fixed 284px box with a label on the left and a blurple button.
@@ -4590,6 +4686,9 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 [class*="lookFilled_"][class*="colorBrand_"] { background-color: var(--hxh-accent) !important; color: var(--hxh-accent-ink) !important; }
 [class*="lookFilled_"][class*="colorBrand_"]:hover { background-color: color-mix(in srgb, var(--hxh-accent) 88%, var(--hxh-accent-ink)) !important; }
 [class*="lookFilled_"][class*="colorBrand_"]:active { background-color: color-mix(in srgb, var(--hxh-accent) 80%, var(--hxh-accent-ink)) !important; }
+/* "NEW" badge next to forum post titles (forum-new.json): its own blurple #5865f2, not the control-primary vars */
+.badge_4guu7-.primary_4guu7- { background: var(--hxh-accent) !important; color: var(--hxh-accent-ink) !important; }
+.badge_4guu7-.primary_4guu7- .label_4guu7- { color: var(--hxh-accent-ink) !important; }
 [class*="botTagRegular_"] {
     background: rgb(var(--hxh-ink) / 0.1) !important;
     color: var(--text-normal, #dbdee1) !important;

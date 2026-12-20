@@ -1,0 +1,66 @@
+/**
+ * @name Alexis Modern - Revamped (beta)
+ * @author hxntxihero
+ * @version 2026.12.06
+ * @description A revamp of Alexis Modern by AlexisJonsson for Vencord and the Desktop Visual Refresh: horizontal server bar, one-piece glass top bar, clean member list, glass dock.
+ *   Built on Alexis Modern by AlexisJonsson (original), forked by OlavWolfiken, with fixes by OnkoFonko.
+ *   BETA: always loads the newest hxh.source.css from the master branch (may change without notice; the stable file is hxh.theme.css).
+ *   The theme itself is loaded from hxh.source.css (hosted); only your settings live in this file, so updates never overwrite them.
+**/
+
+
+@import url("https://cdn.jsdelivr.net/gh/hxntxihero/Alexis-Modern-Theme-Revamped@master/hxh.source.css");
+
+/* ==== SETTINGS ====
+   Change a value, save, then Ctrl+R in Discord. Each line: what it does, its values, (default).
+   Word values (on/off, joined/separate...) must be typed exactly as listed. */
+:root {
+    /* colour */
+    --hxh-accent: #ececf1;          /* switches, radios, tabs, progress bars, marks when on/selected. Any colour, e.g. #5865f2 for Discord blurple (#ececf1, near-white) */
+    --hxh-accent-ink: #141416;      /* colour drawn on top of the accent (switch knob, radio dot); keep it readable on the accent (#141416) */
+    --hxh-accent-light: #1c1c21;    /* accent when Discord is set to Light; the dark accent above is near-white and would vanish (#1c1c21, near-black) */
+    --hxh-accent-ink-light: #f5f5f7; /* colour on top of the light accent (#f5f5f7) */
+    --hxh-profile-tint: on;         /* profile popouts of people with profile colours. on = faint wash of their two colours at the top of the glass, off = plain glass for everyone (on) */
+
+    /* window and top bar */
+    --hxh-window-radius: 10px;      /* rounded window corners; needs Vencord Settings > Enable window transparency. 0px = square (10px) */
+    --hxh-blur-mode: full;          /* glass blur. full = all glass; essential = blur only on floating overlays (menus, popouts, tooltips), top bar, message box and dock become solid; off = no blur, everything solid. Use essential/off on slower machines or if blur doesn't render for you (full) */
+    --hxh-bar-glass: .78;           /* server bar tint, 0-1. high = one frosted strip over channel list and chat, low = more see-through, shows the seam (.78) */
+    --hxh-header-gap: 12px;         /* space between the server icons and where the top bar ends; keep 4px or more so the account button fits (12px) */
+    --hxh-seamless-header: 0;       /* channel list header (under the bar, left). 1 = same glass as the bar, 0 = its own surface; the chat header always matches the bar (0) */
+
+    /* server bar */
+    --hxh-icon-scale: 1.25;         /* server icon size. Discord draws 40px; the strip is zoomed by this. 1 = 40px, 1.25 = 50px (1.25) */
+    --server-outer-margin: 12px;    /* space between the bar's edge and the icons (12px) */
+    --server-spacing: 10px;         /* space between server icons (10px) */
+    --hxh-bar-divider: on;          /* the thin line between the Home button and the servers in the top bar. on = shown, off = hidden (on) */
+
+    /* account button (top right) */
+    --username-button-width: 128px;       /* width of the name part; fit it to your username length (128px) */
+    --username-button-padding: 6px;       /* inner padding of the button (6px) */
+    --username-button-right-margin: 12px; /* gap between the button and the window controls (12px) */
+
+    /* channel list */
+    --hxh-banner: card;             /* server banner. card = a rounded card under the server name, native = Discord's banner, polished; ambient = blurred colour wash behind the server name (card) */
+    --hxh-banner-fade: 48px;        /* native banner: height of the fade at its bottom (48px) */
+    --hxh-category-align: left;     /* category labels. left | center (left) */
+    --hxh-voice-hover: both;        /* hovering a voice channel. icon = speaker turns into a green join icon, mark = thin green bar on the left, both = icon + mark, stock = nothing extra (both) */
+    --app-info-bar-height: 48px;    /* height of the strip with the server name, actions and search (48px) */
+
+    /* dock (bottom left) */
+    --hxh-dock-stack: joined;       /* in-call stack (activity card, voice panel, Spotify player). joined = corners tighten where they meet, one island; separate = each its own rounded card (joined) */
+    --hxh-safe-zone: 12px;          /* breathing room: gap under and beside the message box (chat + threads), dock lift, DM list side gutters (12px) */
+    --hxh-account-status: off;      /* account pill in the top bar. on = status / activity under your name, off = name only (off) */
+
+    /* chat and members */
+    --hxh-typing-dots: discord;     /* typing indicator. discord = stock bounce, alexis = the original theme's small white dots breathing together (discord) */
+    --hxh-composer-glass: on;       /* message box. on = frosted glass, messages scroll on under it softly blurred; off = Discord's solid box (on) */
+    --hxh-gift-button: off;         /* gift (Nitro) button in the message box. on = shown, off = hidden (off) */
+    --hxh-apps-button: off;         /* apps / activities button at the right end of the message box. on = shown, off = hidden (off) */
+    --hxh-sticker-corners: round;   /* sticker picker tiles. round = every sticker clipped to a 12px rounded square, square = plain square edges; either way the same at rest and on hover (round) */
+    --hxh-memberlist-anim: .2s;     /* member list toggle: icon flip + slide-in duration; 0s = instant (.2s) */
+
+    /* right-click menus */
+    --hxh-menu: essentials;         /* which items show. full = Discord stock, essentials = rarely used items hidden, minimal = only the everyday handful (essentials) */
+    --hxh-menu-icons: on;           /* on = an outline icon beside each item, off = Discord's labels only (on) */
+}
