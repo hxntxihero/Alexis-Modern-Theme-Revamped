@@ -3185,7 +3185,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
    too (one layer, one blur). Over the channel list, the sidebar draws the bar's glass; on pages without a chat
    header (Friends, Discovery...) the page column does. */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"]) {
-    background: transparent !important;
+    background: rgb(var(--hxh-base)) !important;
     backdrop-filter: none !important;
 }
 :is([class^="base_"], [class*=" base_"]) > :is([class^="bar_"], [class*=" bar_"])::before {
@@ -3207,7 +3207,7 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     mask: none !important;
 }
 
-/* bar glass over the channel list and over chat-less pages; on chat pages the chat's solid background covers the page one */
+/* keep the top bar one solid base color across the sidebar and page columns (Mac boundary probe) */
 :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="sidebar_"], [class*=" sidebar_"])::before,
 :is([class^="base_"], [class*=" base_"]) > :is([class^="content_"], [class*=" content_"]) > :is([class^="page_"], [class*=" page_"])::before {
     content: "";
@@ -3216,8 +3216,8 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
     left: 0;
     right: 0;
     height: var(--hxh-bar-height);
-    background: var(--hxh-barglass-bg);
-    backdrop-filter: var(--hxh-topglass-filter);
+    background: rgb(var(--hxh-base));
+    backdrop-filter: none;
     pointer-events: none;
 }
 
@@ -5018,13 +5018,13 @@ li[id^="chat-messages-"] > [role="article"] { isolation: isolate; }
 @property --hxh-bar-r { syntax: "<length>"; inherits: false; initial-value: 24px; }
 @keyframes hxh-bar-r { to { --hxh-bar-r: 0px; } }
 /* at rest the strip ends on a whole icon (see the nav height), so the right fade only grows in once scrolled */
-@property --hxh-bar-r0 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --hxh-bar-r0 { syntax: "<length>"; inherits: false; initial-value: 24px; }
 @keyframes hxh-bar-r0 { to { --hxh-bar-r0: 24px; } }
 [data-list-id="guildsnav"] {
     timeline-scope: --hxh-bar;
-    /* both ends: 3/4 of the old length, eased (soft tail) instead of a straight ramp */
+    /* left edge keeps its short scroll fade; the right edge spans most of an icon so overflow reads as more servers */
     --hxh-bar-fl: calc(var(--hxh-bar-l) * .75);
-    --hxh-bar-fr: calc(min(var(--hxh-bar-r), var(--hxh-bar-r0)) * .75);
+    --hxh-bar-fr: calc(min(var(--hxh-bar-r), var(--hxh-bar-r0)) * 1.5);
     --hxh-bar-mask: linear-gradient(to bottom, #000 0, #000 68px, transparent 68px,
         rgb(0 0 0 / .3) calc(68px + var(--hxh-bar-fl) * .3), rgb(0 0 0 / .7) calc(68px + var(--hxh-bar-fl) * .6), #000 calc(68px + var(--hxh-bar-fl)),
         #000 calc(100% - var(--hxh-bar-fr)), rgb(0 0 0 / .7) calc(100% - var(--hxh-bar-fr) * .6), rgb(0 0 0 / .3) calc(100% - var(--hxh-bar-fr) * .3), transparent 100%);
