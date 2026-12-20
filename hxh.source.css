@@ -1148,7 +1148,10 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 /* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
    The right side holds only inbox (help is hidden; 24px, 12px from the edge), no window buttons. */
 :root.platform-osx {
-    --hxh-topbar-trailing: 36px;
+    /* Inbox's 38px circle ends 5px from the edge; Home starts margin x icon scale in (header-row-mac.json: 14.4 at 1.2).
+       Pull Inbox (and the pill beside it) in by the difference so both ends of the bar sit the same distance from the edge */
+    --hxh-mac-edge: calc(var(--server-outer-margin) * var(--hxh-icon-scale) - 5px);
+    --hxh-topbar-trailing: calc(36px + var(--hxh-mac-edge));
     --hxh-mac-room: 22px;
 }
 :root.platform-osx {
@@ -6770,7 +6773,7 @@ form [class*="channelTextArea_"] :is([class*="buttons_"], [class*="attachWrapper
 
 /* Mac: Inbox + help sat on the bar's centre line, 10px above the account pill and the icons (which drop by --hxh-mac-room under
    the traffic lights; macbar.json): lower them by the same half-room so all three line up */
-.platform-osx :is([class^="base_"], [class*=" base_"]) > [class*="bar_"] [class*="trailing_"] { translate: 0 calc(var(--hxh-mac-room) / 2 - 1px); }
+.platform-osx :is([class^="base_"], [class*=" base_"]) > [class*="bar_"] [class*="trailing_"] { translate: calc(-1 * var(--hxh-mac-edge)) calc(var(--hxh-mac-room) / 2 - 1px); }
 
 /* the + bubble: Discord's box clips its contents, which shaved the circle's left edge. Like the right pill, it's drawn outside
    that box now: on the form's ::before, centred on the + button by anchor */
