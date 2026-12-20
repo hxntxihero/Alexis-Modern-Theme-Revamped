@@ -124,6 +124,7 @@ Prefer to see it first? [Revamped Studio](https://hxntxihero.github.io/Alexis-Mo
 | `--hxh-seamless-header` | `0` / `1` | `0` | channel list header uses the bar's glass |
 | `--hxh-icon-scale` | number | `1.25` | server icon size: 1 = Discord's 40px, 1.25 = 50px |
 | `--server-outer-margin` | length | `12px` | space around the server icons |
+| `--hxh-bar-divider` | `on` / `off` | `on` | the thin line between Home and the servers in the top bar |
 | `--server-spacing` | length | `10px` | space between server icons |
 | `--username-button-width` | length | `128px` | width of the account button; fit it to your name |
 | `--hxh-banner` | `card` / `native` / `ambient` | `card` | server banner style: a rounded card under the server name, Discord's own banner, or a blurred colour wash |

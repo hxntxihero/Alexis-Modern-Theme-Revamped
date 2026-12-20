@@ -28,6 +28,7 @@
     --hxh-icon-scale: 1.25;         /* server icon size. Discord draws 40px; the strip is zoomed by this. 1 = 40px, 1.25 = 50px (1.25) */
     --server-outer-margin: 12px;    /* space between the bar's edge and the icons (12px) */
     --server-spacing: 10px;         /* space between server icons (10px) */
+    --hxh-bar-divider: on;          /* the thin line between the Home button and the servers in the top bar. on = shown, off = hidden (on) */
 
     /* account button (top right) */
     --username-button-width: 128px;       /* width of the name part; fit it to your username length (128px) */
@@ -1127,7 +1128,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     position: fixed !important;
     top: var(--server-container) !important;
     left: 0 !important;
-    height: calc(100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) !important;
+    height: calc(100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 4px) !important;
     background: transparent !important;
     z-index: 100 !important;
 }
@@ -1146,7 +1147,7 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
        (stripend.json: first icon starts at 77px, 40px icon + 8px gap = 48px pitch; 73 = 77 + 40 + 4 - 48, so the strip
        stops 4px after an icon), never through one.
        shortcut: assumes Discord's 8px gap and the 77px start; an open folder tray at the end can still be cut */
-    height: calc(73px + round(down, (100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 16px) / var(--hxh-bar-zoom) - 73px, 48px)) !important;
+    height: calc((100vw - var(--hxh-user-button) - var(--hxh-topbar-trailing) - var(--hxh-trailing-extra) - 4px) / var(--hxh-bar-zoom)) !important; /* no whole-icon rounding any more: the strip runs right up to the account pill and the end fade softens a half-cut icon (user, 2026-12-20) */
 }
 
 /* macOS (topbar-mac.json): traffic lights sit top-left; the icon row drops below them so Home sits under the lights.
@@ -1346,8 +1347,8 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
 
 /* Inbox = round glass bell, same height and glass as the pill. The glass sits on ::before so the bar's layout doesn't move.
    shortcut: matched by its English label, re-check if another language is used */
-[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"]) { isolation: isolate; background: transparent !important; }
-[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"])::before {
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"], [aria-label="DevTools"]) { isolation: isolate; background: transparent !important; }
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"], [aria-label="DevTools"])::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1364,16 +1365,20 @@ button[aria-label="Disable Game Activity"] .contents-3ca1mk:after {
     box-shadow: 0 4px 16px rgb(var(--hxh-shade) / calc(0.25 * var(--hxh-shade-k)));
     transition: background-color .15s ease;
 }
-[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"]):hover::before { background: rgb(var(--hxh-ink) / 0.09); }
+[class*="trailing_"] :is([aria-label="Inbox"], [aria-label="Update Ready!"], [aria-label="DevTools"]):hover::before { background: rgb(var(--hxh-ink) / 0.09); }
 
 /* Discord's green "Update Ready!" button (only present while an update waits) gets the Inbox glass; 4px more room so the two 38px wells keep a visible gap.
    Its arrow keeps Discord's own green. shortcut: matched by its English label */
-[class*="trailing_"] [aria-label="Update Ready!"] { margin-left: 10px; }
+[class*="trailing_"] :is([aria-label="Update Ready!"], [aria-label="DevTools"]) { margin-left: 10px; }
 
 /* Discord's update button adds ~46px (24 + margin + gap) to the right-hand icons. The pill and the server strip both reserve
    --hxh-topbar-trailing, so they also reserve --hxh-trailing-extra, which is set only while the button is there.
    Exact class (trailing_3zSH5d): update it if Discord renames it. */
 #app-mount:has(.trailing_3zSH5d [aria-label="Update Ready!"]) { --hxh-trailing-extra: 46px; }
+html:not(.platform-osx) :is([class^="accountPopoutButtonWrapper_"], [class*=" accountPopoutButtonWrapper_"]) { right: calc(var(--hxh-topbar-trailing) + var(--hxh-trailing-extra) + 3px) !important; } /* 8px visible gap to the Inbox well, same as between the wells (was 13 on Windows) */
+/* Discord's DevTools button (Vencord "Experimental Features" turns it on, topbar-right.json) is styled like the Inbox well and spaced like the update button (24 + 10 margin + 12 gap = 46px). Both showing = 92. shortcut: matched by its English label */
+#app-mount:has(.trailing_3zSH5d [aria-label="DevTools"]) { --hxh-trailing-extra: 46px; }
+#app-mount:has(.trailing_3zSH5d [aria-label="Update Ready!"]):has(.trailing_3zSH5d [aria-label="DevTools"]) { --hxh-trailing-extra: 92px; }
 
 /* channel list: breathing room on the left so unread dots aren't cut off */
 #channels {
@@ -6195,21 +6200,18 @@ html, body { background: transparent !important; }
    stays Discord's red with white text (it is a mention alert), as a rounded pill with a soft red glow, sitting a little
    below the server icons so it never sits on top of one. The shift is rounded to whole screen pixels so the text stays crisp */
 [class*="unreadMentionsBar_"] {
-    width: auto !important;
-    padding: 0 10px !important;
+    width: 24px !important; height: 24px !important; padding: 0 !important; box-sizing: border-box;
     background: #f23f43 !important;
-    border-radius: 999px !important;
-    box-shadow: 0 0 0 2px var(--hxh-glass-solid), 0 0 8px rgba(242, 63, 67, 0.55) !important; /* centred, tight glow: the channel header paints over anything below the bar strip */
-    translate: 0 round(12px, var(--hxh-dpx)); /* 22px went under the channel header; 12px keeps the pill and its glow inside the bar strip */
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 2px var(--hxh-glass-solid), 0 0 5px rgba(242, 63, 67, 0.5) !important; /* tight glow: the channel header paints over anything below the bar strip */
+    position: relative; translate: 34px 0; /* nudged right, into the end fade */
     transition: background-color .15s ease, box-shadow .15s ease;
 }
 [class*="unreadMentionsBar_"]:hover { background: #ff5a5e !important; box-shadow: 0 0 0 2px var(--hxh-glass-solid), 0 0 10px rgba(242, 63, 67, 0.7) !important; }
-[class*="unreadMentionsBar_"] [class*="text_"] {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: .04em;
-    color: #fff !important;
-}
+/* round chip with a white chevron instead of the "NEW" text (user pick D, 2026-12-20): points toward the unread mention */
+[class*="unreadMentionsBar_"] [class*="text_"] { font-size: 0 !important; color: transparent !important; }
+[class*="unreadMentionsBar_"]::after { content: ""; position: absolute; inset: 0; background: #fff; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M10 7l5 5-5 5'/></svg>") center / 18px no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M10 7l5 5-5 5'/></svg>") center / 18px no-repeat; }
+[class*="unreadMentionsIndicatorTop_"] [class*="unreadMentionsBar_"]::after { transform: scaleX(-1); }
 /* Discord's 24px box around the pill clips (overflow: hidden), which cut the shifted pill in half */
 [class*="unreadMentionsIndicatorBottom_"] { overflow: visible !important; }
 
@@ -6748,6 +6750,8 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="buttonsInner_"] {
 /* message box buttons: gift and apps/activities hidden unless switched on (--hxh-gift-button, --hxh-apps-button) */
 @container style(--hxh-gift-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .container_ejC3ZL { display: none !important; } }
 @container style(--hxh-apps-button: off) { form [class*="channelTextArea_"] [class*="buttons_"] > .app-launcher-entrypoint { display: none !important; } }
+/* server bar: the line after Home can be hidden (--hxh-bar-divider) */
+@container style(--hxh-bar-divider: off) { [data-list-id="guildsnav"] > [class*="scroller_"] > [class*="tutorialContainer_"]:has([data-list-item-id="guildsnav___home"])::after { display: none !important; } }
 
 /* brighter icons (2026-12-08, closer to the concept): header icons and the message box's buttons near-white at rest
    instead of Discord's grey, so they don't read as disabled */

@@ -32,6 +32,7 @@
     --hxh-icon-scale: 1.25;         /* server icon size. Discord draws 40px; the strip is zoomed by this. 1 = 40px, 1.25 = 50px (1.25) */
     --server-outer-margin: 12px;    /* space between the bar's edge and the icons (12px) */
     --server-spacing: 10px;         /* space between server icons (10px) */
+    --hxh-bar-divider: on;          /* the thin line between the Home button and the servers in the top bar. on = shown, off = hidden (on) */
 
     /* account button (top right) */
     --username-button-width: 128px;       /* width of the name part; fit it to your username length (128px) */
